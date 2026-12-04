@@ -1,0 +1,3514 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>別再跟一萬筆 Excel 硬拚｜公民科技體驗營 新竹場</title>
+  <style>
+    :root {
+      --frame: #181A1B;
+      --bg: #F7F6F2;
+      --surface: #FFFFFF;
+      --surface-2: #EFECE6;
+      --ink: #161A1D;
+      --muted: #58616B;
+      --line: #DCD9D0;
+      --accent: #0F766E;
+      --accent-soft: #E6F4F1;
+      --danger: #C93B2B;
+      --danger-soft: #FDF0EE;
+      --warn: #B45309;
+      --warn-soft: #FEF6E7;
+      --ok: #15803D;
+      --ok-soft: #ECFDF3;
+      --radius: 16px;
+      --mono: "Consolas", "SFMono-Regular", "Menlo", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--frame);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    .viewport {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: var(--frame);
+    }
+
+    .stage {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1920px;
+      height: 1080px;
+      transform: translate(-50%, -50%);
+      transform-origin: center center;
+      background: var(--bg);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .42);
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      width: 1920px;
+      height: 1080px;
+      padding: 64px 96px 104px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide.cover {
+      justify-content: center;
+      padding: 80px 112px 116px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 10px;
+      padding: 8px 16px;
+      border: 1.5px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    .kicker.warn {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    h1 {
+      margin: 20px 0 0;
+      font-size: 52px;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .cover h1 {
+      font-size: 76px;
+      line-height: 1.12;
+      max-width: 1440px;
+      margin-top: 28px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.28;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.35;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    p { margin: 0; }
+
+    .lead {
+      margin-top: 16px;
+      font-size: 26px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 1460px;
+    }
+
+    .cover .lead {
+      font-size: 32px;
+      margin-top: 26px;
+      max-width: 1220px;
+    }
+
+    .cover-meta {
+      margin-top: 72px;
+      padding-top: 28px;
+      border-top: 1.5px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 23px;
+      font-weight: 600;
+    }
+
+    .body-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-top: 24px;
+      min-height: 0;
+    }
+
+    .body-area > * { min-height: 0; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; min-height: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card.soft {
+      background: var(--surface-2);
+    }
+
+    .card.accent {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .card.danger {
+      border-color: #E7A9A2;
+      background: var(--danger-soft);
+    }
+
+    .card p {
+      font-size: 24px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .card .num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card.danger .num-badge { background: var(--danger); }
+
+    .list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 18px;
+    }
+
+    .list li {
+      position: relative;
+      padding-left: 28px;
+      font-size: 25px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 13px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .card.danger .list li::before { background: var(--danger); }
+    .card.soft .list li::before { background: var(--muted); }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .step-row.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 44px;
+    }
+
+    .step-box {
+      position: relative;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-box:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -25px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-size: 28px;
+      font-weight: 900;
+    }
+
+    .step-row.three .step-box:not(:last-child)::after {
+      right: -34px;
+      font-size: 34px;
+    }
+
+    .step-box p {
+      font-size: 22px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .big-quote {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-left: 8px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 48px 56px;
+    }
+
+    .big-quote.danger {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+      border-color: #E7A9A2;
+    }
+
+    .big-quote .headline {
+      font-size: 46px;
+      line-height: 1.32;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .big-quote p {
+      margin-top: 20px;
+      font-size: 27px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .data-table th, .data-table td {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      font-size: 21px;
+      line-height: 1.4;
+    }
+
+    .data-table th {
+      background: var(--surface-2);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .data-table tr:last-child td { border-bottom: 0; }
+
+    .mono {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .pill.ok { background: var(--ok-soft); color: var(--ok); }
+    .pill.danger { background: var(--danger-soft); color: var(--danger); }
+    .pill.warn { background: var(--warn-soft); color: var(--warn); }
+    .pill.accent { background: var(--accent-soft); color: var(--accent); }
+    .pill.neutral { background: var(--surface-2); color: var(--muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+
+    .btn:hover { background: var(--surface-2); border-color: #BDB8AC; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .btn.primary:hover { background: #0C5F58; border-color: #0C5F58; }
+    .btn.danger { background: var(--danger); border-color: var(--danger); color: #FFFFFF; }
+    .btn.danger:hover { background: #A93022; }
+    .btn.sm { padding: 7px 14px; font-size: 16px; border-radius: 8px; }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+    .interactive-zone {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .interactive-zone.grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .interactive-zone.p16-layout {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 20px;
+      height: 100%;
+      min-height: 0;
+      padding: 0;
+    }
+
+    /* Demo #1 & #3 KPI strip & compact table */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-btn {
+      text-align: left;
+      padding: 12px 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color .15s, background .15s;
+    }
+
+    .kpi-btn:hover { border-color: #B4B0A4; }
+    .kpi-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+    .kpi-btn.active.kpi-danger { border-color: var(--danger); background: var(--danger-soft); }
+    .kpi-btn.active.kpi-warn { border-color: var(--warn); background: var(--warn-soft); }
+    .kpi-btn.active.kpi-ok { border-color: var(--ok); background: var(--ok-soft); }
+
+    .kpi-label { font-size: 16px; font-weight: 700; color: var(--muted); }
+    .kpi-val { font-family: var(--mono); font-size: 28px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+    .demo-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .demo-table-wrap {
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      overflow-y: auto;
+      max-height: 330px;
+      background: var(--surface);
+    }
+
+    .demo-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .demo-table th, .demo-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1.38;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .demo-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--surface-2);
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .demo-table tbody tr:hover { background: #FAF9F5; }
+    .demo-table tbody tr.row-error { background: #FEF8F7; }
+
+    .demo-pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .input {
+      padding: 9px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      font-size: 18px;
+      outline: none;
+    }
+    .input:focus { border-color: var(--accent); }
+
+    /* P09 Eye challenge */
+    .challenge-row { cursor: pointer; transition: background .15s; }
+    .challenge-row:hover { background: var(--surface-2); }
+    .challenge-row.revealed { background: #FDF7F6; }
+
+    /* P16 split layout */
+    .p16-layout {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 20px;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .mine-sidebar {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .mine-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 17px;
+      transition: all .15s;
+    }
+
+    .mine-item:hover { border-color: var(--accent); }
+    .mine-item.active { border-color: var(--accent); background: var(--accent-soft); }
+    .mine-item .mine-sub { display: block; font-size: 15px; color: var(--muted); margin-top: 2px; }
+    .mine-check {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+    .mine-item.checked .mine-check {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .quick-add-bar {
+      padding: 12px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* P21 Behind-the-scenes inspector & P18/P20 helpers */
+    .tab-bar {
+      display: flex;
+      gap: 12px;
+      border-bottom: 1.5px solid var(--line);
+      padding-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-btn.active-bad {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .tab-btn.active-good {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .code-leak {
+      background: #1B2026;
+      color: #E7ECEF;
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-family: var(--mono);
+      font-size: 16px;
+      line-height: 1.5;
+      max-height: 270px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+
+    /* P17 asymmetric 1+2 */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .tier-stack {
+      display: grid;
+      gap: 24px;
+    }
+
+    /* P18 Prompt cards */
+    .prompt-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .prompt-pre {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 0;
+      font-family: inherit;
+      font-size: 19px;
+      line-height: 1.48;
+      color: var(--ink);
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+      max-height: 520px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* P20 Executive Dashboard */
+    .dash-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .dash-kpi-card {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dash-kpi-card.accent {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .dash-kpi-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .dash-kpi-val {
+      font-family: var(--mono);
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dash-chart-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .95fr 1fr;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .dash-panel {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dash-panel h3 {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 155px 1fr 82px;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+    }
+
+    .bar-row.compact {
+      grid-template-columns: 78px 1fr 78px;
+    }
+
+    .bar-label {
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-track {
+      height: 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width .58s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .bar-fill.alt { background: #1D4ED8; }
+    .bar-fill.warm { background: var(--warn); }
+
+    .bar-val {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dash-pill-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Footer & Nav */
+    .footer {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      bottom: 24px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      color: var(--muted);
+      font-size: 20px;
+    }
+
+    .footer-takeaway {
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      padding: 6px 13px;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover { background: var(--surface-2); }
+    .nav-btn.auto-on {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .nav-page {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      min-width: 78px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Slide & Interactive Animations */
+    @keyframes slideFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes itemReveal {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes focusPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 4px rgba(15, 118, 110, .34), 0 0 0 9px rgba(15, 118, 110, .14);
+      }
+      50% {
+        box-shadow: 0 0 0 5px rgba(15, 118, 110, .52), 0 0 0 13px rgba(15, 118, 110, .2);
+      }
+    }
+
+    @keyframes dangerFocusPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 4px rgba(201, 59, 43, .34), 0 0 0 9px rgba(201, 59, 43, .14);
+      }
+      50% {
+        box-shadow: 0 0 0 5px rgba(201, 59, 43, .55), 0 0 0 13px rgba(201, 59, 43, .2);
+      }
+    }
+
+    @keyframes kpiBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes rowFlash {
+      0% { background: #FDE68A; }
+      100% { background: #FEF8F7; }
+    }
+
+    @keyframes hudDotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .45; transform: scale(.78); }
+    }
+
+    .slide.active {
+      animation: slideFadeIn .32s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .slide.active .kicker { animation: itemReveal .38s cubic-bezier(.22, 1, .36, 1) 0ms both; }
+    .slide.active h1 { animation: itemReveal .40s cubic-bezier(.22, 1, .36, 1) 50ms both; }
+    .slide.active .lead { animation: itemReveal .40s cubic-bezier(.22, 1, .36, 1) 90ms both; }
+    .slide.active .cover-meta { animation: itemReveal .42s cubic-bezier(.22, 1, .36, 1) 140ms both; }
+    .slide.active .big-quote { animation: itemReveal .42s cubic-bezier(.22, 1, .36, 1) 120ms both; }
+    .slide.active .interactive-zone { animation: itemReveal .40s cubic-bezier(.22, 1, .36, 1) 110ms both; }
+
+    .slide.active .card,
+    .slide.active .step-box,
+    .slide.active .prompt-card,
+    .slide.active .dash-kpi-card,
+    .slide.active .dash-panel {
+      animation: itemReveal .42s cubic-bezier(.22, 1, .36, 1) 100ms both;
+    }
+
+    .slide.active .grid-2 > *:nth-child(2),
+    .slide.active .grid-3 > *:nth-child(2),
+    .slide.active .grid-4 > *:nth-child(2),
+    .slide.active .step-row > *:nth-child(2),
+    .slide.active .dash-kpi-grid > *:nth-child(2),
+    .slide.active .dash-chart-grid > *:nth-child(2) { animation-delay: 170ms; }
+
+    .slide.active .grid-3 > *:nth-child(3),
+    .slide.active .grid-4 > *:nth-child(3),
+    .slide.active .step-row > *:nth-child(3),
+    .slide.active .dash-kpi-grid > *:nth-child(3),
+    .slide.active .dash-chart-grid > *:nth-child(3) { animation-delay: 240ms; }
+
+    .slide.active .grid-4 > *:nth-child(4),
+    .slide.active .dash-kpi-grid > *:nth-child(4) { animation-delay: 310ms; }
+
+    .slide.active .tier-stack > *:nth-child(1) { animation-delay: 170ms; }
+    .slide.active .tier-stack > *:nth-child(2) { animation-delay: 250ms; }
+
+    .slide.active .data-table tbody tr {
+      animation: itemReveal .36s cubic-bezier(.22, 1, .36, 1) 120ms both;
+    }
+    .slide.active .data-table tbody tr:nth-child(2) { animation-delay: 160ms; }
+    .slide.active .data-table tbody tr:nth-child(3) { animation-delay: 200ms; }
+    .slide.active .data-table tbody tr:nth-child(4) { animation-delay: 240ms; }
+    .slide.active .data-table tbody tr:nth-child(5) { animation-delay: 280ms; }
+    .slide.active .data-table tbody tr:nth-child(6) { animation-delay: 320ms; }
+    .slide.active .data-table tbody tr:nth-child(7) { animation-delay: 360ms; }
+
+    .demo-focus-ring {
+      position: relative;
+      z-index: 4;
+      animation: focusPulse .75s ease-in-out infinite !important;
+    }
+
+    .demo-focus-ring.danger-ring {
+      animation: dangerFocusPulse .75s ease-in-out infinite !important;
+    }
+
+    .kpi-bump {
+      animation: kpiBump .38s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .row-flash {
+      animation: rowFlash 1.2s ease-out;
+    }
+
+    .answer-reveal {
+      animation: itemReveal .34s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    /* Floating Auto-Demo HUD */
+    .demo-hud {
+      position: absolute;
+      top: 58px;
+      right: 96px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 6px 16px;
+      border: 1.5px solid var(--accent);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(22, 26, 29, .08);
+    }
+
+    .demo-hud .hud-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .demo-hud.running .hud-dot {
+      animation: hudDotPulse 1s ease-in-out infinite;
+    }
+
+    .demo-hud.done .hud-dot {
+      background: var(--ok);
+    }
+
+    .demo-hud.paused {
+      border-color: var(--warn);
+    }
+
+    .demo-hud.paused .hud-dot {
+      background: var(--warn);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="viewport">
+    <div class="stage" id="stage">
+      <div class="demo-hud hidden" id="demo-hud" aria-live="polite">
+        <span class="hud-dot" id="demo-hud-dot"></span>
+        <span id="demo-hud-text">自動演示準備中</span>
+        <button class="btn sm" id="demo-hud-pause" style="padding:4px 10px;font-size:14px">暫停 [P]</button>
+        <button class="btn primary sm" id="demo-hud-replay" style="padding:4px 10px;font-size:14px">重播 [R]</button>
+      </div>
+
+      <!-- P01｜封面 -->
+      <section class="slide cover active" data-title="別再跟一萬筆 Excel 硬拚">
+        <span class="kicker">公民科技體驗營｜新竹場</span>
+        <h1>別再跟一萬筆 Excel 硬拚</h1>
+        <p class="lead">不會寫程式也沒關係，安全打造你的公務小工具</p>
+        <div class="cover-meta">
+          <span>案例主線：新竹縣政府民政處 客家事務科「客語能力認證獎勵金稽核」</span>
+          <span>講師：高任翔（SeanGau）</span>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">按方向鍵或點擊右側按鈕切換投影片</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">01 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P02｜今天不學什麼，只帶走什麼 -->
+      <section class="slide" data-title="今天不學什麼，只帶走什麼">
+        <span class="kicker">開場定位</span>
+        <h1>今天不寫程式，只帶走四個判斷力</h1>
+        <div class="body-area">
+          <div class="grid-2">
+            <article class="card soft">
+              <span class="pill neutral">今天先放一邊</span>
+              <h2>不考這些技術門檻</h2>
+              <ul class="list">
+                <li>不用背任何 AI 英文縮寫或技術名詞</li>
+                <li>不用在現場下載安裝開發軟體</li>
+                <li>不要求看懂或手寫一行程式碼</li>
+              </ul>
+            </article>
+            <article class="card accent">
+              <span class="pill accent">今天帶回辦公室</span>
+              <h2>四個實用的工作方法</h2>
+              <ul class="list">
+                <li>分清楚「卡住的抱怨」跟「真正要解決的問題」</li>
+                <li>把承辦經驗拆成誰都看得懂的明確規則</li>
+                <li>先做假資料埋測試題，確定安全再套真清冊</li>
+                <li>看見延伸應用：做給長官看的統計看板，以及怎麼安全延伸到開放資料（Open Data）</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">不用懂程式、也不用背任何專有名詞，只要把平常審案子的經驗講清楚就行</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">02 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P03｜先看終點：互動 Demo #1 -->
+      <section class="slide" data-title="先看終點：點兩下就開的審核看板">
+        <span class="kicker">先看成品｜互動示範</span>
+        <h1>這就是等一下要拆解的終點畫面</h1>
+        <p class="lead">只是一個獨立檔案，點兩下就能在本機打開核對；先點點看下方的數據與「實測 10,000 筆」。</p>
+        <div class="body-area">
+          <div class="interactive-zone" id="demo1-zone">
+            <div class="demo-toolbar">
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <button class="btn primary sm" id="d1-stress-btn">實測載入 10,000 筆清冊</button>
+                <button class="btn sm" id="d1-reset-btn">還原 30 筆範例</button>
+                <span id="d1-perf-badge" class="pill accent">目前為 30 筆範例資料</span>
+              </div>
+              <span style="font-size:17px;color:var(--muted)">資料全程在本機瀏覽器運算，不傳送至任何外部主機</span>
+            </div>
+
+            <div class="kpi-strip" id="d1-kpis">
+              <button class="kpi-btn active" data-filter="all">
+                <span class="kpi-label">總申報案件</span>
+                <span class="kpi-val" data-kpi="total">0</span>
+              </button>
+              <button class="kpi-btn kpi-ok" data-filter="normal">
+                <span class="kpi-label">審核合格</span>
+                <span class="kpi-val" data-kpi="normal" style="color:var(--ok)">0</span>
+              </button>
+              <button class="kpi-btn kpi-danger" data-filter="duplicate">
+                <span class="kpi-label">疑似重複申請</span>
+                <span class="kpi-val" data-kpi="duplicate" style="color:var(--danger)">0</span>
+              </button>
+              <button class="kpi-btn kpi-warn" data-filter="downgrade">
+                <span class="kpi-label">高級後申請低級</span>
+                <span class="kpi-val" data-kpi="downgrade" style="color:var(--warn)">0</span>
+              </button>
+              <button class="kpi-btn kpi-danger" data-filter="other">
+                <span class="kpi-label">金額／證號／時序異常</span>
+                <span class="kpi-val" data-kpi="other" style="color:var(--danger)">0</span>
+              </button>
+            </div>
+
+            <div class="demo-table-wrap" style="max-height:285px">
+              <table class="demo-table">
+                <thead>
+                  <tr>
+                    <th style="width:70px">#</th>
+                    <th style="width:110px">狀態</th>
+                    <th style="width:120px">姓名</th>
+                    <th style="width:140px">身分證</th>
+                    <th style="width:240px">申請機關</th>
+                    <th style="width:150px">腔調與級別</th>
+                    <th style="width:110px">金額</th>
+                    <th>稽核判斷說明</th>
+                  </tr>
+                </thead>
+                <tbody id="d1-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="demo-pager">
+              <span id="d1-count-info">顯示 0 筆</span>
+              <div style="display:flex;align-items:center;gap:10px">
+                <button class="btn sm" id="d1-prev-page">上一頁</button>
+                <span id="d1-page-info" class="mono">1 / 1</span>
+                <button class="btn sm" id="d1-next-page">下一頁</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">先看見結果，接下來我們倒推這工具怎麼安全長出來</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">03 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P04｜表面抱怨 vs. 真正問題 -->
+      <section class="slide" data-title="表面抱怨與真正問題">
+        <span class="kicker">第一段｜判斷需求</span>
+        <h1>先分清楚：什麼是「抱怨」，什麼是「問題」</h1>
+        <p class="lead">以新竹縣府客家事務科承辦「客語／台語認證獎勵金」為例：</p>
+        <div class="body-area">
+          <div class="grid-2">
+            <article class="card soft">
+              <span class="pill neutral">每天聽到的表面抱怨</span>
+              <h2>檔案好卡、長官一問又要重算半天</h2>
+              <ul class="list">
+                <li>勾稽用 Excel 累積超過 11,000 筆，輸入人名就要等 30 秒以上</li>
+                <li>開新檔輸入再貼回去，主表還是越貼越慢</li>
+                <li>長官臨時問今年進度或各區發放統計時，又要重拉樞紐分析表算半天</li>
+              </ul>
+            </article>
+            <article class="card accent">
+              <span class="pill accent">抽絲剝繭後的真正問題</span>
+              <h2>真正卡住業務的兩件事</h2>
+              <ul class="list">
+                <li><strong>無法快速勾稽</strong>：收件時沒辦法馬上核對「有沒有重複領、違規領或填錯金額」</li>
+                <li><strong>統計無法即時呈現</strong>：現狀數字散在萬筆明細裡，每次長官詢問都要重頭整理資料</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">只解「卡頓」會越補越卡，看懂「真正要查什麼」才選得到對的方法</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">04 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P05｜為什麼不架新系統或買現成商業軟體？ -->
+      <section class="slide" data-title="為什麼不架新系統或買現成商業軟體">
+        <span class="kicker">第一段｜環境限制</span>
+        <h1>為什麼不請資訊室架新系統，或買現成商業軟體？</h1>
+        <p class="lead">一開始我們也評估過現成的商業軟體或套裝資料庫，但對照公務機關這三個現場限制後決定捨棄。</p>
+        <div class="body-area">
+          <div class="grid-3">
+            <article class="card">
+              <span class="num-badge">01</span>
+              <h2>不能隨便架機器</h2>
+              <p>機關要申請新主機、開對外連線、過弱點掃描流程冗長，往往一等就是好幾個月，急用等不起。</p>
+            </article>
+            <article class="card">
+              <span class="num-badge">02</span>
+              <h2>個資審查嚴格</h2>
+              <p>清冊裡有姓名與身分證字號，若放在外部雲端或商業平台，個資落地與資安審查就有疑慮。</p>
+            </article>
+            <article class="card">
+              <span class="num-badge">03</span>
+              <h2>承辦人會輪調</h2>
+              <p>系統越複雜，只要一換承辦人就沒人會維護，最後往往淪為蚊子館，又退回用 Excel 硬撐。</p>
+            </article>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">做工具的第一步不是選最厲害的技術，而是先認清機關現場限制，避開一定會卡死的路</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">05 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P06｜挑解法的四把尺 -->
+      <section class="slide" data-title="挑解法的四把尺">
+        <span class="kicker">第一段｜選型標準</span>
+        <h1>公務小工具的選型四把尺</h1>
+        <p class="lead">面對公務現場，我們改用這四個標準來挑做法：</p>
+        <div class="body-area">
+          <div class="grid-4">
+            <article class="card">
+              <span class="num-badge">1</span>
+              <h2>先解最痛的八成</h2>
+              <p>先解決「快速勾稽重複與異常」，不求一開始就做滿整套簽核大系統。</p>
+            </article>
+            <article class="card">
+              <span class="num-badge">2</span>
+              <h2>換人接手也能用</h2>
+              <p>不用裝軟體、不用記帳號密碼、不用煩惱誰要維護伺服器。</p>
+            </article>
+            <article class="card accent">
+              <span class="num-badge">3</span>
+              <h2>個資留在自己電腦</h2>
+              <p>真實名冊只在本機處理，不傳到任何雲端主機或 AI 服務。</p>
+            </article>
+            <article class="card">
+              <span class="num-badge">4</span>
+              <h2>隨時能匯回 Excel</h2>
+              <p>核對完一鍵匯出清冊交差，不被新工具綁架原本的公文流程。</p>
+            </article>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">好的公務解法不用複雜，承辦人明天打開就能安全交接才重要</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">06 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P07｜最後選出的做法 -->
+      <section class="slide" data-title="一個點兩下就開的網頁檔">
+        <span class="kicker">第一段｜方案落地</span>
+        <h1>最後選出的做法：一個像 PDF 一樣的網頁檔</h1>
+        <p class="lead">沒有主機、不用安裝，就只是一個單純的檔案（<span class="mono">.html</span>），放在資料夾裡就能直接用。</p>
+        <div class="body-area">
+          <div class="step-row three">
+            <article class="step-box">
+              <span class="num-badge">01</span>
+              <h2>點兩下直接打開</h2>
+              <p>跟開 PDF 一樣簡單，直接用公務電腦原本就有的 Edge 或 Chrome 瀏覽器開啟。</p>
+            </article>
+            <article class="step-box">
+              <span class="num-badge">02</span>
+              <h2>資料只在本機運算</h2>
+              <p>把清冊匯入畫面後，所有的比對與篩選都在自己電腦記憶體裡完成，不會上網。</p>
+            </article>
+            <article class="step-box">
+              <span class="num-badge">03</span>
+              <h2>核對完匯出交差</h2>
+              <p>一秒抓出有問題的案件，修正後直接匯出整份清冊檔案，接回原本的核銷作業。</p>
+            </article>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">把工具縮成一個獨立檔案，交接時只要寄這個檔案給下一位承辦人就好</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">07 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P08｜為什麼 AI 常做出不能用的東西？ -->
+      <section class="slide" data-title="為什麼 AI 常做出不能用的東西">
+        <span class="kicker">第二段｜任務拆解</span>
+        <h1>為什麼 AI 常做出「好看但不能用」的東西？</h1>
+        <p class="lead">因為 AI 不知道你的獎勵要點，也沒看過你們科內的審核眉角。</p>
+        <div class="body-area">
+          <div class="grid-2">
+            <article class="card soft">
+              <span class="pill danger">模糊許願的結果</span>
+              <h2>「幫我做一個客語補助審核系統，不要卡」</h2>
+              <p style="margin-top:12px">AI 聽不懂什麼叫「違規」，只能自己亂猜欄位、寫一個長得很漂亮但核對邏輯全錯的介面，你還要花更多時間改。</p>
+            </article>
+            <article class="card accent">
+              <span class="pill accent">先拆規格再給 AI</span>
+              <h2>「我有這 15 個欄位，請幫我抓這 5 種錯誤」</h2>
+              <p style="margin-top:12px">把承辦人腦中的判斷條件一條一條寫出來，AI 不用瞎猜，一次就能做出真正能幫你擋掉錯件的工具。</p>
+            </article>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">承辦人的業務經驗才是核心，AI 只是幫你把規則變成畫面的助手</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">08 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P09｜互動 Demo #2：固定四問與眼力挑戰 -->
+      <section class="slide" data-title="固定四問與承辦人眼力挑戰">
+        <span class="kicker">第二段｜全場一起練</span>
+        <h1>問這四個問題，把腦中的經驗拆出來</h1>
+        <div class="body-area">
+          <div class="grid-2" style="grid-template-columns: .75fr 1.25fr; align-items:stretch;">
+            <article class="card">
+              <h2>固定四問拆解法</h2>
+              <ul class="list" style="margin-top:12px">
+                <li><strong>1. 資料長怎樣？</strong>（Excel 有哪些欄位）</li>
+                <li><strong>2. 誰在什麼時候用？</strong>（承辦人收件核對時）</li>
+                <li><strong>3. 怎樣算對、怎樣算錯？</strong>（明確的判斷條件）</li>
+                <li><strong>4. 畫面要幫我看什麼？</strong>（亮燈警示、原因、匯出）</li>
+              </ul>
+              <p style="margin-top:auto;font-size:21px;color:var(--accent);font-weight:700">右邊這 5 筆資料看起來都很正常，你抓得出哪 4 個地方怪怪的嗎？點擊每一列試試看。</p>
+            </article>
+
+            <div class="interactive-zone">
+              <div class="demo-toolbar">
+                <strong style="font-size:21px">承辦人眼力挑戰（點擊表格列揭曉問題）</strong>
+                <div style="display:flex;gap:8px">
+                  <button class="btn primary sm" id="d2-reveal-all">全部揭曉</button>
+                  <button class="btn sm" id="d2-hide-all">收合答案</button>
+                </div>
+              </div>
+              <div style="border:1.5px solid var(--line);border-radius:12px;overflow:hidden">
+                <table class="demo-table" id="d2-table">
+                  <thead>
+                    <tr>
+                      <th>姓名／身分</th>
+                      <th>身分證</th>
+                      <th>年度／腔調級別</th>
+                      <th>金額／日期</th>
+                      <th style="width:280px">判斷結果</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="challenge-row" data-reveal="金額有誤：公教初級標準是 1,800，這裡填成學生價 2,000">
+                      <td><strong>羅仕榮</strong><br><span style="font-size:15px;color:var(--muted)">公教人員</span></td>
+                      <td class="mono">K123456706</td>
+                      <td>113 年・四縣初級</td>
+                      <td><strong>NT$ 2,000</strong><br><span style="font-size:15px;color:var(--muted)">測 2024/09/07</span></td>
+                      <td class="d2-status"><span class="pill neutral">點擊這列猜猜看</span></td>
+                    </tr>
+                    <tr class="challenge-row" data-reveal="前置紀錄（正常）：112 年已領過四縣「高級」">
+                      <td><strong>鍾志偉</strong><br><span style="font-size:15px;color:var(--muted)">竹東國中教師</span></td>
+                      <td class="mono">J122334451</td>
+                      <td>112 年・四縣高級</td>
+                      <td>NT$ 10,000<br><span style="font-size:15px;color:var(--muted)">測 2023/10/14</span></td>
+                      <td class="d2-status"><span class="pill neutral">點擊這列猜猜看</span></td>
+                    </tr>
+                    <tr class="challenge-row" data-reveal="降級違規：112 年領過高級，113 年回頭報「初級」">
+                      <td><strong>鍾志偉</strong><br><span style="font-size:15px;color:var(--muted)">竹東鎮公所送件</span></td>
+                      <td class="mono">J122334451</td>
+                      <td>113 年・四縣初級</td>
+                      <td>NT$ 1,800<br><span style="font-size:15px;color:var(--muted)">測 2024/09/07</span></td>
+                      <td class="d2-status"><span class="pill neutral">點擊這列猜猜看</span></td>
+                    </tr>
+                    <tr class="challenge-row" data-reveal="身分證錯碼：J199999999 不符檢核碼，一定有打錯字">
+                      <td><strong>邱冠宇</strong><br><span style="font-size:15px;color:var(--muted)">民眾</span></td>
+                      <td class="mono"><strong>J199999999</strong></td>
+                      <td>113 年・海陸中級</td>
+                      <td>NT$ 2,800<br><span style="font-size:15px;color:var(--muted)">測 2024/10/05</span></td>
+                      <td class="d2-status"><span class="pill neutral">點擊這列猜猜看</span></td>
+                    </tr>
+                    <tr class="challenge-row" data-reveal="時序寫反：登載日 08/15 早於測驗日 10/05，還沒考就登載？">
+                      <td><strong>葉佩珊</strong><br><span style="font-size:15px;color:var(--muted)">民眾</span></td>
+                      <td class="mono">J224466887</td>
+                      <td>113 年・饒平中級</td>
+                      <td>NT$ 2,800<br><strong>登 08/15｜測 10/05</strong></td>
+                      <td class="d2-status"><span class="pill neutral">點擊這列猜猜看</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">你原本在表格裡「覺得怪怪的」直覺，就是電腦最需要的檢查規則</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">09 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P10｜5 條明確規則 -->
+      <section class="slide" data-title="把怕領錯拆成 5 條白話規則">
+        <span class="kicker">第二段｜規則清單</span>
+        <h1>把「怕重複領、怕填錯」拆成 5 條白話規則</h1>
+        <div class="body-area">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:90px">規則</th>
+                <th style="width:270px">檢查項目</th>
+                <th style="width:320px">比對哪些欄位</th>
+                <th>白話判斷邏輯</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono"><strong>01</strong></td>
+                <td><span class="pill danger">疑似重複申請</span></td>
+                <td>身分證 ＋ 腔調 ＋ 級別</td>
+                <td>同一個人、同一腔調、同一級別只能領一次；包含跨機關或跨年度重複送件。</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>02</strong></td>
+                <td><span class="pill warn">高級後申請低級</span></td>
+                <td>身分證 ＋ 年度日期 ＋ 級別</td>
+                <td>先按測驗時間排序，若曾領過高級或中高級，後續不能回頭請領初級或基礎級。</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>03</strong></td>
+                <td><span class="pill warn">獎勵金額不符</span></td>
+                <td>人員區分 ＋ 級別 ＋ 金額</td>
+                <td>學生與公教／民眾補助標準不同（例如初級 2,000 vs. 1,800），金額不對就亮燈。</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>04</strong></td>
+                <td><span class="pill danger">身分證號錯誤</span></td>
+                <td>身分證字號</td>
+                <td>用中華民國身分證檢核碼公式檢查，抓出少一碼、英文打錯或數字誤植。</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>05</strong></td>
+                <td><span class="pill danger">時序邏輯異常</span></td>
+                <td>測驗日期 ＋ 登載日期</td>
+                <td>登載日期不可早於測驗日期，避免年份或月份輸入誤植。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">這五條規則寫完，業務就從「看運氣人工對」變成「有標準可依循」</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">10 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P11｜萬用需求單 -->
+      <section class="slide" data-title="一份萬用需求單">
+        <span class="kicker">第二段｜拆解成果</span>
+        <h1>拆完這頁，你就寫好一份「萬用需求單」</h1>
+        <div class="body-area">
+          <div class="grid-2">
+            <article class="card">
+              <span class="pill accent">輸入：15 個既有欄位</span>
+              <h2>直接沿用原本 Excel 表頭</h2>
+              <p style="font-size:22px;line-height:1.7">申請機關單位、職稱、人員區分、姓名、身分證字號、腔調別、腔調編號、級別、級別編號、獎勵金額、預算年度、認證年度、登載日期、測驗日期、備註。</p>
+            </article>
+            <article class="card accent">
+              <span class="pill accent">這份清單的三種用途</span>
+              <h2>寫一次，到處都能用</h2>
+              <ul class="list" style="margin-top:8px">
+                <li><strong>交給 AI</strong>：AI 能照著規格一次生成對的工具</li>
+                <li><strong>交給資訊室</strong>：工程師不用反覆跟你來回確認規則</li>
+                <li><strong>寫委外規格</strong>：廠商交貨時直接拿這份清單驗收</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">把需求講清楚，比自己會寫程式更值錢</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">11 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P12｜第一條紅線 -->
+      <section class="slide" data-title="用 AI 的第一條紅線">
+        <span class="kicker warn">第三段｜保護個資</span>
+        <h1>用 AI 幫忙做工具，先守住這條紅線</h1>
+        <div class="body-area">
+          <div class="big-quote danger">
+            <div class="headline">絕對不要把含有真實姓名、身分證字號的公務清冊，直接丟進任何雲端 AI！</div>
+            <p>不管用的是哪一家的免費或付費對話視窗，只要貼上去，真實縣民的個資就離開你的電腦了。接下來我們看：<strong>不給真資料，怎麼一樣讓 AI 把工具做好？</strong></p>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">不交出真實個資，照樣能把好用的審核工具做出來</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">12 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P13｜不給真資料怎麼做？ -->
+      <section class="slide" data-title="不給真資料怎麼請 AI 做工具">
+        <span class="kicker">第三段｜安全做法</span>
+        <h1>只給「空白欄位表頭」，讓 AI 先生練習假資料</h1>
+        <p class="lead">AI 只需要知道「表格長什麼樣子」，完全不需要知道「真實申請人是誰」。</p>
+        <div class="body-area">
+          <div class="step-row three">
+            <article class="step-box" style="border-color:#E7A9A2;background:var(--danger-soft)">
+              <span class="pill danger">絕對不給</span>
+              <h2>真實縣民名冊</h2>
+              <p>那一萬多筆真正的姓名、身分證字號與電話，全程留在你的公務電腦裡。</p>
+            </article>
+            <article class="step-box">
+              <span class="pill accent">只給這些</span>
+              <h2>欄位標題 ＋ 5 條規則</h2>
+              <p>只告訴 AI：我有這 15 個欄位名稱，腔調有四縣／海陸等，獎勵金標準各是多少。</p>
+            </article>
+            <article class="step-box" style="border-color:var(--accent);background:var(--accent-soft)">
+              <span class="pill ok">AI 產出</span>
+              <h2>100 筆虛構測試檔</h2>
+              <p>格式跟真檔案一模一樣（連身分證檢核碼都合法），但人名全部是電腦亂數編出來的。</p>
+            </article>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">用長得像真檔案的假資料當替身，就能放心讓 AI 開發與測試</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">13 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P14｜故意埋 7 顆地雷 -->
+      <section class="slide" data-title="在假資料裡故意埋地雷">
+        <span class="kicker">第三段｜驗收考卷</span>
+        <h1>關鍵一招：請 AI 在假資料裡故意埋「地雷」</h1>
+        <p class="lead">這就像先出好一份「考卷與標準答案」，等工具做好後拿來考驗它，看它抓不抓得到。</p>
+        <div class="body-area">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:150px">測試人頭</th>
+                <th style="width:220px">刻意設計的違規類型</th>
+                <th>這顆地雷在考驗工具什麼能力？</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>彭家豪</strong></td><td><span class="pill danger">同年度跨機關重複</span></td><td>113 年在竹東鎮公所領過海陸初級，又經縣府教育局再送一次。</td></tr>
+              <tr><td><strong>溫淑芬</strong></td><td><span class="pill danger">跨年度重複請領</span></td><td>112 年領過四縣中級，113 年又送一次相同的四縣中級。</td></tr>
+              <tr><td><strong>鍾志偉</strong></td><td><span class="pill warn">高級後報初級</span></td><td>112 年已領高級 10,000 元，113 年回頭申領初級 1,800 元。</td></tr>
+              <tr><td><strong>范姜玉珠</strong></td><td><span class="pill warn">中高級後報基礎級</span></td><td>112 年已領學生組中高級，113 年回頭申領基礎級。</td></tr>
+              <tr><td><strong>羅仕榮</strong></td><td><span class="pill warn">獎勵金額誤填</span></td><td>身分為公教人員報初級（應 1,800 元），卻誤填成學生價 2,000 元。</td></tr>
+              <tr><td><strong>邱冠宇</strong></td><td><span class="pill danger">身分證號錯碼</span></td><td>證號故意設為 <span class="mono">J199999999</span>，檢查能否算出檢核碼有誤。</td></tr>
+              <tr><td><strong>葉佩珊</strong></td><td><span class="pill danger">日期前後倒置</span></td><td>登載日（2024/08/15）早於測驗日（2024/10/05）。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">7 顆地雷全部抓到，才代表工具真的聽懂規則，不是在演戲</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">14 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P15｜真資料與 AI 分開走 -->
+      <section class="slide" data-title="真資料與 AI 分開走">
+        <span class="kicker">第三段｜安全流程</span>
+        <h1>一張圖記住：假資料拿去問 AI，真資料留在電腦</h1>
+        <div class="body-area">
+          <div class="grid-2">
+            <article class="card">
+              <span class="pill accent">左區｜連線用 AI（完全沒有個資）</span>
+              <h2>在網路上做工具、驗收考卷</h2>
+              <div class="step-row three" style="gap:18px;margin-top:16px">
+                <div class="step-box" style="padding:20px 16px">
+                  <h3>1. 給規格</h3>
+                  <p style="font-size:19px">貼上 15 欄表頭與 5 條規則</p>
+                </div>
+                <div class="step-box" style="padding:20px 16px">
+                  <h3>2. 產地雷</h3>
+                  <p style="font-size:19px">生 100 筆含 7 顆地雷假資料</p>
+                </div>
+                <div class="step-box" style="padding:20px 16px">
+                  <h3>3. 驗過關</h3>
+                  <p style="font-size:19px">確定 7 個地雷全被抓出來</p>
+                </div>
+              </div>
+            </article>
+            <article class="card accent">
+              <span class="pill ok">右區｜回到公務電腦（保護真個資）</span>
+              <h2>下載檔案後，在本機套真實清冊</h2>
+              <div class="step-row three" style="gap:18px;margin-top:16px">
+                <div class="step-box" style="padding:20px 16px">
+                  <h3>4. 存單機檔</h3>
+                  <p style="font-size:19px">把驗收過關的 <span class="mono">.html</span> 下載回電腦</p>
+                </div>
+                <div class="step-box" style="padding:20px 16px">
+                  <h3>5. 匯真清冊</h3>
+                  <p style="font-size:19px">點兩下打開，載入真實 CSV</p>
+                </div>
+                <div class="step-box" style="padding:20px 16px">
+                  <h3>6. 印出清冊</h3>
+                  <p style="font-size:19px">一秒看結果，真資料從未上網</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">把「做工具」跟「看真資料」切在兩邊，就能同時用上 AI 又守住個資</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">15 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P16｜互動 Demo #3：7 顆地雷驗收與即時新增測試 -->
+      <section class="slide" data-title="實機驗收：7 顆地雷全部抓到了嗎">
+        <span class="kicker">第三段｜現場驗收</span>
+        <h1>現場驗收：7 顆地雷有沒有全部抓到？</h1>
+        <div class="body-area">
+          <div class="p16-layout interactive-zone" style="padding:0;background:transparent;border:0">
+            <aside class="mine-sidebar">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <h3>7 顆地雷點名清單</h3>
+                <button class="btn sm" id="d3-show-all">顯示全部</button>
+              </div>
+              <p style="font-size:16px;color:var(--muted)">點擊任一人名，右邊立刻列出關聯案件並勾選驗收：</p>
+              <div id="d3-mine-list" style="display:flex;flex-direction:column;gap:8px;overflow-y:auto"></div>
+            </aside>
+
+            <div class="interactive-zone" style="min-height:0">
+              <div class="demo-toolbar">
+                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                  <input type="text" class="input" id="d3-search" placeholder="搜尋姓名、身分證、機關..." style="width:260px">
+                  <select class="input" id="d3-filter">
+                    <option value="all">全部狀態</option>
+                    <option value="issues">僅看異常案件</option>
+                    <option value="duplicate">疑似重複申請</option>
+                    <option value="downgrade">高級後申請低級</option>
+                    <option value="other">金額／證號／時序異常</option>
+                    <option value="normal">審核合格</option>
+                  </select>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <input type="file" id="d3-csv-input" accept=".csv" class="hidden">
+                  <button class="btn sm" id="d3-import-btn">載入本機 CSV</button>
+                  <button class="btn primary sm" id="d3-export-btn">匯出稽核結果 CSV</button>
+                  <button class="btn sm" id="d3-reset-btn">重設範例</button>
+                </div>
+              </div>
+
+              <div class="quick-add-bar">
+                <strong style="font-size:17px">現場新增一筆試試看：</strong>
+                <button class="btn sm" id="d3-preset-dup">模擬「彭家豪」跨單位再送件</button>
+                <button class="btn sm" id="d3-preset-amt">模擬「公教初級」誤填 2,000 元</button>
+                <span id="d3-summary-line" class="mono" style="margin-left:auto;font-size:16px;font-weight:700;color:var(--accent)"></span>
+              </div>
+
+              <div class="demo-table-wrap" style="max-height:365px">
+                <table class="demo-table">
+                  <thead>
+                    <tr>
+                      <th style="width:60px">#</th>
+                      <th style="width:105px">狀態</th>
+                      <th style="width:110px">姓名</th>
+                      <th style="width:135px">身分證</th>
+                      <th style="width:225px">申請機關</th>
+                      <th style="width:155px">腔調／級別</th>
+                      <th style="width:95px">金額</th>
+                      <th>稽核原因與關聯筆號</th>
+                    </tr>
+                  </thead>
+                  <tbody id="d3-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="demo-pager">
+                <span id="d3-count-info">顯示 0 筆</span>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <button class="btn sm" id="d3-prev-page">上一頁</button>
+                  <span id="d3-page-info" class="mono">1 / 1</span>
+                  <button class="btn sm" id="d3-next-page">下一頁</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">小提醒：工具幫你把異常挑出來「初篩」，最終核銷與覆核還是由承辦人確認</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">16 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P17｜接下來 60 分鐘：分級實作 -->
+      <section class="slide" data-title="分級動手做：完成 L1 就是 100 分">
+        <span class="kicker">第四段｜分級實作</span>
+        <h1>接下來 60 分鐘：填完 L1 拆解單就是 100 分</h1>
+        <div class="body-area">
+          <div class="tier-grid">
+            <article class="card accent" style="justify-content:center;padding:42px">
+              <span class="pill accent">L1 基礎｜全員必做（100 分達標）</span>
+              <h2 style="font-size:40px;margin-top:8px">完成你的「業務問題拆解單」</h2>
+              <p style="font-size:26px">拿出「問題拆解單」，挑一張自己業務最頭痛的 Excel，寫下這三件事：</p>
+              <ul class="list" style="margin-top:8px">
+                <li><strong>5–8 個關鍵欄位</strong>（表格長什麼樣子）</li>
+                <li><strong>3 條判斷規則</strong>（怎樣算重複、算填錯）</li>
+                <li><strong>3 個虛構地雷案例</strong>（等一下用來驗收工具）</li>
+              </ul>
+            </article>
+            <div class="tier-stack">
+              <article class="card" style="padding:30px">
+                <span class="pill ok">L2 進階｜免存檔體驗做工具</span>
+                <h2>把拆解單貼進 AI，用內建預覽看結果</h2>
+                <p style="font-size:23px">請 AI 先生假資料、再用 <strong>AI 內建預覽畫面（Canvas / Artifacts）</strong> 跑出互動審核看板，零存檔、零副檔名門檻，親自拿 3 個地雷驗收！</p>
+              </article>
+              <article class="card soft" style="padding:30px">
+                <span class="pill neutral">L3 挑戰｜幫長官多做一頁統計看板</span>
+                <h2>加上不含個人明細的統計圖表頁籤</h2>
+                <p style="font-size:23px">寫出長官最常問的 3 個統計數字（如各鄉鎮人數、金額總計、各類別比例），請 AI 在看板多加一頁只顯示彙總數字的圖表頁籤。</p>
+              </article>
+            </div>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">今天重點在「把自己的業務拆清楚」，不用趕著做出完美成品</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">17 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P18｜互動 Demo #4：一鍵複製兩步驟指令 -->
+      <section class="slide" data-title="實作小抄：直接複製貼上的兩步驟指令">
+        <span class="kicker">第四段｜實作小抄</span>
+        <h1>想試 L2 的朋友，這兩步驟指令直接複製貼上</h1>
+        <div class="body-area">
+          <div class="grid-2 interactive-zone" style="background:transparent;border:0;padding:0">
+            <article class="prompt-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                <div>
+                  <span class="pill accent">第一步</span>
+                  <h2 style="margin-top:6px">生假資料 ＋ 埋 3 顆地雷</h2>
+                </div>
+                <button class="btn primary" data-copy-target="prompt-1">複製這段指令</button>
+              </div>
+              <pre class="prompt-pre" id="prompt-1">我是一名公務員，表格欄位有：
+[貼上第二區第 1 題的欄位]
+
+審核規則是：
+1. [貼上規則 ①]
+2. [貼上規則 ②]
+3. [貼上規則 ③]
+
+請幫我產生 20 筆完全虛構的假資料，並刻意埋入以下 3 筆違反規則的測試案例：
+- 地雷 1：[貼上地雷案例 ①]
+- 地雷 2：[貼上地雷案例 ②]
+- 地雷 3：[貼上地雷案例 ③]
+
+最後請告訴我這 3 筆地雷分別是哪幾號，方便我等一下驗收。</pre>
+            </article>
+
+            <article class="prompt-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                <div>
+                  <span class="pill ok">第二步｜直接用 AI 預覽畫面驗收</span>
+                  <h2 style="margin-top:6px">生單頁互動看板並檢查地雷</h2>
+                </div>
+                <button class="btn primary" data-copy-target="prompt-2">複製這段指令</button>
+              </div>
+              <pre class="prompt-pre" id="prompt-2">請根據上面的欄位、規則與這 20 筆假資料，做一個單頁互動審核看板，讓我看得到異常總數、能篩選違規案件並用白話顯示原因。
+預設請直接載入剛才的 20 筆假資料，方便我在預覽畫面檢查那 3 個地雷有沒有全抓到！</pre>
+            </article>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">如果預覽畫面沒抓到地雷，不用改程式，直接告訴 AI「第幾筆應該抓出什麼錯」就好</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">18 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P19｜學員成果分享（10 分鐘） -->
+      <section class="slide" data-title="學員成果分享">
+        <span class="kicker">第四段｜成果分享（10 分鐘）</span>
+        <h1>成果分享：只聊業務拆解，不比誰的畫面華麗</h1>
+        <div class="body-area" style="gap:26px">
+          <div class="grid-3">
+            <article class="card">
+              <span class="num-badge">1</span>
+              <h2>你挑了什麼業務</h2>
+              <p>原本哪張表格最常讓同事卡住、算錯或反覆人工對半天？</p>
+            </article>
+            <article class="card">
+              <span class="num-badge">2</span>
+              <h2>拆出哪 3 條規則</h2>
+              <p>你把哪些承辦經驗寫成了誰都看得懂的明確判斷條件？</p>
+            </article>
+            <article class="card">
+              <span class="num-badge">3</span>
+              <h2>埋了哪 3 顆地雷</h2>
+              <p>你設計了什麼虛構違規案例，來考驗工具到底有沒有真抓到？</p>
+            </article>
+          </div>
+          <div class="big-quote" style="padding:32px 44px">
+            <div class="headline" style="font-size:36px">邀請 2–3 組分享你的問題拆解單——把業務規則與地雷講清楚，就是今天最厲害的成果！</div>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">會不會寫程式不重要，能把業務規則拆成驗收考卷才是真功夫</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">19 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P20｜第五段：延伸展示長官現狀統計 Dashboard -->
+      <section class="slide" data-title="延伸展示：長官現狀統計儀表板">
+        <span class="kicker">第五段｜延伸應用</span>
+        <h1>以後長官一直問現狀？開這張 Dashboard 就好！</h1>
+        <div class="body-area">
+          <div class="interactive-zone" id="demo4-dash">
+            <div class="demo-toolbar">
+              <div id="d4-year-filters" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <button class="btn sm dash-pill-btn active" data-year="all">全部年度</button>
+                <button class="btn sm dash-pill-btn" data-year="112">112 年度</button>
+                <button class="btn sm dash-pill-btn" data-year="113">113 年度</button>
+                <button class="btn sm dash-pill-btn" data-year="114">114 年度</button>
+                <button class="btn primary sm" id="d4-toggle-10k" style="margin-left:8px">切換 10,000 筆規模模擬</button>
+              </div>
+              <span id="d4-scale-badge" class="pill ok">已去識別化：僅顯示合格案彙總統計，不含姓名與證號</span>
+            </div>
+
+            <div class="dash-kpi-grid">
+              <div class="dash-kpi-card accent">
+                <span class="dash-kpi-label">合格核發件數</span>
+                <span class="dash-kpi-val" id="d4-kpi-count">0 件</span>
+              </div>
+              <div class="dash-kpi-card">
+                <span class="dash-kpi-label">總核發獎勵金額</span>
+                <span class="dash-kpi-val" id="d4-kpi-amount">NT$ 0</span>
+              </div>
+              <div class="dash-kpi-card">
+                <span class="dash-kpi-label">涵蓋機關／學校數</span>
+                <span class="dash-kpi-val" id="d4-kpi-agencies">0 個</span>
+              </div>
+              <div class="dash-kpi-card">
+                <span class="dash-kpi-label">最多報考腔調</span>
+                <span class="dash-kpi-val" id="d4-kpi-dialect">—</span>
+              </div>
+            </div>
+
+            <div class="dash-chart-grid">
+              <div class="dash-panel">
+                <h3>各鄉鎮／機關通過人數（Top 5）</h3>
+                <div class="bar-list" id="d4-agency-bars"></div>
+              </div>
+              <div class="dash-panel">
+                <h3>腔調別分布比例</h3>
+                <div class="bar-list" id="d4-dialect-bars"></div>
+              </div>
+              <div class="dash-panel">
+                <h3>各級別比例 ＋ 年度趨勢</h3>
+                <div class="bar-list" id="d4-level-bars"></div>
+                <div style="border-top:1px solid var(--line);padding-top:8px;margin-top:2px">
+                  <div class="bar-list" id="d4-year-bars"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">做完稽核抓錯，同一份資料順手就能生出統計看板，長官隨時問現狀一秒回答</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">20 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P21｜全場一起判斷：這張統計看板能直接放上網嗎？ -->
+      <section class="slide" data-title="統計看板對外公開的資安紅線">
+        <span class="kicker warn">第五段｜全場一起判斷</span>
+        <h1>這張統計看板想給外面看，可以直接放上網嗎？</h1>
+        <div class="body-area">
+          <div class="interactive-zone" style="gap:14px;padding:20px 24px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+              <div style="display:flex;align-items:center;gap:14px">
+                <button class="btn danger" id="p21-reveal-btn">點擊揭曉答案與資安紅線</button>
+                <span style="font-size:20px;color:var(--muted)">2 分鐘全場舉手猜猜看：可以，還是不行？</span>
+              </div>
+              <span class="pill accent">We Do 全場互動判斷</span>
+            </div>
+
+            <div id="p21-answer" class="hidden" style="padding:12px 16px;border-radius:10px;background:var(--warn-soft);border:1.5px solid #F59E0B">
+              <p style="font-size:22px;font-weight:900;color:var(--ink);margin:0">關鍵看網頁背後藏了什麼！只有「已去識別化的統計數字」可以，若檔案背後還夾帶原始名冊就絕對不行！</p>
+            </div>
+
+            <div class="grid-2" style="gap:18px">
+              <article class="card danger" style="padding:20px 24px;gap:10px">
+                <span class="pill danger">絕對不能放上網</span>
+                <h2 style="font-size:26px">承辦人明細清冊（含姓名、身分證）</h2>
+                <p style="font-size:20px;color:var(--ink)">永遠只留在承辦人本機電腦裡離線使用。<strong>切記：公開網頁背後也絕對不能偷藏整份原始名冊</strong>，否則懂電腦的人一秒就全搬走。</p>
+              </article>
+              <article class="card accent" style="padding:20px 24px;gap:10px">
+                <span class="pill ok">已去識別化，可以放心對外</span>
+                <h2 style="font-size:26px">統計儀表板（只有總數、比例、趨勢）</h2>
+                <p style="font-size:20px;color:var(--ink)">已經完全拿掉個人資料，只剩下各鄉鎮、腔調與級別的統計彙總——可以直接截圖給長官，或只把「統計數字本身」公開上網。</p>
+              </article>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                <div style="display:flex;gap:10px">
+                  <button class="tab-btn active-bad" id="p21-tab-bad" style="padding:7px 14px;font-size:17px">偷看危險版背後：誤包原始清冊</button>
+                  <button class="tab-btn" id="p21-tab-good" style="padding:7px 14px;font-size:17px">偷看安全版背後：只留去識別化統計</button>
+                </div>
+                <span class="pill danger" id="p21-code-badge">危險：路人按 F12 就看到全縣名冊</span>
+              </div>
+              <pre class="code-leak" id="p21-code" style="max-height:135px"></pre>
+            </div>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">明細留本機自己審，統計去識別化才能往外傳——守住這條線，就不會誤踩個資地雷</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">21 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P22｜從長官看板到 Open Data ＋ 全場收尾 -->
+      <section class="slide" data-title="從長官看板走向 Open Data 與收尾">
+        <span class="kicker">第五段｜開放政府與收尾</span>
+        <h1>再往前一步：從長官看板走向 Open Data</h1>
+        <div class="body-area" style="gap:28px">
+          <div class="step-row three">
+            <article class="step-box">
+              <span class="num-badge">01</span>
+              <h2>承辦人自用稽核</h2>
+              <p>本機離線核對明細，一秒抓重複申請與填錯金額，真實個資從頭到尾不上網。</p>
+            </article>
+            <article class="step-box">
+              <span class="num-badge">02</span>
+              <h2>長官現狀 Dashboard</h2>
+              <p>自動彙總核發總額、各鄉鎮與腔調趨勢，隨時即時回應長官與議會詢問。</p>
+            </article>
+            <article class="step-box" style="border-color:var(--accent);background:var(--accent-soft)">
+              <span class="num-badge">03</span>
+              <h2>Open Data 公開看板</h2>
+              <p>確認完全不含個人資料後公開統計數據，讓民眾、學校與客語團體自行上網看現況，從解決痛點自然走向開放政府。</p>
+            </article>
+          </div>
+          <div class="big-quote" style="padding:34px 48px">
+            <div class="headline" style="font-size:44px">先拆解問題，再用假資料保護自己，最後才讓 AI 動手做。</div>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">公民科技體驗營｜新竹場（感謝參與）</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">22 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      // ============================================================
+      // 1. 簡報導覽與畫布縮放（含全局自動演示開關與簡報筆分步控制）
+      // ============================================================
+      const slides = [...document.querySelectorAll('.slide')];
+      const stage = document.getElementById('stage');
+      let current = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+      let touchStartX = 0;
+
+      slides.forEach((slide, index) => {
+        const nav = slide.querySelector('.footer-nav');
+        if (nav) {
+          const fsBtn = nav.querySelector('[data-nav="fs"]');
+          const autoBtn = document.createElement('button');
+          autoBtn.className = 'nav-btn auto-on';
+          autoBtn.dataset.nav = 'auto';
+          autoBtn.textContent = '自動演示：開 [A]';
+          if (fsBtn) nav.insertBefore(autoBtn, fsBtn);
+          else nav.appendChild(autoBtn);
+        }
+        const page = slide.querySelector('.nav-page');
+        if (page) page.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      });
+
+      let onSlideEnter = () => {};
+      let handleStepForward = () => false;
+      let handleStepBackward = () => false;
+      let toggleAutoDemoGlobal = () => {};
+      let replayCurrentDemo = () => {};
+      let togglePauseCurrentDemo = () => {};
+
+      function fit() {
+        const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+        stage.style.transform = `translate(-50%, -50%) scale(${Math.max(0.1, scale)})`;
+      }
+
+      function show(index, updateHash = true) {
+        current = Math.min(slides.length - 1, Math.max(0, index));
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+        document.title = `${String(current + 1).padStart(2, '0')}｜${slides[current].dataset.title}｜新竹場`;
+        if (updateHash) {
+          try { history.replaceState(null, '', `#${current + 1}`); }
+          catch (_) { location.hash = String(current + 1); }
+        }
+        onSlideEnter(current);
+      }
+
+      function goNext() {
+        if (!handleStepForward()) show(current + 1);
+      }
+
+      function goPrev() {
+        if (!handleStepBackward()) show(current - 1);
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      }
+
+      window.addEventListener('resize', fit);
+      window.addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1, false));
+
+      window.addEventListener('keydown', event => {
+        if (event.target && event.target.matches('input, select, textarea, [contenteditable="true"]')) return;
+        const lower = event.key.toLowerCase();
+        if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); goNext(); }
+        else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) { event.preventDefault(); goPrev(); }
+        else if (event.key === 'Home') show(0);
+        else if (event.key === 'End') show(slides.length - 1);
+        else if (lower === 'f') toggleFullscreen();
+        else if (lower === 'a') toggleAutoDemoGlobal();
+        else if (lower === 'r') replayCurrentDemo();
+        else if (lower === 'p') togglePauseCurrentDemo();
+      });
+
+      stage.addEventListener('click', event => {
+        const navBtn = event.target.closest('[data-nav]');
+        if (navBtn) {
+          event.stopPropagation();
+          const act = navBtn.dataset.nav;
+          if (act === 'prev') goPrev();
+          else if (act === 'next') goNext();
+          else if (act === 'auto') toggleAutoDemoGlobal();
+          else if (act === 'fs') toggleFullscreen();
+          return;
+        }
+        if (event.target.closest('.interactive-zone, .demo-hud, button, input, select, textarea, a, label, .footer')) return;
+        if (window.getSelection && window.getSelection().toString().trim().length > 0) return;
+
+        const rect = stage.getBoundingClientRect();
+        const relX = (event.clientX - rect.left) / rect.width;
+        if (relX < 0.14) goPrev();
+        else if (relX > 0.86) goNext();
+      });
+
+      stage.addEventListener('touchstart', event => {
+        if (event.target.closest('.interactive-zone, .demo-hud')) return;
+        touchStartX = event.changedTouches[0].clientX;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', event => {
+        if (event.target.closest('.interactive-zone, .demo-hud')) return;
+        const delta = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(delta) > 60) {
+          if (delta < 0) goNext();
+          else goPrev();
+        }
+      }, { passive: true });
+
+      fit();
+
+      // 共用視覺動畫輔助函式
+      function animateCounter(el, fromVal, toVal, formatter, duration = 460) {
+        if (!el) return;
+        if (el._rafId) cancelAnimationFrame(el._rafId);
+        el.classList.remove('kpi-bump');
+        void el.offsetWidth;
+        el.classList.add('kpi-bump');
+        if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || fromVal === toVal) {
+          el.textContent = formatter(toVal);
+          return;
+        }
+        const t0 = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - t0) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const cur = Math.round(fromVal + (toVal - fromVal) * eased);
+          el.textContent = formatter(cur);
+          if (p < 1) el._rafId = requestAnimationFrame(step);
+          else el._rafId = null;
+        }
+        el._rafId = requestAnimationFrame(step);
+      }
+
+      function pulseFocus(el, duration = 700, isDanger = false) {
+        if (!el) return;
+        el.classList.remove('demo-focus-ring', 'danger-ring');
+        void el.offsetWidth;
+        el.classList.add('demo-focus-ring');
+        if (isDanger) el.classList.add('danger-ring');
+        clearTimeout(el._focusTimer);
+        el._focusTimer = setTimeout(() => {
+          el.classList.remove('demo-focus-ring', 'danger-ring');
+        }, duration);
+      }
+
+      let cancelAutoDemoManual = () => {};
+
+      // ============================================================
+      // 2. 共用客語補助稽核引擎（完整對齊 audit_engine.py 5 條規則）
+      // ============================================================
+      const LEVEL_RANK = { '基礎級': 1, '初級': 2, '中級': 3, '中高級': 4, '高級': 5 };
+      const REWARDS_PUBLIC_CITIZEN = { '基礎級': 800, '初級': 1800, '中級': 2800, '中高級': 3800, '高級': 10000 };
+      const REWARDS_STUDENT = { '基礎級': 1000, '初級': 2000, '中級': 3000, '中高級': 4000, '高級': 10000 };
+      const TW_ID_LETTER_MAP = {
+        A: 10, B: 11, C: 12, D: 13, E: 14, F: 15, G: 16, H: 17,
+        I: 34, J: 18, K: 19, L: 20, M: 21, N: 22, O: 35, P: 23,
+        Q: 24, R: 25, S: 26, T: 27, U: 28, V: 29, W: 32, X: 30,
+        Y: 31, Z: 33
+      };
+
+      function validateTwId(idStr) {
+        if (!idStr || typeof idStr !== 'string') return false;
+        const clean = idStr.trim().toUpperCase();
+        if (clean.length !== 10) return false;
+        const n = TW_ID_LETTER_MAP[clean[0]];
+        if (n === undefined) return false;
+        if (!['1', '2', '8', '9'].includes(clean[1])) return false;
+        if (!/^\d{8}$/.test(clean.slice(2))) return false;
+        const n1 = Math.floor(n / 10);
+        const n2 = n % 10;
+        const digits = clean.slice(1).split('').map(Number);
+        const weights = [8, 7, 6, 5, 4, 3, 2, 1];
+        let checksum = n1 * 1 + n2 * 9;
+        for (let i = 0; i < 8; i++) checksum += digits[i] * weights[i];
+        const checkDigit = (10 - (checksum % 10)) % 10;
+        return checkDigit === digits[8];
+      }
+
+      function parseDateStr(dateStr) {
+        if (!dateStr || typeof dateStr !== 'string') return null;
+        const clean = dateStr.trim().replace(/-/g, '/').split(' ')[0];
+        const parts = clean.split('/').map(Number);
+        if (parts.length < 2 || parts.some(isNaN)) return null;
+        const y = parts[0] < 200 ? parts[0] + 1911 : parts[0];
+        const m = parts[1] - 1;
+        const d = parts[2] || 1;
+        const dt = new Date(y, m, d);
+        return isNaN(dt.getTime()) ? null : dt;
+      }
+
+      function getExpectedReward(category, level) {
+        const cat = (category || '').trim();
+        const lvl = (level || '').trim();
+        return cat === '學生' ? (REWARDS_STUDENT[lvl] || 0) : (REWARDS_PUBLIC_CITIZEN[lvl] || 0);
+      }
+
+      function runAudit(records) {
+        for (const rec of records) {
+          rec.audit = {
+            status: 'normal',
+            has_issues: false,
+            is_duplicate: false,
+            is_downgrade: false,
+            is_amount_error: false,
+            is_id_error: false,
+            is_date_error: false,
+            issues: []
+          };
+
+          const idCard = String(rec['身分證字號'] || '').trim();
+          const category = String(rec['人員區分'] || '').trim();
+          const level = String(rec['級別'] || '').trim();
+          const reward = Number(rec['獎勵金額']) || 0;
+          const examStr = String(rec['測驗日期'] || '').trim();
+          const logStr = String(rec['登載日期'] || '').trim();
+
+          if (!validateTwId(idCard)) {
+            rec.audit.is_id_error = true;
+            rec.audit.issues.push({
+              type: 'id_card',
+              severity: 'error',
+              title: '身分證號檢核異常',
+              message: `證號 ${idCard} 不符檢核碼規則`,
+              related_ids: []
+            });
+          }
+
+          const expected = getExpectedReward(category, level);
+          if (expected > 0 && reward !== expected) {
+            rec.audit.is_amount_error = true;
+            rec.audit.issues.push({
+              type: 'amount',
+              severity: 'warning',
+              title: '獎勵金額不符標準',
+              message: `${category}報考${level}應為 NT$${expected.toLocaleString()}，實填 NT$${reward.toLocaleString()}`,
+              related_ids: []
+            });
+          }
+
+          const examDt = parseDateStr(examStr);
+          const logDt = parseDateStr(logStr);
+          if (examDt && logDt && logDt < examDt) {
+            rec.audit.is_date_error = true;
+            rec.audit.issues.push({
+              type: 'date_logic',
+              severity: 'error',
+              title: '時序邏輯異常',
+              message: `登載日 (${logStr}) 早於測驗日 (${examStr})`,
+              related_ids: []
+            });
+          }
+        }
+
+        const groups = new Map();
+        for (const rec of records) {
+          const idCard = String(rec['身分證字號'] || '').trim().toUpperCase();
+          if (!idCard) continue;
+          if (!groups.has(idCard)) groups.set(idCard, []);
+          groups.get(idCard).push(rec);
+        }
+
+        for (const [, group] of groups) {
+          if (group.length < 2) continue;
+
+          for (let i = 0; i < group.length; i++) {
+            for (let j = i + 1; j < group.length; j++) {
+              const r1 = group[i], r2 = group[j];
+              const d1 = String(r1['身腔調別'] || '').trim();
+              const d2 = String(r2['身腔調別'] || '').trim();
+              const l1 = String(r1['級別'] || '').trim();
+              const l2 = String(r2['級別'] || '').trim();
+              const y1 = String(r1['認證年度'] || r1['預算年度'] || '').trim();
+              const y2 = String(r2['認證年度'] || r2['預算年度'] || '').trim();
+              const ag1 = String(r1['申請機關單位'] || '').trim();
+              const ag2 = String(r2['申請機關單位'] || '').trim();
+
+              let isDup = false, msg1 = '', msg2 = '';
+              if (d1 && d2 && d1 === d2 && l1 && l2 && l1 === l2) {
+                isDup = true;
+                if (y1 === y2 && ag1 !== ag2) {
+                  msg1 = `與 #${r2.id} (${ag2}, ${y2}年) 同年度跨機關重複請領【${d1}${l1}】`;
+                  msg2 = `與 #${r1.id} (${ag1}, ${y1}年) 同年度跨機關重複請領【${d1}${l1}】`;
+                } else if (y1 !== y2) {
+                  msg1 = `與 #${r2.id} (${y2}年) 跨年度重複請領【${d1}${l1}】`;
+                  msg2 = `與 #${r1.id} (${y1}年) 跨年度重複請領【${d1}${l1}】`;
+                } else {
+                  msg1 = `與 #${r2.id} (${ag2}) 重複請領【${d1}${l1}】`;
+                  msg2 = `與 #${r1.id} (${ag1}) 重複請領【${d1}${l1}】`;
+                }
+              } else if (y1 && y2 && y1 === y2 && l1 && l2 && l1 === l2) {
+                isDup = true;
+                msg1 = `與 #${r2.id} (${ag2}) 同年度重複請領【${l1}】`;
+                msg2 = `與 #${r1.id} (${ag1}) 同年度重複請領【${l1}】`;
+              }
+
+              if (isDup) {
+                r1.audit.is_duplicate = true;
+                r1.audit.issues.push({ type: 'duplicate', severity: 'error', title: '疑似重複申請', message: msg1, related_ids: [r2.id] });
+                r2.audit.is_duplicate = true;
+                r2.audit.issues.push({ type: 'duplicate', severity: 'error', title: '疑似重複申請', message: msg2, related_ids: [r1.id] });
+              }
+            }
+          }
+
+          const sorted = [...group].sort((a, b) => {
+            const ya = parseInt(a['認證年度'] || a['預算年度'] || 0, 10) || 0;
+            const yb = parseInt(b['認證年度'] || b['預算年度'] || 0, 10) || 0;
+            if (ya !== yb) return ya - yb;
+            const ta = (parseDateStr(a['測驗日期']) || parseDateStr(a['登載日期']) || new Date(1911 + ya, 0, 1)).getTime();
+            const tb = (parseDateStr(b['測驗日期']) || parseDateStr(b['登載日期']) || new Date(1911 + yb, 0, 1)).getTime();
+            if (ta !== tb) return ta - tb;
+            return a.id - b.id;
+          });
+
+          for (let idx = 0; idx < sorted.length; idx++) {
+            const curr = sorted[idx];
+            const currLvl = String(curr['級別'] || '').trim();
+            const currRank = LEVEL_RANK[currLvl] || 0;
+            if (currRank === 0) continue;
+            for (let p = 0; p < idx; p++) {
+              const prev = sorted[p];
+              const prevLvl = String(prev['級別'] || '').trim();
+              const prevRank = LEVEL_RANK[prevLvl] || 0;
+              if (prevRank > currRank) {
+                const py = prev['認證年度'] || prev['預算年度'] || '';
+                const cy = curr['認證年度'] || curr['預算年度'] || '';
+                curr.audit.is_downgrade = true;
+                curr.audit.issues.push({
+                  type: 'downgrade',
+                  severity: 'error',
+                  title: '高級後申請低級',
+                  message: `已於 #${prev.id} (${py}年) 取得【${prevLvl}】，${cy}年不可再報【${currLvl}】`,
+                  related_ids: [prev.id]
+                });
+                prev.audit.issues.push({
+                  type: 'downgrade_reference',
+                  severity: 'warning',
+                  title: '曾取得高級之參照紀錄',
+                  message: `此筆【${prevLvl}】為後續 #${curr.id} 違規申請【${currLvl}】之比對基準`,
+                  related_ids: [curr.id]
+                });
+              }
+            }
+          }
+        }
+
+        for (const rec of records) {
+          const seen = new Set();
+          const unique = [];
+          for (const iss of rec.audit.issues) {
+            const key = `${iss.type}:${[...(iss.related_ids || [])].sort().join(',')}`;
+            if (!seen.has(key)) { seen.add(key); unique.push(iss); }
+          }
+          rec.audit.issues = unique;
+          const hasErr = unique.some(i => i.severity === 'error');
+          const hasWarn = unique.some(i => i.severity === 'warning');
+          if (hasErr) { rec.audit.status = 'error'; rec.audit.has_issues = true; }
+          else if (hasWarn) { rec.audit.status = 'warning'; rec.audit.has_issues = true; }
+        }
+        return records;
+      }
+
+      function getAuditSummary(records) {
+        let normal = 0, dup = 0, down = 0, amt = 0, idErr = 0, dateErr = 0, totalIssues = 0;
+        for (const r of records) {
+          const a = r.audit || {};
+          if (a.status === 'normal') normal++;
+          else totalIssues++;
+          if (a.is_duplicate) dup++;
+          if (a.is_downgrade) down++;
+          if (a.is_amount_error) amt++;
+          if (a.is_id_error) idErr++;
+          if (a.is_date_error) dateErr++;
+        }
+        return {
+          total: records.length,
+          normal,
+          totalIssues,
+          duplicate: dup,
+          downgrade: down,
+          other: amt + idErr + dateErr
+        };
+      }
+
+      // ============================================================
+      // 3. 預設 30 筆教學範例資料（包含全部 7 大測試地雷）
+      // ============================================================
+      const BASE_30_RECORDS = [
+        { id: 1, 申請機關單位: '新竹縣竹北市公所', 職稱: '自由業', 人員區分: '民眾', 姓名: '葉宗翰', 身分證字號: 'J118196005', 身腔調別: '四縣', 腔調編號: '01', 級別: '初級', 級別編號: '02', 獎勵金額: 1800, 預算年度: '113', 認證年度: '113', 登載日期: '2024/11/18', 測驗日期: '2024/09/08', 備註: '撥入農會帳戶' },
+        { id: 2, 申請機關單位: '新竹縣竹北市公所', 職稱: '退休', 人員區分: '民眾', 姓名: '鍾美蘭', 身分證字號: 'O265423516', 身腔調別: '四縣', 腔調編號: '01', 級別: '中級', 級別編號: '03', 獎勵金額: 2800, 預算年度: '113', 認證年度: '113', 登載日期: '2024/12/16', 測驗日期: '2024/10/05', 備註: '符合獎勵要點核發' },
+        { id: 3, 申請機關單位: '新竹縣湖口鄉公所', 職稱: '退休', 人員區分: '民眾', 姓名: '邱敏捷', 身分證字號: 'K241928323', 身腔調別: '四縣', 腔調編號: '01', 級別: '中高級', 級別編號: '04', 獎勵金額: 3800, 預算年度: '113', 認證年度: '113', 登載日期: '2024/12/16', 測驗日期: '2024/10/05', 備註: '' },
+        { id: 4, 申請機關單位: '新竹縣橫山鄉公所', 職稱: '幹事', 人員區分: '公教人員', 姓名: '徐志明', 身分證字號: 'O164139531', 身腔調別: '四縣', 腔調編號: '01', 級別: '基礎級', 級別編號: '01', 獎勵金額: 800, 預算年度: '113', 認證年度: '113', 登載日期: '2024/11/18', 測驗日期: '2024/09/08', 備註: '' },
+        { id: 5, 申請機關單位: '新竹縣立竹東國民小學', 職稱: '學生', 人員區分: '學生', 姓名: '吳雅婷', 身分證字號: 'H218451468', 身腔調別: '海陸', 腔調編號: '02', 級別: '高級', 級別編號: '05', 獎勵金額: 10000, 預算年度: '113', 認證年度: '113', 登載日期: '2024/12/16', 測驗日期: '2024/10/05', 備註: '' },
+        { id: 6, 申請機關單位: '新竹縣竹北市公所', 職稱: '自由業', 人員區分: '民眾', 姓名: '溫淑芬', 身分證字號: 'J221145685', 身腔調別: '四縣', 腔調編號: '01', 級別: '中級', 級別編號: '03', 獎勵金額: 2800, 預算年度: '112', 認證年度: '112', 登載日期: '2023/12/20', 測驗日期: '2023/10/14', 備註: '撥入郵局帳戶' },
+        { id: 7, 申請機關單位: '新竹縣立新埔國民中學', 職稱: '學生', 人員區分: '學生', 姓名: '徐美英', 身分證字號: 'J291171828', 身腔調別: '海陸', 腔調編號: '02', 級別: '中高級', 級別編號: '04', 獎勵金額: 4000, 預算年度: '112', 認證年度: '112', 登載日期: '2023/05/25', 測驗日期: '2023/03/18', 備註: '撥入農會帳戶' },
+        { id: 8, 申請機關單位: '新竹縣立二重國民中學', 職稱: '學生', 人員區分: '學生', 姓名: '鄒國華', 身分證字號: 'F157871339', 身腔調別: '四縣', 腔調編號: '01', 級別: '初級', 級別編號: '02', 獎勵金額: 2000, 預算年度: '112', 認證年度: '112', 登載日期: '2023/11/15', 測驗日期: '2023/09/02', 備註: '學生證影本已核驗' },
+        { id: 9, 申請機關單位: '新竹縣新埔鎮公所', 職稱: '服務業', 人員區分: '民眾', 姓名: '范志明', 身分證字號: 'T118347386', 身腔調別: '四縣', 腔調編號: '01', 級別: '初級', 級別編號: '02', 獎勵金額: 1800, 預算年度: '113', 認證年度: '113', 登載日期: '2024/11/18', 測驗日期: '2024/09/07', 備註: '合格證書已驗訖' },
+        { id: 10, 申請機關單位: '新竹縣立竹東國民中學', 職稱: '教師', 人員區分: '公教人員', 姓名: '鍾志偉', 身分證字號: 'J122334451', 身腔調別: '四縣', 腔調編號: '01', 級別: '高級', 級別編號: '05', 獎勵金額: 10000, 預算年度: '112', 認證年度: '112', 登載日期: '2023/12/20', 測驗日期: '2023/10/14', 備註: '符合獎勵要點核發' },
+        { id: 11, 申請機關單位: '新竹縣關西鎮公所', 職稱: '自由業', 人員區分: '民眾', 姓名: '林玉珠', 身分證字號: 'K201065132', 身腔調別: '海陸', 腔調編號: '02', 級別: '基礎級', 級別編號: '01', 獎勵金額: 800, 預算年度: '112', 認證年度: '112', 登載日期: '2023/11/15', 測驗日期: '2023/09/03', 備註: '撥入農會帳戶' },
+        { id: 12, 申請機關單位: '新竹縣政府教育局', 職稱: '課員', 人員區分: '公教人員', 姓名: '涂柏翰', 身分證字號: 'H148740163', 身腔調別: '四縣', 腔調編號: '01', 級別: '基礎級', 級別編號: '01', 獎勵金額: 800, 預算年度: '114', 認證年度: '114', 登載日期: '2025/11/17', 測驗日期: '2025/09/06', 備註: '符合獎勵要點核發' },
+        { id: 13, 申請機關單位: '國立竹東高級中學', 職稱: '學生', 人員區分: '學生', 姓名: '范姜玉珠', 身分證字號: 'H223344550', 身腔調別: '海陸', 腔調編號: '02', 級別: '中高級', 級別編號: '04', 獎勵金額: 4000, 預算年度: '112', 認證年度: '112', 登載日期: '2023/12/20', 測驗日期: '2023/10/14', 備註: '學生證影本已核驗' },
+        { id: 14, 申請機關單位: '新竹縣峨眉鄉公所', 職稱: '無', 人員區分: '民眾', 姓名: '吳雅婷', 身分證字號: 'J228059824', 身腔調別: '四縣', 腔調編號: '01', 級別: '初級', 級別編號: '02', 獎勵金額: 1800, 預算年度: '114', 認證年度: '114', 登載日期: '2025/11/17', 測驗日期: '2025/09/06', 備註: '初次報考通過' },
+        { id: 15, 申請機關單位: '新竹縣竹東鎮公所', 職稱: '辦事員', 人員區分: '公教人員', 姓名: '彭家豪', 身分證字號: 'J120034565', 身腔調別: '海陸', 腔調編號: '02', 級別: '初級', 級別編號: '02', 獎勵金額: 1800, 預算年度: '113', 認證年度: '113', 登載日期: '2024/11/18', 測驗日期: '2024/09/07', 備註: '符合資格，核撥獎勵金' },
+        { id: 16, 申請機關單位: '新竹縣政府客家事務局', 職稱: '書記', 人員區分: '公教人員', 姓名: '古冠宇', 身分證字號: 'K186923220', 身腔調別: '海陸', 腔調編號: '02', 級別: '初級', 級別編號: '02', 獎勵金額: 1800, 預算年度: '114', 認證年度: '114', 登載日期: '2025/11/17', 測驗日期: '2025/09/06', 備註: '檢附存摺與證書影本' },
+        { id: 17, 申請機關單位: '新竹縣立大同國民小學', 職稱: '校長', 人員區分: '公教人員', 姓名: '陳志明', 身分證字號: 'T133754332', 身腔調別: '四縣', 腔調編號: '01', 級別: '中高級', 級別編號: '04', 獎勵金額: 3800, 預算年度: '114', 認證年度: '114', 登載日期: '2025/05/22', 測驗日期: '2025/03/15', 備註: '初次報考通過' },
+        { id: 18, 申請機關單位: '新竹縣政府教育局', 職稱: '辦事員', 人員區分: '公教人員', 姓名: '彭家豪', 身分證字號: 'J120034565', 身腔調別: '海陸', 腔調編號: '02', 級別: '初級', 級別編號: '02', 獎勵金額: 1800, 預算年度: '113', 認證年度: '113', 登載日期: '2024/11/25', 測驗日期: '2024/09/07', 備註: '申請獎勵金' },
+        { id: 19, 申請機關單位: '新竹縣竹北市公所', 職稱: '自由業', 人員區分: '民眾', 姓名: '溫淑芬', 身分證字號: 'J221145685', 身腔調別: '四縣', 腔調編號: '01', 級別: '中級', 級別編號: '03', 獎勵金額: 2800, 預算年度: '113', 認證年度: '113', 登載日期: '2024/12/16', 測驗日期: '2024/10/05', 備註: '符合資格，核撥獎勵金' },
+        { id: 20, 申請機關單位: '新竹縣竹東鎮公所', 職稱: '教師', 人員區分: '公教人員', 姓名: '鍾志偉', 身分證字號: 'J122334451', 身腔調別: '四縣', 腔調編號: '01', 級別: '初級', 級別編號: '02', 獎勵金額: 1800, 預算年度: '113', 認證年度: '113', 登載日期: '2024/11/18', 測驗日期: '2024/09/07', 備註: '合格證書已驗訖' },
+        { id: 21, 申請機關單位: '新竹縣政府民政處', 職稱: '約僱人員', 人員區分: '公教人員', 姓名: '謝志明', 身分證字號: 'O133092325', 身腔調別: '饒平', 腔調編號: '04', 級別: '初級', 級別編號: '02', 獎勵金額: 1800, 預算年度: '112', 認證年度: '112', 登載日期: '2023/11/15', 測驗日期: '2023/09/03', 備註: '撥入郵局帳戶' },
+        { id: 22, 申請機關單位: '國立竹東高級中學', 職稱: '學生', 人員區分: '學生', 姓名: '范姜玉珠', 身分證字號: 'H223344550', 身腔調別: '海陸', 腔調編號: '02', 級別: '基礎級', 級別編號: '01', 獎勵金額: 1000, 預算年度: '113', 認證年度: '113', 登載日期: '2024/11/18', 測驗日期: '2024/09/07', 備註: '學生證影本已核驗' },
+        { id: 23, 申請機關單位: '新竹縣立北埔國民小學', 職稱: '主任', 人員區分: '公教人員', 姓名: '葉詠婕', 身分證字號: 'O236713690', 身腔調別: '四縣', 腔調編號: '01', 級別: '中級', 級別編號: '03', 獎勵金額: 2800, 預算年度: '112', 認證年度: '112', 登載日期: '2023/12/20', 測驗日期: '2023/10/14', 備註: '' },
+        { id: 24, 申請機關單位: '苗栗縣政府文化觀光局', 職稱: '課員', 人員區分: '公教人員', 姓名: '羅仕榮', 身分證字號: 'K123456706', 身腔調別: '四縣', 腔調編號: '01', 級別: '初級', 級別編號: '02', 獎勵金額: 2000, 預算年度: '113', 認證年度: '113', 登載日期: '2024/11/18', 測驗日期: '2024/09/07', 備註: '符合資格，核撥獎勵金' },
+        { id: 25, 申請機關單位: '新竹縣芎林鄉公所', 職稱: '無', 人員區分: '民眾', 姓名: '邱冠宇', 身分證字號: 'J199999999', 身腔調別: '海陸', 腔調編號: '02', 級別: '中級', 級別編號: '03', 獎勵金額: 2800, 預算年度: '113', 認證年度: '113', 登載日期: '2024/12/16', 測驗日期: '2024/10/05', 備註: '檢附存摺與證書影本' },
+        { id: 26, 申請機關單位: '新竹縣立自強國民中學', 職稱: '學生', 人員區分: '學生', 姓名: '古瑞祥', 身分證字號: 'K103859774', 身腔調別: '四縣', 腔調編號: '01', 級別: '初級', 級別編號: '02', 獎勵金額: 2000, 預算年度: '114', 認證年度: '114', 登載日期: '2025/11/17', 測驗日期: '2025/09/06', 備註: '學生證影本已核驗' },
+        { id: 27, 申請機關單位: '新竹縣新埔鎮公所', 職稱: '家管', 人員區分: '民眾', 姓名: '葉佩珊', 身分證字號: 'J224466887', 身腔調別: '饒平', 腔調編號: '04', 級別: '中級', 級別編號: '03', 獎勵金額: 2800, 預算年度: '113', 認證年度: '113', 登載日期: '2024/08/15', 測驗日期: '2024/10/05', 備註: '初次報考通過' },
+        { id: 28, 申請機關單位: '國立陽明交通大學', 職稱: '學生', 人員區分: '學生', 姓名: '張欣怡', 身分證字號: 'J282675868', 身腔調別: '海陸', 腔調編號: '02', 級別: '基礎級', 級別編號: '01', 獎勵金額: 1000, 預算年度: '113', 認證年度: '113', 登載日期: '2024/11/18', 測驗日期: '2024/09/07', 備註: '符合獎勵要點核發' },
+        { id: 29, 申請機關單位: '國立關西高級中學', 職稱: '學生', 人員區分: '學生', 姓名: '鍾佳玲', 身分證字號: 'J245502299', 身腔調別: '四縣', 腔調編號: '01', 級別: '中級', 級別編號: '03', 獎勵金額: 3000, 預算年度: '114', 認證年度: '114', 登載日期: '2025/12/15', 測驗日期: '2025/10/04', 備註: '學生證影本已核驗' },
+        { id: 30, 申請機關單位: '新竹縣湖口鄉公所', 職稱: '約聘人員', 人員區分: '公教人員', 姓名: '葉欣怡', 身分證字號: 'O266765273', 身腔調別: '四縣', 腔調編號: '01', 級別: '基礎級', 級別編號: '01', 獎勵金額: 800, 預算年度: '113', 認證年度: '113', 登載日期: '2024/11/18', 測驗日期: '2024/09/08', 備註: '' }
+      ];
+
+      function cloneBaseRecords() {
+        return BASE_30_RECORDS.map(r => ({ ...r }));
+      }
+
+      // 快速合成 10,000 筆（保留 30 筆教學案例＋9,970 筆隨機合法測試資料）
+      function generate10kRecords() {
+        const list = cloneBaseRecords();
+        const agencies = ['新竹縣竹北市公所', '新竹縣竹東鎮公所', '新竹縣新埔鎮公所', '新竹縣關西鎮公所', '新竹縣湖口鄉公所', '新竹縣政府教育局', '新竹縣政府民政處', '新竹縣立竹東國民中學'];
+        const dialects = [['四縣', '01'], ['海陸', '02'], ['大埔', '03'], ['饒平', '04']];
+        const levels = [['基礎級', '01'], ['初級', '02'], ['中級', '03'], ['中高級', '04'], ['高級', '05']];
+        const surnames = ['鍾', '彭', '范', '溫', '邱', '羅', '徐', '葉', '陳', '林', '黃', '張'];
+        const given = ['家豪', '淑芬', '志明', '雅婷', '俊傑', '佳玲', '冠宇', '詩涵', '柏翰', '宜靜'];
+
+        // 預先準備合法末碼查詢用，避免每筆都隨機重算太慢
+        function makeValidId(seed) {
+          const letters = ['J', 'O', 'K', 'H'];
+          const letter = letters[seed % 4];
+          const n = TW_ID_LETTER_MAP[letter];
+          const g = (seed % 2) + 1;
+          const bodyNum = String(1000000 + ((seed * 7919) % 8999999)).padStart(7, '0');
+          const d = [g, ...bodyNum.split('').map(Number)];
+          const w = [8, 7, 6, 5, 4, 3, 2, 1];
+          let sum = Math.floor(n / 10) + (n % 10) * 9;
+          for (let k = 0; k < 8; k++) sum += d[k] * w[k];
+          const chk = (10 - (sum % 10)) % 10;
+          return `${letter}${g}${bodyNum}${chk}`;
+        }
+
+        const yearConfigs = [
+          { yr: '112', log: '2023/12/20', exam: '2023/10/14' },
+          { yr: '113', log: '2024/11/18', exam: '2024/09/07' },
+          { yr: '114', log: '2025/11/17', exam: '2025/09/06' }
+        ];
+
+        for (let i = 31; i <= 10000; i++) {
+          const cat = i % 3 === 0 ? '學生' : (i % 2 === 0 ? '公教人員' : '民眾');
+          const [dName, dCode] = dialects[i % dialects.length];
+          const [lName, lCode] = levels[i % levels.length];
+          const reward = getExpectedReward(cat, lName);
+          const yConf = yearConfigs[i % yearConfigs.length];
+          list.push({
+            id: i,
+            申請機關單位: agencies[i % agencies.length],
+            職稱: cat === '學生' ? '學生' : '承辦人',
+            人員區分: cat,
+            姓名: surnames[i % surnames.length] + given[(i * 3) % given.length],
+            身分證字號: makeValidId(i),
+            身腔調別: dName,
+            腔調編號: dCode,
+            級別: lName,
+            級別編號: lCode,
+            獎勵金額: reward,
+            預算年度: yConf.yr,
+            認證年度: yConf.yr,
+            登載日期: yConf.log,
+            測驗日期: yConf.exam,
+            備註: ''
+          });
+        }
+        return list;
+      }
+
+      // 共用表格渲染工具
+      function statusPill(rec) {
+        const a = rec.audit || {};
+        if (a.is_duplicate) return '<span class="pill danger">疑似重複</span>';
+        if (a.is_downgrade) return '<span class="pill warn">高級後降級</span>';
+        if (a.is_id_error || a.is_date_error) return '<span class="pill danger">格式／時序錯</span>';
+        if (a.is_amount_error) return '<span class="pill warn">金額異常</span>';
+        if ((a.issues || []).length > 0) return '<span class="pill warn">參照紀錄</span>';
+        return '<span class="pill ok">合格</span>';
+      }
+
+      function formatIssues(rec) {
+        const iss = rec.audit?.issues || [];
+        if (!iss.length) return '<span style="color:var(--muted)">資格核對無異常</span>';
+        return iss.map(x => `<strong>[${x.title}]</strong> ${x.message}`).join('<br>');
+      }
+
+      function filterByType(list, type) {
+        if (type === 'all') return list;
+        if (type === 'normal') return list.filter(r => r.audit.status === 'normal');
+        if (type === 'duplicate') return list.filter(r => r.audit.is_duplicate);
+        if (type === 'downgrade') return list.filter(r => r.audit.is_downgrade);
+        if (type === 'other') return list.filter(r => r.audit.is_amount_error || r.audit.is_id_error || r.audit.is_date_error);
+        if (type === 'issues') return list.filter(r => r.audit.has_issues);
+        return list;
+      }
+
+      // ============================================================
+      // 4. Demo #1 (P03)：審核看板 ＋ 萬筆壓測
+      // ============================================================
+      let d1Records = runAudit(cloneBaseRecords());
+      let d1Filter = 'all';
+      let d1Page = 1;
+      let d1PrevSum = { total: 0, normal: 0, duplicate: 0, downgrade: 0, other: 0 };
+      const D1_PAGE_SIZE = 7;
+
+      function renderDemo1(animateKpis = false) {
+        const sum = getAuditSummary(d1Records);
+        const kpiZone = document.getElementById('d1-kpis');
+        const keys = ['total', 'normal', 'duplicate', 'downgrade', 'other'];
+        keys.forEach(k => {
+          const el = kpiZone.querySelector(`[data-kpi="${k}"]`);
+          if (animateKpis && d1PrevSum[k] !== sum[k]) {
+            animateCounter(el, d1PrevSum[k], sum[k], v => v.toLocaleString(), 480);
+          } else {
+            el.textContent = sum[k].toLocaleString();
+          }
+        });
+        d1PrevSum = { total: sum.total, normal: sum.normal, duplicate: sum.duplicate, downgrade: sum.downgrade, other: sum.other };
+
+        kpiZone.querySelectorAll('.kpi-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.filter === d1Filter);
+        });
+
+        const filtered = filterByType(d1Records, d1Filter);
+        const totalPages = Math.max(1, Math.ceil(filtered.length / D1_PAGE_SIZE));
+        if (d1Page > totalPages) d1Page = totalPages;
+        const slice = filtered.slice((d1Page - 1) * D1_PAGE_SIZE, d1Page * D1_PAGE_SIZE);
+
+        const tbody = document.getElementById('d1-tbody');
+        tbody.innerHTML = slice.map(r => `
+          <tr class="${r.audit.has_issues ? 'row-error' : ''}">
+            <td class="mono">#${r.id}</td>
+            <td>${statusPill(r)}</td>
+            <td><strong>${r['姓名']}</strong><br><span style="font-size:14px;color:var(--muted)">${r['人員區分']}</span></td>
+            <td class="mono">${r['身分證字號']}</td>
+            <td>${r['申請機關單位']}</td>
+            <td>${r['身腔調別']}・${r['級別']}</td>
+            <td class="mono">NT$${Number(r['獎勵金額']).toLocaleString()}</td>
+            <td style="font-size:16px">${formatIssues(r)}</td>
+          </tr>
+        `).join('');
+
+        document.getElementById('d1-count-info').textContent = `符合 ${filtered.length.toLocaleString()} 筆（總計 ${d1Records.length.toLocaleString()} 筆）`;
+        document.getElementById('d1-page-info').textContent = `${d1Page} / ${totalPages}`;
+        document.getElementById('d1-prev-page').disabled = d1Page <= 1;
+        document.getElementById('d1-next-page').disabled = d1Page >= totalPages;
+      }
+
+      function setDemo1Filter(filter) {
+        d1Filter = filter;
+        d1Page = 1;
+        renderDemo1(false);
+      }
+
+      function runDemo1StressTest() {
+        const t0 = performance.now();
+        const big = generate10kRecords();
+        d1Records = runAudit(big);
+        const ms = Math.max(1, Math.round(performance.now() - t0));
+        d1Filter = 'issues';
+        d1Page = 1;
+        const badge = document.getElementById('d1-perf-badge');
+        badge.className = 'pill ok kpi-bump';
+        badge.textContent = `10,000 筆產生＋全套 5 規則核對完成：耗時 ${ms} 毫秒（原本 Excel 卡 30 秒）`;
+        renderDemo1(true);
+      }
+
+      function resetDemo1() {
+        d1Records = runAudit(cloneBaseRecords());
+        d1Filter = 'all';
+        d1Page = 1;
+        const badge = document.getElementById('d1-perf-badge');
+        badge.className = 'pill accent';
+        badge.textContent = '目前為 30 筆範例資料';
+        renderDemo1(false);
+      }
+
+      document.getElementById('demo1-zone').addEventListener('click', e => {
+        if (e.isTrusted && e.target.closest('button')) cancelAutoDemoManual();
+      }, true);
+
+      document.getElementById('d1-kpis').addEventListener('click', e => {
+        const btn = e.target.closest('.kpi-btn');
+        if (!btn) return;
+        setDemo1Filter(btn.dataset.filter);
+      });
+
+      document.getElementById('d1-prev-page').addEventListener('click', () => { if (d1Page > 1) { d1Page--; renderDemo1(); } });
+      document.getElementById('d1-next-page').addEventListener('click', () => { d1Page++; renderDemo1(); });
+      document.getElementById('d1-stress-btn').addEventListener('click', runDemo1StressTest);
+      document.getElementById('d1-reset-btn').addEventListener('click', resetDemo1);
+
+      renderDemo1();
+
+      // ============================================================
+      // 5. Demo #2 (P09)：承辦人眼力挑戰（支援簡報筆逐步揭曉）
+      // ============================================================
+      let p09Step = 0;
+
+      function setRowReveal(tr, showAns) {
+        const cell = tr.querySelector('.d2-status');
+        if (showAns) {
+          tr.classList.add('revealed');
+          const msg = tr.dataset.reveal;
+          const isNormal = msg.startsWith('前置');
+          cell.innerHTML = `<span class="pill ${isNormal ? 'warn' : 'danger'}" style="white-space:normal;border-radius:8px;padding:6px 10px">${msg}</span>`;
+        } else {
+          tr.classList.remove('revealed');
+          cell.innerHTML = `<span class="pill neutral">點擊這列猜猜看</span>`;
+        }
+      }
+
+      function applyP09Step(step, highlightLatest = false) {
+        p09Step = Math.max(0, Math.min(4, step));
+        const rows = [...document.querySelectorAll('#d2-table .challenge-row')];
+        if (rows.length < 5) return;
+        setRowReveal(rows[0], p09Step >= 1);
+        setRowReveal(rows[1], p09Step >= 2);
+        setRowReveal(rows[2], p09Step >= 2);
+        setRowReveal(rows[3], p09Step >= 3);
+        setRowReveal(rows[4], p09Step >= 4);
+        if (highlightLatest && p09Step > 0) {
+          const targetIdx = p09Step === 1 ? 0 : (p09Step === 2 ? 2 : p09Step);
+          pulseFocus(rows[targetIdx], 700, true);
+        }
+      }
+
+      function resetP09() {
+        applyP09Step(0, false);
+      }
+
+      document.getElementById('d2-table').addEventListener('click', e => {
+        const tr = e.target.closest('.challenge-row');
+        if (!tr) return;
+        if (e.isTrusted) cancelAutoDemoManual();
+        setRowReveal(tr, !tr.classList.contains('revealed'));
+      });
+      document.getElementById('d2-reveal-all').addEventListener('click', e => {
+        if (e.isTrusted) cancelAutoDemoManual();
+        applyP09Step(4, false);
+      });
+      document.getElementById('d2-hide-all').addEventListener('click', e => {
+        if (e.isTrusted) cancelAutoDemoManual();
+        applyP09Step(0, false);
+      });
+
+      // ============================================================
+      // 6. Demo #3 (P16)：7 顆地雷點名驗收 ＋ 新增測試 ＋ CSV 匯入匯出
+      // ============================================================
+      const MINES = [
+        { name: '彭家豪', label: '同年度跨機關重複' },
+        { name: '溫淑芬', label: '跨年度重複請領' },
+        { name: '鍾志偉', label: '高級後報初級' },
+        { name: '范姜玉珠', label: '中高級後報基礎級' },
+        { name: '羅仕榮', label: '金額誤填學生價' },
+        { name: '邱冠宇', label: '身分證檢核碼錯誤' },
+        { name: '葉佩珊', label: '登載早於測驗日' }
+      ];
+
+      let d3Records = runAudit(cloneBaseRecords());
+      let d3ActiveMine = null;
+      let d3CheckedMines = new Set();
+      let d3Page = 1;
+      const D3_PAGE_SIZE = 7;
+
+      function renderMineSidebar() {
+        const box = document.getElementById('d3-mine-list');
+        box.innerHTML = MINES.map(m => {
+          const isActive = d3ActiveMine === m.name;
+          const isChecked = d3CheckedMines.has(m.name);
+          return `
+            <button class="mine-item ${isActive ? 'active' : ''} ${isChecked ? 'checked' : ''}" data-mine="${m.name}">
+              <div>
+                <strong>${m.name}</strong>
+                <span class="mine-sub">${m.label}</span>
+              </div>
+              <span class="mine-check">${isChecked ? '已驗收' : '點我看'}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderDemo3(flashFirstRow = false) {
+        renderMineSidebar();
+        const sum = getAuditSummary(d3Records);
+        document.getElementById('d3-summary-line').textContent = `總計 ${sum.total} 筆｜異常 ${sum.totalIssues} 筆（重複 ${sum.duplicate}／降級 ${sum.downgrade}／其他 ${sum.other}）`;
+
+        const kw = document.getElementById('d3-search').value.trim().toLowerCase();
+        const ft = document.getElementById('d3-filter').value;
+
+        let filtered = filterByType(d3Records, ft);
+        if (d3ActiveMine) {
+          filtered = filtered.filter(r => r['姓名'] === d3ActiveMine);
+        } else if (kw) {
+          filtered = filtered.filter(r =>
+            String(r['姓名']).toLowerCase().includes(kw) ||
+            String(r['身分證字號']).toLowerCase().includes(kw) ||
+            String(r['申請機關單位']).toLowerCase().includes(kw) ||
+            String(r['備註']).toLowerCase().includes(kw)
+          );
+        }
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / D3_PAGE_SIZE));
+        if (d3Page > totalPages) d3Page = totalPages;
+        const slice = filtered.slice((d3Page - 1) * D3_PAGE_SIZE, d3Page * D3_PAGE_SIZE);
+
+        document.getElementById('d3-tbody').innerHTML = slice.map((r, idx) => `
+          <tr class="${r.audit.has_issues ? 'row-error' : ''} ${flashFirstRow && idx === 0 ? 'row-flash' : ''}">
+            <td class="mono">#${r.id}</td>
+            <td>${statusPill(r)}</td>
+            <td><strong>${r['姓名']}</strong><br><span style="font-size:14px;color:var(--muted)">${r['人員區分']}</span></td>
+            <td class="mono">${r['身分證字號']}</td>
+            <td>${r['申請機關單位']}</td>
+            <td>${r['身腔調別']}・${r['級別']}<br><span style="font-size:14px;color:var(--muted)">${r['認證年度']} 年度</span></td>
+            <td class="mono">NT$${Number(r['獎勵金額']).toLocaleString()}</td>
+            <td style="font-size:16px">${formatIssues(r)}</td>
+          </tr>
+        `).join('');
+
+        document.getElementById('d3-count-info').textContent = d3ActiveMine
+          ? `正檢視地雷【${d3ActiveMine}】關聯案件：共 ${filtered.length} 筆`
+          : `顯示 ${filtered.length} 筆（總數 ${d3Records.length} 筆）`;
+        document.getElementById('d3-page-info').textContent = `${d3Page} / ${totalPages}`;
+        document.getElementById('d3-prev-page').disabled = d3Page <= 1;
+        document.getElementById('d3-next-page').disabled = d3Page >= totalPages;
+      }
+
+      function selectDemo3Mine(name) {
+        d3ActiveMine = name;
+        d3CheckedMines.add(name);
+        document.getElementById('d3-filter').value = 'all';
+        d3Page = 1;
+        renderDemo3(false);
+      }
+
+      function triggerDemo3PresetDup() {
+        const nextId = Math.max(0, ...d3Records.map(r => r.id)) + 1;
+        d3Records.unshift({
+          id: nextId,
+          申請機關單位: '新竹縣竹北市公所',
+          職稱: '辦事員',
+          人員區分: '公教人員',
+          姓名: '彭家豪',
+          身分證字號: 'J120034565',
+          身腔調別: '海陸',
+          腔調編號: '02',
+          級別: '初級',
+          級別編號: '02',
+          獎勵金額: 1800,
+          預算年度: '113',
+          認證年度: '113',
+          登載日期: '2024/12/01',
+          測驗日期: '2024/09/07',
+          備註: '現場新增測試：跨單位第 3 次送件'
+        });
+        d3Records = runAudit(d3Records);
+        d3ActiveMine = '彭家豪';
+        d3CheckedMines.add('彭家豪');
+        d3Page = 1;
+        renderDemo3(true);
+      }
+
+      function triggerDemo3PresetAmt() {
+        const nextId = Math.max(0, ...d3Records.map(r => r.id)) + 1;
+        d3Records.unshift({
+          id: nextId,
+          申請機關單位: '新竹縣政府民政處',
+          職稱: '課員',
+          人員區分: '公教人員',
+          姓名: '陳大文',
+          身分證字號: 'J123456789',
+          身腔調別: '四縣',
+          腔調編號: '01',
+          級別: '初級',
+          級別編號: '02',
+          獎勵金額: 2000,
+          預算年度: '113',
+          認證年度: '113',
+          登載日期: '2024/11/20',
+          測驗日期: '2024/09/07',
+          備註: '現場新增測試：公教誤填學生 2,000 元'
+        });
+        d3Records = runAudit(d3Records);
+        d3ActiveMine = null;
+        document.getElementById('d3-filter').value = 'other';
+        d3Page = 1;
+        renderDemo3(true);
+      }
+
+      function resetDemo3() {
+        d3Records = runAudit(cloneBaseRecords());
+        d3ActiveMine = null;
+        d3CheckedMines.clear();
+        document.getElementById('d3-search').value = '';
+        document.getElementById('d3-filter').value = 'all';
+        d3Page = 1;
+        renderDemo3(false);
+      }
+
+      document.querySelector('#d3-mine-list').closest('.p16-layout').addEventListener('click', e => {
+        if (e.isTrusted && e.target.closest('button')) cancelAutoDemoManual();
+      }, true);
+
+      document.getElementById('d3-mine-list').addEventListener('click', e => {
+        const btn = e.target.closest('.mine-item');
+        if (!btn) return;
+        selectDemo3Mine(btn.dataset.mine);
+      });
+
+      document.getElementById('d3-show-all').addEventListener('click', () => {
+        d3ActiveMine = null;
+        d3Page = 1;
+        renderDemo3();
+      });
+
+      document.getElementById('d3-search').addEventListener('input', () => {
+        cancelAutoDemoManual();
+        d3ActiveMine = null;
+        d3Page = 1;
+        renderDemo3();
+      });
+
+      document.getElementById('d3-filter').addEventListener('change', () => {
+        cancelAutoDemoManual();
+        d3ActiveMine = null;
+        d3Page = 1;
+        renderDemo3();
+      });
+
+      document.getElementById('d3-prev-page').addEventListener('click', () => { if (d3Page > 1) { d3Page--; renderDemo3(); } });
+      document.getElementById('d3-next-page').addEventListener('click', () => { d3Page++; renderDemo3(); });
+      document.getElementById('d3-preset-dup').addEventListener('click', triggerDemo3PresetDup);
+      document.getElementById('d3-preset-amt').addEventListener('click', triggerDemo3PresetAmt);
+      document.getElementById('d3-reset-btn').addEventListener('click', resetDemo3);
+
+      // CSV 匯入與匯出（UTF-8 BOM）
+      function parseCsvLine(line) {
+        const out = [];
+        let cur = '', inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (inQ) {
+            if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+            else if (ch === '"') inQ = false;
+            else cur += ch;
+          } else {
+            if (ch === '"') inQ = true;
+            else if (ch === ',') { out.push(cur); cur = ''; }
+            else cur += ch;
+          }
+        }
+        out.push(cur);
+        return out;
+      }
+
+      document.getElementById('d3-import-btn').addEventListener('click', () => document.getElementById('d3-csv-input').click());
+      document.getElementById('d3-csv-input').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const text = String(ev.target.result || '').replace(/^\uFEFF/, '');
+          const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+          if (lines.length < 2) return;
+          const loaded = [];
+          for (let i = 1; i < lines.length; i++) {
+            const cols = parseCsvLine(lines[i]);
+            if (cols.length < 5) continue;
+            loaded.push({
+              id: i,
+              申請機關單位: (cols[0] || '').trim(),
+              職稱: (cols[1] || '').trim(),
+              人員區分: (cols[2] || '').trim(),
+              姓名: (cols[3] || '').trim(),
+              身分證字號: (cols[4] || '').trim().toUpperCase(),
+              身腔調別: (cols[5] || '').trim(),
+              腔調編號: (cols[6] || '').trim(),
+              級別: (cols[7] || '').trim(),
+              級別編號: (cols[8] || '').trim(),
+              獎勵金額: Number(cols[9]) || 0,
+              預算年度: (cols[10] || '').trim(),
+              認證年度: (cols[11] || '').trim(),
+              登載日期: (cols[12] || '').trim(),
+              測驗日期: (cols[13] || '').trim(),
+              備註: (cols[14] || '').trim()
+            });
+          }
+          if (loaded.length) {
+            d3Records = runAudit(loaded);
+            d3ActiveMine = null;
+            d3Page = 1;
+            renderDemo3();
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+        e.target.value = '';
+      });
+
+      document.getElementById('d3-export-btn').addEventListener('click', () => {
+        const headers = ['申請機關單位', '職稱', '人員區分', '姓名', '身分證字號', '身腔調別', '編號', '級別', '編號', '獎勵金額', '預算年度', '認證年度', '登載日期', '測驗日期', '備註', '稽核結果說明'];
+        const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const rows = d3Records.map(r => {
+          const issText = (r.audit?.issues || []).map(x => `[${x.title}] ${x.message}`).join('; ') || '合格無異常';
+          return [
+            r['申請機關單位'], r['職稱'], r['人員區分'], r['姓名'], r['身分證字號'],
+            r['身腔調別'], r['腔調編號'], r['級別'], r['級別編號'], r['獎勵金額'],
+            r['預算年度'], r['認證年度'], r['登載日期'], r['測驗日期'], r['備註'], issText
+          ].map(esc).join(',');
+        });
+        const csvContent = '\uFEFF' + [headers.map(esc).join(','), ...rows].join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '客語獎勵金稽核結果.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      renderDemo3();
+
+      // ============================================================
+      // 7. Demo #4 (P20)：長官現狀統計 Dashboard ＋ P21 去識別化互動檢查
+      // ============================================================
+      let d4Year = 'all';
+      let d4Use10k = false;
+      let d4Cached10k = null;
+      let d4PrevCount = 0;
+      let d4PrevAmount = 0;
+
+      function getDashSource() {
+        if (!d4Use10k) return d1Records.length === 30 ? d1Records : runAudit(cloneBaseRecords());
+        if (!d4Cached10k) d4Cached10k = runAudit(generate10kRecords());
+        return d4Cached10k;
+      }
+
+      function renderBarRows(containerId, items, totalCount, barClass = '', compact = false, animateFromZero = false) {
+        const el = document.getElementById(containerId);
+        if (!items.length) {
+          el.innerHTML = '<div style="color:var(--muted);font-size:17px">此條件下尚無合格案件</div>';
+          return;
+        }
+        const maxVal = Math.max(...items.map(x => x.count), 1);
+        el.innerHTML = items.map(item => {
+          const pct = totalCount ? Math.round((item.count / totalCount) * 100) : 0;
+          const width = Math.max(4, Math.round((item.count / maxVal) * 100));
+          return `
+            <div class="bar-row ${compact ? 'compact' : ''}">
+              <span class="bar-label" title="${item.label}">${item.label}</span>
+              <div class="bar-track"><div class="bar-fill ${barClass}" data-target-width="${width}%" style="width:${animateFromZero ? '0%' : `${width}%`}"></div></div>
+              <span class="bar-val">${item.count.toLocaleString()} (${pct}%)</span>
+            </div>
+          `;
+        }).join('');
+
+        if (animateFromZero) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              el.querySelectorAll('.bar-fill').forEach(fill => {
+                fill.style.width = fill.dataset.targetWidth;
+              });
+            });
+          });
+        }
+      }
+
+      function renderDashboard(animateBarsFromZero = false, animateNumbers = true) {
+        const allRecs = getDashSource();
+        const normalRecs = allRecs.filter(r => r.audit.status === 'normal');
+        const scoped = d4Year === 'all'
+          ? normalRecs
+          : normalRecs.filter(r => String(r['認證年度'] || r['預算年度'] || '') === d4Year);
+
+        const totalAmount = scoped.reduce((sum, r) => sum + (Number(r['獎勵金額']) || 0), 0);
+        const agencyMap = new Map();
+        const dialectMap = new Map();
+        const levelMap = new Map();
+        const yearMap = new Map();
+
+        for (const r of scoped) {
+          const ag = r['申請機關單位'] || '未填寫';
+          const di = r['身腔調別'] || '未填寫';
+          const lv = r['級別'] || '未填寫';
+          agencyMap.set(ag, (agencyMap.get(ag) || 0) + 1);
+          dialectMap.set(di, (dialectMap.get(di) || 0) + 1);
+          levelMap.set(lv, (levelMap.get(lv) || 0) + 1);
+        }
+        for (const r of normalRecs) {
+          const yr = String(r['認證年度'] || r['預算年度'] || '未填');
+          yearMap.set(yr, (yearMap.get(yr) || 0) + 1);
+        }
+
+        const topDialects = [...dialectMap.entries()].sort((a, b) => b[1] - a[1]);
+        const countEl = document.getElementById('d4-kpi-count');
+        const amountEl = document.getElementById('d4-kpi-amount');
+        if (animateNumbers && !animateBarsFromZero) {
+          animateCounter(countEl, d4PrevCount, scoped.length, v => `${v.toLocaleString()} 件`, 460);
+          animateCounter(amountEl, d4PrevAmount, totalAmount, v => `NT$ ${v.toLocaleString()}`, 500);
+        } else {
+          countEl.textContent = `${scoped.length.toLocaleString()} 件`;
+          amountEl.textContent = `NT$ ${totalAmount.toLocaleString()}`;
+        }
+        d4PrevCount = scoped.length;
+        d4PrevAmount = totalAmount;
+
+        document.getElementById('d4-kpi-agencies').textContent = `${agencyMap.size.toLocaleString()} 個`;
+        document.getElementById('d4-kpi-dialect').textContent = topDialects.length
+          ? `${topDialects[0][0]} (${Math.round((topDialects[0][1] / Math.max(1, scoped.length)) * 100)}%)`
+          : '—';
+
+        const topAgencies = [...agencyMap.entries()]
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 5)
+          .map(([label, count]) => ({ label: label.replace(/^新竹縣(立|政府)?/, ''), count }));
+
+        const dialectItems = topDialects.map(([label, count]) => ({ label: `${label}腔`, count }));
+        const levelOrder = ['基礎級', '初級', '中級', '中高級', '高級'];
+        const levelItems = levelOrder
+          .filter(l => levelMap.has(l))
+          .map(l => ({ label: l, count: levelMap.get(l) }));
+        const yearItems = [...yearMap.entries()]
+          .sort((a, b) => a[0].localeCompare(b[0]))
+          .map(([yr, count]) => ({ label: `${yr} 年`, count }));
+
+        renderBarRows('d4-agency-bars', topAgencies, scoped.length, '', false, animateBarsFromZero);
+        renderBarRows('d4-dialect-bars', dialectItems, scoped.length, 'alt', true, animateBarsFromZero);
+        renderBarRows('d4-level-bars', levelItems, scoped.length, '', true, animateBarsFromZero);
+        renderBarRows('d4-year-bars', yearItems, normalRecs.length, 'warm', true, animateBarsFromZero);
+
+        document.querySelectorAll('#d4-year-filters .dash-pill-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.year === d4Year);
+        });
+        const toggleBtn = document.getElementById('d4-toggle-10k');
+        toggleBtn.textContent = d4Use10k ? '還原 30 筆範例規模' : '切換 10,000 筆規模模擬';
+        document.getElementById('d4-scale-badge').textContent = d4Use10k
+          ? '已去識別化：10,000 筆清冊即時彙總，不含姓名與證號'
+          : '已去識別化：僅顯示合格案彙總統計，不含姓名與證號';
+      }
+
+      function setDashYear(yr) {
+        d4Year = yr;
+        renderDashboard(false, true);
+      }
+
+      function setDash10k(flag) {
+        d4Use10k = flag;
+        renderDashboard(false, true);
+      }
+
+      function resetDash() {
+        d4Year = 'all';
+        d4Use10k = false;
+        d4PrevCount = 0;
+        d4PrevAmount = 0;
+        renderDashboard(true, false);
+      }
+
+      document.getElementById('demo4-dash').addEventListener('click', e => {
+        if (e.isTrusted && e.target.closest('button')) cancelAutoDemoManual();
+      }, true);
+
+      document.getElementById('d4-year-filters').addEventListener('click', e => {
+        const btn = e.target.closest('.dash-pill-btn');
+        if (!btn) return;
+        setDashYear(btn.dataset.year);
+      });
+
+      document.getElementById('d4-toggle-10k').addEventListener('click', () => {
+        setDash10k(!d4Use10k);
+      });
+
+      renderDashboard(false, false);
+
+      // P21 揭曉按鈕 ＋ 背後程式碼／資料結構比對（支援簡報筆分步揭曉）
+      let p21Step = 0;
+      const p21TabBad = document.getElementById('p21-tab-bad');
+      const p21TabGood = document.getElementById('p21-tab-good');
+      const p21Code = document.getElementById('p21-code');
+      const p21Badge = document.getElementById('p21-code-badge');
+      const p21Answer = document.getElementById('p21-answer');
+
+      function showP21Code(mode) {
+        if (mode === 'standby') {
+          p21TabBad.className = 'tab-btn';
+          p21TabGood.className = 'tab-btn';
+          p21Badge.className = 'pill neutral';
+          p21Badge.textContent = '討論後揭曉網頁背後資料';
+          p21Code.textContent = '// 全場舉手討論完畢後，按簡報筆 → 揭曉答案並檢視網頁背後資料';
+        } else if (mode === 'bad') {
+          p21TabBad.className = 'tab-btn active-bad';
+          p21TabGood.className = 'tab-btn';
+          p21Badge.className = 'pill danger';
+          p21Badge.textContent = '危險：路人按 F12 就看到全縣名冊';
+          const leakSample = BASE_30_RECORDS.slice(0, 3).map(r => ({
+            姓名: r['姓名'],
+            身分證字號: r['身分證字號'],
+            申請機關單位: r['申請機關單位'],
+            獎勵金額: r['獎勵金額']
+          }));
+          p21Code.textContent =
+            '// 錯誤示範：雖然畫面只畫了統計圖，但原始清冊整個被打包進 HTML 裡！\n' +
+            'const ALL_RECORDS = ' + JSON.stringify(leakSample, null, 2) + '; // ...後面還有上萬筆';
+        } else {
+          p21TabGood.className = 'tab-btn active-good';
+          p21TabBad.className = 'tab-btn';
+          p21Badge.className = 'pill ok';
+          p21Badge.textContent = '安全：只有去識別化統計數字（Open Data 就緒）';
+          const normal = d1Records.filter(r => r.audit.status === 'normal');
+          const byDialect = {};
+          normal.forEach(r => {
+            const k = r['身腔調別'];
+            byDialect[k] = (byDialect[k] || 0) + 1;
+          });
+          p21Code.textContent =
+            '// 安全示範：在本機先算好彙總數字，公開網頁裡完全沒有任何個人明細！\n' +
+            'const PUBLIC_SUMMARY = ' + JSON.stringify({
+              合格總件數: normal.length,
+              總核發金額: normal.reduce((s, r) => s + Number(r['獎勵金額'] || 0), 0),
+              各腔調人數: byDialect
+            }, null, 2) + ';';
+        }
+      }
+
+      function applyP21Step(step, highlight = false) {
+        p21Step = Math.max(0, Math.min(3, step));
+        if (p21Step === 0) {
+          p21Answer.classList.add('hidden');
+          p21Answer.classList.remove('answer-reveal');
+          showP21Code('standby');
+        } else if (p21Step === 1) {
+          p21Answer.classList.remove('hidden');
+          p21Answer.classList.add('answer-reveal');
+          showP21Code('standby');
+          if (highlight) pulseFocus(document.getElementById('p21-reveal-btn'), 650, true);
+        } else if (p21Step === 2) {
+          p21Answer.classList.remove('hidden');
+          showP21Code('bad');
+          if (highlight) pulseFocus(p21TabBad, 650, true);
+        } else {
+          p21Answer.classList.remove('hidden');
+          showP21Code('good');
+          if (highlight) pulseFocus(p21TabGood, 650, false);
+        }
+      }
+
+      document.getElementById('p21-reveal-btn').addEventListener('click', e => {
+        if (e.isTrusted) cancelAutoDemoManual();
+        p21Step = Math.max(p21Step, 1);
+        p21Answer.classList.remove('hidden');
+        p21Answer.classList.add('answer-reveal');
+      });
+
+      p21TabBad.addEventListener('click', e => {
+        if (e.isTrusted) cancelAutoDemoManual();
+        p21Step = 2;
+        showP21Code('bad');
+      });
+      p21TabGood.addEventListener('click', e => {
+        if (e.isTrusted) cancelAutoDemoManual();
+        p21Step = 3;
+        showP21Code('good');
+      });
+      applyP21Step(0, false);
+
+      // ============================================================
+      // 8. Demo #5 (P18)：一鍵複製指令
+      // ============================================================
+      document.querySelectorAll('[data-copy-target]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const target = document.getElementById(btn.dataset.copyTarget);
+          if (!target) return;
+          const text = target.textContent;
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (_) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          const orig = btn.textContent;
+          btn.textContent = '已複製指令';
+          setTimeout(() => { btn.textContent = orig; }, 1800);
+        });
+      });
+
+      // ============================================================
+      // 9. 自動演示編排與簡報筆分步控制器（P03 / P09 / P16 / P20 / P21）
+      // ============================================================
+      const demoHud = document.getElementById('demo-hud');
+      const demoHudText = document.getElementById('demo-hud-text');
+      const demoHudPause = document.getElementById('demo-hud-pause');
+      const demoHudReplay = document.getElementById('demo-hud-replay');
+
+      let autoDemoEnabled = true;
+      let demoRunToken = 0;
+      let demoTimers = [];
+      let demoPaused = false;
+      let activeSequence = null;
+      let activeStepIdx = 0;
+
+      function clearDemoTimers() {
+        demoRunToken++;
+        demoTimers.forEach(id => clearTimeout(id));
+        demoTimers = [];
+        document.querySelectorAll('.demo-focus-ring').forEach(el => {
+          el.classList.remove('demo-focus-ring', 'danger-ring');
+        });
+      }
+
+      function setHud(state, text, { showPause = true, replayLabel = '重播 [R]' } = {}) {
+        demoHud.classList.remove('hidden', 'running', 'done', 'paused');
+        if (state === 'hidden') {
+          demoHud.classList.add('hidden');
+          return;
+        }
+        demoHud.classList.add(state);
+        demoHudText.textContent = text;
+        demoHudPause.classList.toggle('hidden', !showPause);
+        demoHudPause.textContent = demoPaused ? '繼續 [P]' : '暫停 [P]';
+        demoHudReplay.textContent = replayLabel;
+      }
+
+      function runSequence(steps, startIdx = 0) {
+        clearDemoTimers();
+        if (!steps || !steps.length) return;
+        const token = demoRunToken;
+        activeSequence = steps;
+        activeStepIdx = startIdx;
+        demoPaused = false;
+
+        function scheduleAt(idx) {
+          if (token !== demoRunToken) return;
+          if (idx >= steps.length) {
+            setHud('done', '演示完成（按 R 重播，或按 → 繼續）', { showPause: false, replayLabel: '重播 [R]' });
+            return;
+          }
+          const step = steps[idx];
+          setHud('running', step.prepLabel || step.label, { showPause: true, replayLabel: '重播 [R]' });
+          const t1 = setTimeout(() => {
+            if (token !== demoRunToken) return;
+            setHud('running', step.label, { showPause: true, replayLabel: '重播 [R]' });
+            const targetEl = step.focus ? step.focus() : null;
+            if (targetEl) {
+              pulseFocus(targetEl, 700, Boolean(step.danger));
+              const t2 = setTimeout(() => {
+                if (token !== demoRunToken) return;
+                step.run();
+                activeStepIdx = idx + 1;
+                scheduleAt(idx + 1);
+              }, 420);
+              demoTimers.push(t2);
+            } else {
+              step.run();
+              activeStepIdx = idx + 1;
+              scheduleAt(idx + 1);
+            }
+          }, step.delay);
+          demoTimers.push(t1);
+        }
+
+        scheduleAt(startIdx);
+      }
+
+      const P03_SEQUENCE = [
+        {
+          delay: 1100,
+          prepLabel: '自動演示準備中…',
+          label: '自動演示 1/3：篩選「疑似重複申請」',
+          focus: () => document.querySelector('#d1-kpis [data-filter="duplicate"]'),
+          danger: true,
+          run: () => setDemo1Filter('duplicate')
+        },
+        {
+          delay: 2600,
+          label: '自動演示 2/3：篩選「高級後申請低級」',
+          focus: () => document.querySelector('#d1-kpis [data-filter="downgrade"]'),
+          run: () => setDemo1Filter('downgrade')
+        },
+        {
+          delay: 2600,
+          label: '自動演示 3/3：實測載入 10,000 筆清冊',
+          focus: () => document.getElementById('d1-stress-btn'),
+          run: () => runDemo1StressTest()
+        }
+      ];
+
+      const P09_SEQUENCE = [
+        { delay: 1400, prepLabel: '自動揭曉中…', label: '自動揭曉 1/4：羅仕榮金額誤填', focus: () => document.querySelectorAll('#d2-table .challenge-row')[0], danger: true, run: () => { applyP09Step(1, false); } },
+        { delay: 2200, label: '自動揭曉 2/4：鍾志偉高級後報初級', focus: () => document.querySelectorAll('#d2-table .challenge-row')[2], danger: true, run: () => { applyP09Step(2, false); } },
+        { delay: 2200, label: '自動揭曉 3/4：邱冠宇身分證錯碼', focus: () => document.querySelectorAll('#d2-table .challenge-row')[3], danger: true, run: () => { applyP09Step(3, false); } },
+        { delay: 2200, label: '自動揭曉 4/4：葉佩珊登載早於測驗日', focus: () => document.querySelectorAll('#d2-table .challenge-row')[4], danger: true, run: () => { applyP09Step(4, false); } }
+      ];
+
+      const P16_SEQUENCE = [
+        { delay: 1100, prepLabel: '自動驗收準備中…', label: '自動驗收 1/6：彭家豪（跨機關重複）', focus: () => document.querySelector('#d3-mine-list [data-mine="彭家豪"]'), danger: true, run: () => selectDemo3Mine('彭家豪') },
+        { delay: 2400, label: '自動驗收 2/6：鍾志偉（高級後報初級）', focus: () => document.querySelector('#d3-mine-list [data-mine="鍾志偉"]'), run: () => selectDemo3Mine('鍾志偉') },
+        { delay: 2200, label: '自動驗收 3/6：羅仕榮（金額誤填學生價）', focus: () => document.querySelector('#d3-mine-list [data-mine="羅仕榮"]'), run: () => selectDemo3Mine('羅仕榮') },
+        { delay: 2200, label: '自動驗收 4/6：邱冠宇（身分證錯碼）', focus: () => document.querySelector('#d3-mine-list [data-mine="邱冠宇"]'), danger: true, run: () => selectDemo3Mine('邱冠宇') },
+        { delay: 2200, label: '自動驗收 5/6：葉佩珊（登載早於測驗日）', focus: () => document.querySelector('#d3-mine-list [data-mine="葉佩珊"]'), danger: true, run: () => selectDemo3Mine('葉佩珊') },
+        { delay: 2400, label: '自動驗收 6/6：模擬彭家豪跨單位再送件', focus: () => document.getElementById('d3-preset-dup'), danger: true, run: () => triggerDemo3PresetDup() }
+      ];
+
+      const P20_SEQUENCE = [
+        { delay: 1300, prepLabel: '統計看板動畫載入中…', label: '自動演示 1/4：篩選「113 年度」統計', focus: () => document.querySelector('#d4-year-filters [data-year="113"]'), run: () => setDashYear('113') },
+        { delay: 2500, label: '自動演示 2/4：篩選「114 年度」統計', focus: () => document.querySelector('#d4-year-filters [data-year="114"]'), run: () => setDashYear('114') },
+        { delay: 2300, label: '自動演示 3/4：切回「全部年度」總覽', focus: () => document.querySelector('#d4-year-filters [data-year="all"]'), run: () => setDashYear('all') },
+        { delay: 2200, label: '自動演示 4/4：切換 10,000 筆規模即時彙總', focus: () => document.getElementById('d4-toggle-10k'), run: () => setDash10k(true) }
+      ];
+
+      const P21_SEQUENCE = [
+        { delay: 1400, prepLabel: '自動演示準備中…', label: '自動演示 1/3：揭曉答案與資安紅線', focus: () => document.getElementById('p21-reveal-btn'), danger: true, run: () => applyP21Step(1, false) },
+        { delay: 2600, label: '自動演示 2/3：偷看危險版背後原始碼', focus: () => p21TabBad, danger: true, run: () => applyP21Step(2, false) },
+        { delay: 2600, label: '自動演示 3/3：切換去識別化安全版', focus: () => p21TabGood, run: () => applyP21Step(3, false) }
+      ];
+
+      function updateP09Hud() {
+        const msg = p09Step === 0
+          ? '互動模式 0/4：按簡報筆 → 逐題揭曉（或按 R 自動揭曉）'
+          : (p09Step < 4
+            ? `已揭曉 ${p09Step}/4：再按 → 揭曉下一題`
+            : '已全部揭曉 4/4：再按 → 進入下一頁');
+        setHud(p09Step === 4 ? 'done' : 'paused', msg, { showPause: false, replayLabel: '自動揭曉 [R]' });
+      }
+
+      function updateP21Hud() {
+        const msgs = [
+          '互動模式 0/3：按簡報筆 → 揭曉答案（或按 R 自動演示）',
+          '步驟 1/3：已揭曉紅線（再按 → 偷看危險版背後）',
+          '步驟 2/3：已檢視危險版原始碼（再按 → 切換安全版）',
+          '步驟 3/3：已檢視去識別化安全版（再按 → 進入收尾頁）'
+        ];
+        setHud(p21Step === 3 ? 'done' : 'paused', msgs[p21Step], { showPause: false, replayLabel: '自動演示 [R]' });
+      }
+
+      function startSlideDemo(idx, forceAuto = false) {
+        clearDemoTimers();
+        activeSequence = null;
+        activeStepIdx = 0;
+        demoPaused = false;
+
+        if (idx === 2) {
+          resetDemo1();
+          if (autoDemoEnabled || forceAuto) runSequence(P03_SEQUENCE, 0);
+          else setHud('paused', '手動模式（按 R 可自動演示）', { showPause: false, replayLabel: '自動演示 [R]' });
+        } else if (idx === 8) {
+          resetP09();
+          if (forceAuto) runSequence(P09_SEQUENCE, 0);
+          else updateP09Hud();
+        } else if (idx === 15) {
+          resetDemo3();
+          if (autoDemoEnabled || forceAuto) runSequence(P16_SEQUENCE, 0);
+          else setHud('paused', '手動模式（按 R 可自動驗收）', { showPause: false, replayLabel: '自動驗收 [R]' });
+        } else if (idx === 19) {
+          resetDash();
+          if (autoDemoEnabled || forceAuto) runSequence(P20_SEQUENCE, 0);
+          else setHud('paused', '手動模式（按 R 可自動演示）', { showPause: false, replayLabel: '自動演示 [R]' });
+        } else if (idx === 20) {
+          applyP21Step(0, false);
+          if (forceAuto) runSequence(P21_SEQUENCE, 0);
+          else updateP21Hud();
+        } else {
+          setHud('hidden', '');
+        }
+      }
+
+      onSlideEnter = idx => startSlideDemo(idx, false);
+
+      handleStepForward = () => {
+        if (current === 8 && p09Step < 4) {
+          clearDemoTimers();
+          applyP09Step(p09Step + 1, true);
+          updateP09Hud();
+          return true;
+        }
+        if (current === 20 && p21Step < 3) {
+          clearDemoTimers();
+          applyP21Step(p21Step + 1, true);
+          updateP21Hud();
+          return true;
+        }
+        return false;
+      };
+
+      handleStepBackward = () => {
+        if (current === 8 && p09Step > 0) {
+          clearDemoTimers();
+          applyP09Step(p09Step - 1, false);
+          updateP09Hud();
+          return true;
+        }
+        if (current === 20 && p21Step > 0) {
+          clearDemoTimers();
+          applyP21Step(p21Step - 1, false);
+          updateP21Hud();
+          return true;
+        }
+        return false;
+      };
+
+      cancelAutoDemoManual = () => {
+        if (!activeSequence) return;
+        clearDemoTimers();
+        activeSequence = null;
+        demoPaused = false;
+        if (current === 8) updateP09Hud();
+        else if (current === 20) updateP21Hud();
+        else if ([2, 15, 19].includes(current)) {
+          setHud('paused', '手動操作中（按 R 可重新自動演示）', { showPause: false, replayLabel: '重播 [R]' });
+        }
+      };
+
+      toggleAutoDemoGlobal = () => {
+        autoDemoEnabled = !autoDemoEnabled;
+        document.querySelectorAll('[data-nav="auto"]').forEach(btn => {
+          btn.textContent = autoDemoEnabled ? '自動演示：開 [A]' : '自動演示：關 [A]';
+          btn.classList.toggle('auto-on', autoDemoEnabled);
+        });
+        if (!autoDemoEnabled && [2, 15, 19].includes(current)) {
+          clearDemoTimers();
+          activeSequence = null;
+          setHud('paused', '已關閉自動演示（按 R 可單頁播放）', { showPause: false, replayLabel: '自動演示 [R]' });
+        } else if (autoDemoEnabled && [2, 15, 19].includes(current)) {
+          startSlideDemo(current, true);
+        }
+      };
+
+      replayCurrentDemo = () => {
+        if ([2, 8, 15, 19, 20].includes(current)) startSlideDemo(current, true);
+      };
+
+      togglePauseCurrentDemo = () => {
+        if (!activeSequence) return;
+        if (!demoPaused) {
+          clearDemoTimers();
+          demoPaused = true;
+          setHud('paused', '已暫停（按 P 繼續，或直接手動點選）', { showPause: true, replayLabel: '重播 [R]' });
+        } else {
+          runSequence(activeSequence, activeStepIdx);
+        }
+      };
+
+      demoHudPause.addEventListener('click', togglePauseCurrentDemo);
+      demoHudReplay.addEventListener('click', replayCurrentDemo);
+
+      // 啟動初始頁並觸發對應演示
+      show(current, false);
+    })();
+  </script>
+</body>
+</html>
