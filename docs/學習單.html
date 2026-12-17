@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公民科技體驗營（新竹場）｜問題拆解學習單</title>
+  <style>
+    :root {
+      --bg: #F7F6F2;
+      --surface: #FFFFFF;
+      --surface-2: #EFECE6;
+      --ink: #161A1D;
+      --muted: #58616B;
+      --line: #DCD9D0;
+      --accent: #0F766E;
+      --accent-hover: #0B5D57;
+      --accent-soft: #E6F4F1;
+      --danger: #C93B2B;
+      --danger-soft: #FDF0EE;
+      --warn: #B45309;
+      --warn-soft: #FEF6E7;
+      --ok: #15803D;
+      --ok-soft: #ECFDF3;
+      --radius: 16px;
+      --mono: "Consolas", "SFMono-Regular", "Menlo", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea { font: inherit; color: inherit; }
+
+    /* Sticky Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .toolbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+    }
+
+    .toolbar-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+    }
+
+    .brand-mini {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .save-status {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .save-status.warn { color: var(--warn); }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Pills & Buttons */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .pill.accent { background: var(--accent-soft); color: var(--accent); border: 1px solid #B7E0D9; }
+    .pill.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid #B5E6C7; }
+    .pill.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid #F3D499; }
+    .pill.danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #F2BCB5; }
+    .pill.neutral { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover { background: var(--surface-2); border-color: #C4C0B5; }
+    .btn:active { transform: translateY(1px); }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    .btn.danger-ghost {
+      color: var(--danger);
+      border-color: #E7C2BD;
+      background: var(--surface);
+    }
+    .btn.danger-ghost:hover { background: var(--danger-soft); }
+
+    .btn.copied {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #FFFFFF;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+    }
+
+    .hero h1 {
+      margin: 12px 0 8px;
+      font-size: 30px;
+      line-height: 1.25;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .callout-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .callout {
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      border: 1.5px solid var(--line);
+      background: var(--surface-2);
+    }
+
+    .callout.accent {
+      background: var(--accent-soft);
+      border-color: #B7E0D9;
+      color: #0D4F49;
+    }
+
+    .callout.ok {
+      background: var(--ok-soft);
+      border-color: #B5E6C7;
+      color: #14532D;
+    }
+
+    .callout.danger {
+      background: var(--danger-soft);
+      border-color: #F2BCB5;
+      color: #7F1D1D;
+    }
+
+    .callout.warn {
+      background: var(--warn-soft);
+      border-color: #F3D499;
+      color: #78350F;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      scroll-margin-top: 74px;
+    }
+
+    .section-card.highlight-card {
+      border-color: var(--accent);
+      box-shadow: 0 6px 24px rgba(15, 118, 110, 0.08);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1.5px solid var(--surface-2);
+    }
+
+    .section-head h2 {
+      margin: 6px 0 0;
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 900;
+    }
+
+    .section-time {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Form Fields */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .field-hint {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .input, .textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: #FCFBF9;
+      color: var(--ink);
+      font-size: 15.5px;
+      line-height: 1.5;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    .input:focus, .textarea:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    .input::placeholder, .textarea::placeholder {
+      color: #969FA8;
+    }
+
+    .sub-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sub-row {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sub-tag {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .mine-tag {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    /* Milestone Banner */
+    .milestone {
+      margin-top: 20px;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .milestone.done {
+      background: var(--ok-soft);
+      border-color: #9ADBB2;
+      color: #14532D;
+    }
+
+    /* Prompt Box */
+    .step-block {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1.5px dashed var(--line);
+    }
+
+    .step-block:first-of-type {
+      margin-top: 8px;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .prompt-box {
+      margin-top: 10px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .prompt-box.featured {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .prompt-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .prompt-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prompt-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .prompt-pre {
+      margin: 0;
+      padding: 16px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #FFFFFF;
+    }
+
+    .tok-filled {
+      background: #E0F2FE;
+      color: #075985;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .tok-missing {
+      background: var(--warn-soft);
+      color: var(--warn);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      border: 1px dashed #E5B96B;
+    }
+
+    /* Checklist & Routing */
+    .checklist {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .route-links {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .route-link {
+      color: var(--accent);
+      font-weight: 800;
+      text-decoration: none;
+      border-bottom: 1.5px solid currentColor;
+    }
+
+    .route-link:hover { color: var(--accent-hover); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      background: #161A1D;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mono { font-family: var(--mono); }
+
+    @media (max-width: 680px) {
+      .callout-grid { grid-template-columns: 1fr; }
+      .section-card { padding: 20px 18px; }
+      .hero { padding: 22px 18px; }
+      .hero h1 { font-size: 24px; }
+      .sub-row { grid-template-columns: 1fr; gap: 6px; }
+      .sub-tag, .mine-tag { text-align: left; width: fit-content; }
+    }
+
+    @media print {
+      body { background: #FFFFFF; font-size: 13.5px; }
+      .toolbar, .btn, .toast, .route-links { display: none !important; }
+      .container { max-width: 100%; padding: 0; gap: 14px; }
+      .hero, .section-card {
+        border: 1px solid #C8C4BA;
+        box-shadow: none;
+        break-inside: avoid;
+        padding: 16px 18px;
+      }
+      .input, .textarea {
+        border: 1px solid #B8B4AA;
+        background: #FFFFFF;
+      }
+      .prompt-pre { font-size: 13px; padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Toolbar -->
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-status">
+        <span class="brand-mini">問題拆解互動學習單</span>
+        <span class="pill accent" id="progress-pill">L1 進度：0 / 7</span>
+        <span class="save-status" id="save-status">自動存檔於本機瀏覽器</span>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn" id="btn-fill-example">套用客語範例</button>
+        <button type="button" class="btn" id="btn-print">列印 / 存 PDF</button>
+        <button type="button" class="btn danger-ghost" id="btn-clear">清除全部</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="pill accent">公民科技體驗營｜新竹場（純單機離線學習單）</span>
+      <h1>業務問題拆解學習單（填完自動產生 AI 指令）</h1>
+      <p class="hero-sub">在下方填好你的業務欄位、規則與地雷，系統會<strong>即時存檔並自動帶入第四～六區的 AI 指令</strong>，複製貼上就能直接開工！</p>
+      <div class="callout-grid">
+        <div class="callout accent">
+          <strong>🎯 目標提醒：</strong>今天不需要寫程式！只要完成 <strong>第一～第三區（L1）</strong>，你就已經拿到今天 <strong>100 分</strong>，把業務規則拆清楚就能交給 AI、資訊室或廠商落地。
+        </div>
+        <div class="callout ok">
+          <strong>🔒 隱私與離線保證：</strong>這個檔案為純單機版，你在這裡填寫的所有內容<strong>只儲存在你這台電腦瀏覽器的 <span class="mono">localStorage</span></strong>，絕不傳送到任何網路伺服器（也請別填入真實縣民個資）。
+        </div>
+      </div>
+    </section>
+
+    <!-- 第一區 -->
+    <section class="section-card" id="sec-1">
+      <div class="section-head">
+        <div>
+          <span class="pill accent">L1 基礎｜第 1 步</span>
+          <h2>第一區｜找到真正的問題</h2>
+        </div>
+        <span class="section-time">建議 5 分鐘</span>
+      </div>
+
+      <div class="field-group">
+        <div class="field">
+          <label class="field-label" for="q1_sheet">1. 我今天想處理的業務試算表是什麼？</label>
+          <span class="field-hint">例：客語認證獎勵金申請清冊</span>
+          <input class="input" id="q1_sheet" data-field="q1_sheet" type="text" placeholder="例：客語認證獎勵金申請清冊">
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="q1_symptom">2. 目前最讓人頭痛的「表面抱怨」是什麼？</label>
+          <span class="field-hint">例：試算表 1 萬多筆好卡、長官臨時問進度或發放統計時又要重拉表格算半天</span>
+          <textarea class="textarea" id="q1_symptom" data-field="q1_symptom" rows="2" placeholder="例：試算表 1 萬多筆好卡、長官臨時問進度或發放統計時又要重拉表格算半天"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="q1_core">3. 抽絲剝繭後，我真正想解決的核心問題是什麼？</label>
+          <span class="field-hint">例：① 收件時能 1 秒抓出重複申請或填錯金額的案件；② 能即時呈現現狀統計給長官看</span>
+          <textarea class="textarea" id="q1_core" data-field="q1_core" rows="2" placeholder="例：① 收件時能 1 秒抓出重複申請或填錯金額的案件；② 能即時呈現現狀統計給長官看"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二區 -->
+    <section class="section-card" id="sec-2">
+      <div class="section-head">
+        <div>
+          <span class="pill accent">L1 基礎｜第 2 步</span>
+          <h2>第二區｜固定四問拆解</h2>
+        </div>
+        <span class="section-time">建議 15 分鐘</span>
+      </div>
+
+      <div class="field-group">
+        <div class="field">
+          <label class="field-label" for="q2_columns">1. 資料長怎樣？（最重要的 5–8 個欄位名稱，填完會自動帶入指令）</label>
+          <span class="field-hint">例：姓名、身分證字號、申請機關、人員區分、腔調、級別、獎勵金額、測驗日期</span>
+          <textarea class="textarea" id="q2_columns" data-field="q2_columns" rows="2" placeholder="例：姓名、身分證字號、申請機關、人員區分、腔調、級別、獎勵金額、測驗日期"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="q2_who_when">2. 誰在什麼時候用？</label>
+          <span class="field-hint">例：承辦人收件審核時，在自己公務電腦打開</span>
+          <input class="input" id="q2_who_when" data-field="q2_who_when" type="text" placeholder="例：承辦人收件審核時，在自己公務電腦打開">
+        </div>
+
+        <div class="field">
+          <span class="field-label">3. 判斷規則是什麼？（寫出 3 條最關鍵的檢核條件，填完會自動帶入指令）</span>
+          <div class="sub-fields">
+            <div class="sub-row">
+              <label class="sub-tag" for="q2_rule1">規則 ①</label>
+              <input class="input" id="q2_rule1" data-field="q2_rule1" type="text" placeholder="例：同身分證＋同腔調＋同級別不可重複領">
+            </div>
+            <div class="sub-row">
+              <label class="sub-tag" for="q2_rule2">規則 ②</label>
+              <input class="input" id="q2_rule2" data-field="q2_rule2" type="text" placeholder="例：領過高級後不可再領低級">
+            </div>
+            <div class="sub-row">
+              <label class="sub-tag" for="q2_rule3">規則 ③</label>
+              <input class="input" id="q2_rule3" data-field="q2_rule3" type="text" placeholder="例：學生與民眾獎勵金額不同，不可填錯">
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="q2_ui">4. 畫面要幫我看什麼？（選填，有填寫會自動補充到 L2 看板指令）</label>
+          <span class="field-hint">例：顯示總筆數與異常筆數、一鍵篩出違規案件、列出違規原因</span>
+          <textarea class="textarea" id="q2_ui" data-field="q2_ui" rows="2" placeholder="例：顯示總筆數與異常筆數、一鍵篩出違規案件、列出違規原因"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第三區 -->
+    <section class="section-card" id="sec-3">
+      <div class="section-head">
+        <div>
+          <span class="pill accent">L1 基礎｜第 3 步</span>
+          <h2>第三區｜設計你的「地雷驗收考卷」</h2>
+        </div>
+        <span class="section-time">建議 10 分鐘</span>
+      </div>
+
+      <div class="callout danger" style="margin-bottom:18px">
+        <strong>🚨 安全口訣：絕不把真實個資丟給 AI！</strong> 先設計 3 個「虛構的違規案例」，等等用來考驗 AI 做出來的工具有沒有真的抓到。
+      </div>
+
+      <div class="sub-fields">
+        <div class="sub-row">
+          <label class="mine-tag" for="q3_mine1">地雷 ①</label>
+          <input class="input" id="q3_mine1" data-field="q3_mine1" type="text" placeholder="對應規則 ①｜例：王小明在 112 年領過四縣初級，113 年又送一次四縣初級">
+        </div>
+        <div class="sub-row">
+          <label class="mine-tag" for="q3_mine2">地雷 ②</label>
+          <input class="input" id="q3_mine2" data-field="q3_mine2" type="text" placeholder="對應規則 ②｜例：林美華 112 年領過高級，113 年回頭報考初級">
+        </div>
+        <div class="sub-row">
+          <label class="mine-tag" for="q3_mine3">地雷 ③</label>
+          <input class="input" id="q3_mine3" data-field="q3_mine3" type="text" placeholder="對應規則 ③｜例：陳大文是公教人員報初級（應領 1,800），卻誤填成學生金額 2,000">
+        </div>
+      </div>
+
+      <div class="milestone" id="l1-banner">
+        <span id="l1-banner-text">完成「欄位、3 條規則、3 個地雷」共 7 項核心欄位，即達標 L1 100 分！目前已完成 0 / 7 項。</span>
+        <a class="route-link" href="#sec-4">前往第四區複製指令 ↓</a>
+      </div>
+    </section>
+
+    <!-- 第四區 -->
+    <section class="section-card" id="sec-4">
+      <div class="section-head">
+        <div>
+          <span class="pill ok">L2 進階｜自動帶入指令</span>
+          <h2>第四區｜免存檔體驗：叫 AI 幫你做看板</h2>
+        </div>
+        <span class="section-time">建議 20 分鐘</span>
+      </div>
+
+      <p class="hero-sub">打開你常用的 AI 工具（建議使用支援即時預覽的 <strong>Gemini Canvas</strong>、<strong>Claude Artifacts</strong> 或 <strong>ChatGPT Canvas</strong>），依序複製貼上以下已經幫你帶入內容的指令：</p>
+
+      <!-- 步驟 1 -->
+      <div class="step-block">
+        <div class="prompt-box">
+          <div class="prompt-bar">
+            <div class="prompt-title-wrap">
+              <span class="pill accent">步驟 1</span>
+              <span class="prompt-title">請 AI 生假資料＋埋地雷（零真實個資）</span>
+              <span class="pill warn" id="status-p1">尚缺 7 項欄位</span>
+            </div>
+            <button type="button" class="btn primary" data-copy="p1">一鍵複製指令</button>
+          </div>
+          <pre class="prompt-pre" id="preview-prompt-1"></pre>
+        </div>
+      </div>
+
+      <!-- 步驟 2 -->
+      <div class="step-block">
+        <div class="prompt-box">
+          <div class="prompt-bar">
+            <div class="prompt-title-wrap">
+              <span class="pill ok">步驟 2</span>
+              <span class="prompt-title">請 AI 做出單一純 HTML 互動審核看板並驗收</span>
+              <span class="pill ok" id="status-p2">已鎖定純單檔 HTML</span>
+            </div>
+            <button type="button" class="btn primary" data-copy="p2">一鍵複製指令</button>
+          </div>
+          <pre class="prompt-pre" id="preview-prompt-2"></pre>
+        </div>
+
+        <div class="checklist">
+          <strong>✅ 驗收檢查：</strong>
+          <label class="check-item">
+            <input type="checkbox" id="chk_preview" data-check="chk_preview">
+            <span>AI 預覽畫面做出來的看板能直接點開操作嗎？</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk_mines" data-check="chk_mines">
+            <span>你埋進去的 <strong>3 個地雷案例</strong> 有全部被亮燈抓出來嗎？（沒抓到的話，直接告訴 AI：「第 X 筆應該要抓出＿＿＿錯誤，請修正！」）</span>
+          </label>
+        </div>
+
+        <div class="callout accent" style="margin-top:14px">
+          <strong>💡 下一步怎麼走？</strong>
+          <div>• 想加碼做給長官看的統計圖表：先繼續完成 <strong>第五區（L3 挑戰）</strong>，最後再一次到 <strong>第六區</strong> 打包帶走。</div>
+          <div>• 只要審核工具就夠用了：可以直接跳到 <strong>第六區</strong> 打包成帶回辦公室的離線單機版。</div>
+          <div class="route-links">
+            <a class="route-link" href="#sec-5">前往第五區（L3 統計看板）→</a>
+            <a class="route-link" href="#sec-6">直接跳到第六區（Standalone 打包）→</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第五區 -->
+    <section class="section-card" id="sec-5">
+      <div class="section-head">
+        <div>
+          <span class="pill neutral">L3 挑戰｜選配加碼</span>
+          <h2>第五區｜幫長官多做一頁「去識別化統計看板」</h2>
+        </div>
+        <span class="section-time">建議 10 分鐘</span>
+      </div>
+
+      <div class="callout warn" style="margin-bottom:18px">
+        <strong>🛡️ 資安提醒：</strong>明細清冊（含姓名、身分證）永遠只留在自己電腦審核；給長官看或未來想對外公開的統計看板，只能顯示去識別化的彙總數字與圖表，絕不露出個人明細！
+      </div>
+
+      <div class="field-group">
+        <div class="field">
+          <span class="field-label">1. 長官最常問哪 3 個現狀統計數字？（填完會自動帶入下方加碼指令）</span>
+          <span class="field-hint">例：總核發金額、各鄉鎮／機關通過人數、各腔調／級別比例或年度趨勢</span>
+          <div class="sub-fields">
+            <div class="sub-row">
+              <label class="sub-tag" for="q5_metric1">指標 ①</label>
+              <input class="input" id="q5_metric1" data-field="q5_metric1" type="text" placeholder="例：總核發金額與總通過人數">
+            </div>
+            <div class="sub-row">
+              <label class="sub-tag" for="q5_metric2">指標 ②</label>
+              <input class="input" id="q5_metric2" data-field="q5_metric2" type="text" placeholder="例：各鄉鎮／申請機關通過人數比較">
+            </div>
+            <div class="sub-row">
+              <label class="sub-tag" for="q5_metric3">指標 ③</label>
+              <input class="input" id="q5_metric3" data-field="q5_metric3" type="text" placeholder="例：各腔調與級別比例分布">
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="q5_forbidden">2. 這頁看板要確認「絕對不出現」哪些個人敏感欄位？</label>
+          <span class="field-hint">例：姓名、身分證字號、電話、住址、核撥帳號</span>
+          <input class="input" id="q5_forbidden" data-field="q5_forbidden" type="text" placeholder="例：姓名、身分證字號、電話、住址、核撥帳號">
+        </div>
+      </div>
+
+      <div class="step-block">
+        <div class="prompt-box">
+          <div class="prompt-bar">
+            <div class="prompt-title-wrap">
+              <span class="pill neutral">3. 加碼指令</span>
+              <span class="prompt-title">去識別化統計看板（純 HTML/CSS/SVG、無外部 CDN）</span>
+              <span class="pill warn" id="status-p3">尚缺 3 項指標</span>
+            </div>
+            <button type="button" class="btn primary" data-copy="p3">一鍵複製指令</button>
+          </div>
+          <pre class="prompt-pre" id="preview-prompt-3"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第六區 -->
+    <section class="section-card highlight-card" id="sec-6">
+      <div class="section-head">
+        <div>
+          <span class="pill accent">最後一步｜帶回公務電腦必用</span>
+          <h2>第六區｜打包成 Standalone 純單機 <span class="mono">.html</span> 檔案</h2>
+        </div>
+        <span class="section-time">收尾步驟</span>
+      </div>
+
+      <p class="hero-sub">無論你只做到 <strong>L2</strong>，還是把 <strong>L3 統計頁籤</strong> 也一起做好了，確認所有假資料都驗收過關後，最後再用這段指令一次打包帶回公務電腦使用：</p>
+
+      <div class="step-block" style="margin-top:14px">
+        <div class="prompt-box featured">
+          <div class="prompt-bar">
+            <div class="prompt-title-wrap">
+              <span class="pill accent">Standalone 打包指令</span>
+              <span class="prompt-title">拔除假資料＋本機 CSV 匯入匯出＋拔掉網路也能用</span>
+            </div>
+            <button type="button" class="btn primary" data-copy="standalone">一鍵複製指令</button>
+          </div>
+          <pre class="prompt-pre" id="preview-prompt-standalone"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'civic_tech_hsinchu_worksheet_v1';
+
+      var EXAMPLE_DATA = {
+        fields: {
+          q1_sheet: '客語認證獎勵金申請清冊',
+          q1_symptom: '試算表 1 萬多筆好卡、長官臨時問進度或發放統計時又要重拉表格算半天',
+          q1_core: '① 收件時能 1 秒抓出重複申請或填錯金額的案件；② 能即時呈現現狀統計給長官看',
+          q2_columns: '姓名、身分證字號、申請機關、人員區分、腔調、級別、獎勵金額、測驗日期',
+          q2_who_when: '承辦人收件審核時，在自己公務電腦打開',
+          q2_rule1: '同身分證＋同腔調＋同級別不可重複領',
+          q2_rule2: '領過高級後不可再領低級',
+          q2_rule3: '學生與民眾獎勵金額不同，不可填錯',
+          q2_ui: '顯示總筆數與異常筆數、一鍵篩出違規案件、列出違規原因',
+          q3_mine1: '王小明在 112 年領過四縣初級，113 年又送一次四縣初級',
+          q3_mine2: '林美華 112 年領過高級，113 年回頭報考初級',
+          q3_mine3: '陳大文是公教人員報初級（應領 1,800），卻誤填成學生金額 2,000',
+          q5_metric1: '總核發金額與總通過人數',
+          q5_metric2: '各鄉鎮／申請機關通過人數比較',
+          q5_metric3: '各腔調與級別比例分布',
+          q5_forbidden: '姓名、身分證字號、電話、住址、核撥帳號'
+        },
+        checks: {
+          chk_preview: false,
+          chk_mines: false
+        }
+      };
+
+      var L1_REQUIRED_KEYS = [
+        'q2_columns', 'q2_rule1', 'q2_rule2', 'q2_rule3',
+        'q3_mine1', 'q3_mine2', 'q3_mine3'
+      ];
+
+      var L3_REQUIRED_KEYS = ['q5_metric1', 'q5_metric2', 'q5_metric3'];
+
+      var state = { fields: {}, checks: {} };
+      var plainPrompts = { p1: '', p2: '', p3: '', standalone: '' };
+      var storageAvailable = true;
+
+      var fieldEls = Array.prototype.slice.call(document.querySelectorAll('[data-field]'));
+      var checkEls = Array.prototype.slice.call(document.querySelectorAll('[data-check]'));
+      var saveStatusEl = document.getElementById('save-status');
+      var progressPillEl = document.getElementById('progress-pill');
+      var l1BannerEl = document.getElementById('l1-banner');
+      var l1BannerTextEl = document.getElementById('l1-banner-text');
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
+
+      function formatTimeNow() {
+        var d = new Date();
+        var hh = String(d.getHours()).padStart(2, '0');
+        var mm = String(d.getMinutes()).padStart(2, '0');
+        var ss = String(d.getSeconds()).padStart(2, '0');
+        return hh + ':' + mm + ':' + ss;
+      }
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (parsed.fields && typeof parsed.fields === 'object') {
+              state.fields = parsed.fields;
+            }
+            if (parsed.checks && typeof parsed.checks === 'object') {
+              state.checks = parsed.checks;
+            }
+          }
+        } catch (err) {
+          storageAvailable = false;
+          saveStatusEl.textContent = '目前環境限制 localStorage，僅保留本次開啟內容';
+          saveStatusEl.classList.add('warn');
+        }
+      }
+
+      function saveState() {
+        if (!storageAvailable) return;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            fields: state.fields,
+            checks: state.checks,
+            updatedAt: new Date().toISOString()
+          }));
+          saveStatusEl.textContent = '✓ 已自動存檔於本機（' + formatTimeNow() + '）';
+          saveStatusEl.classList.remove('warn');
+        } catch (err) {
+          storageAvailable = false;
+          saveStatusEl.textContent = '無法寫入 localStorage（請確認瀏覽器權限）';
+          saveStatusEl.classList.add('warn');
+        }
+      }
+
+      function applyStateToInputs() {
+        fieldEls.forEach(function (el) {
+          var key = el.getAttribute('data-field');
+          el.value = state.fields[key] || '';
+        });
+        checkEls.forEach(function (el) {
+          var key = el.getAttribute('data-check');
+          el.checked = Boolean(state.checks[key]);
+        });
+      }
+
+      function readInputsToState() {
+        fieldEls.forEach(function (el) {
+          state.fields[el.getAttribute('data-field')] = el.value;
+        });
+        checkEls.forEach(function (el) {
+          state.checks[el.getAttribute('data-check')] = el.checked;
+        });
+      }
+
+      function val(key) {
+        return (state.fields[key] || '').trim();
+      }
+
+      function token(key, fallbackLabel) {
+        var v = val(key);
+        if (v) {
+          return {
+            text: v,
+            html: '<span class="tok-filled">' + escapeHtml(v) + '</span>',
+            filled: true
+          };
+        }
+        return {
+          text: '[' + fallbackLabel + ']',
+          html: '<span class="tok-missing">[' + escapeHtml(fallbackLabel) + ']</span>',
+          filled: false
+        };
+      }
+
+      function renderPromptsAndProgress() {
+        var l1DoneCount = L1_REQUIRED_KEYS.filter(function (k) { return val(k).length > 0; }).length;
+        var l1Missing = L1_REQUIRED_KEYS.length - l1DoneCount;
+
+        if (l1Missing === 0) {
+          progressPillEl.textContent = '🎉 L1 100 分達標（7 / 7）';
+          progressPillEl.className = 'pill ok';
+          l1BannerEl.classList.add('done');
+          l1BannerTextEl.textContent = '🎉 恭喜完成 L1（7 / 7 項核心欄位已備齊），100 分達標！下方指令已自動填入你的內容。';
+        } else {
+          progressPillEl.textContent = 'L1 進度：' + l1DoneCount + ' / 7';
+          progressPillEl.className = 'pill accent';
+          l1BannerEl.classList.remove('done');
+          l1BannerTextEl.textContent = '完成「欄位、3 條規則、3 個地雷」共 7 項核心欄位，即達標 L1 100 分！目前已完成 ' + l1DoneCount + ' / 7 項。';
+        }
+
+        // Prompt 1
+        var sheetVal = val('q1_sheet');
+        var p1IntroText = sheetVal
+          ? '我是公務員（業務：' + sheetVal + '），試算表欄位如下：'
+          : '我是公務員，試算表欄位如下：';
+        var p1IntroHtml = sheetVal
+          ? '我是公務員（業務：<span class="tok-filled">' + escapeHtml(sheetVal) + '</span>），試算表欄位如下：'
+          : '我是公務員，試算表欄位如下：';
+
+        var tCols = token('q2_columns', '貼上第二區第 1 題的欄位');
+        var tR1 = token('q2_rule1', '貼上規則 ①');
+        var tR2 = token('q2_rule2', '貼上規則 ②');
+        var tR3 = token('q2_rule3', '貼上規則 ③');
+        var tM1 = token('q3_mine1', '貼上地雷案例 ①');
+        var tM2 = token('q3_mine2', '貼上地雷案例 ②');
+        var tM3 = token('q3_mine3', '貼上地雷案例 ③');
+
+        plainPrompts.p1 = [
+          p1IntroText,
+          tCols.text,
+          '',
+          '審核規則：',
+          '1. ' + tR1.text,
+          '2. ' + tR2.text,
+          '3. ' + tR3.text,
+          '',
+          '請產生 20 筆虛構假資料，刻意埋入這 3 筆違規測試案例，並告訴我分別是哪幾號方便驗收：',
+          '- 地雷 1：' + tM1.text,
+          '- 地雷 2：' + tM2.text,
+          '- 地雷 3：' + tM3.text
+        ].join('\n');
+
+        document.getElementById('preview-prompt-1').innerHTML = [
+          p1IntroHtml,
+          tCols.html,
+          '',
+          '審核規則：',
+          '1. ' + tR1.html,
+          '2. ' + tR2.html,
+          '3. ' + tR3.html,
+          '',
+          '請產生 20 筆虛構假資料，刻意埋入這 3 筆違規測試案例，並告訴我分別是哪幾號方便驗收：',
+          '- 地雷 1：' + tM1.html,
+          '- 地雷 2：' + tM2.html,
+          '- 地雷 3：' + tM3.html
+        ].join('\n');
+
+        var statusP1El = document.getElementById('status-p1');
+        if (l1Missing === 0) {
+          statusP1El.textContent = '✓ 已自動帶入完成';
+          statusP1El.className = 'pill ok';
+        } else {
+          statusP1El.textContent = '尚缺 ' + l1Missing + ' 項欄位';
+          statusP1El.className = 'pill warn';
+        }
+
+        // Prompt 2
+        var uiVal = val('q2_ui');
+        var p2LinesText = [
+          '用上面的規則與 20 筆假資料，做成「單一 .html」互動審核看板：',
+          '1. 僅用純 HTML/CSS/JS，不裝 Node.js/Python，禁用框架與外部 CDN。',
+          '2. 預設載入 20 筆假資料，顯示異常總數、可篩選違規並用白話說明原因，方便我驗收 3 顆地雷。'
+        ];
+        var p2LinesHtml = [
+          escapeHtml(p2LinesText[0]),
+          escapeHtml(p2LinesText[1]),
+          escapeHtml(p2LinesText[2])
+        ];
+        if (uiVal) {
+          p2LinesText.push('3. 畫面補充需求：' + uiVal);
+          p2LinesHtml.push('3. 畫面補充需求：<span class="tok-filled">' + escapeHtml(uiVal) + '</span>');
+        }
+        plainPrompts.p2 = p2LinesText.join('\n');
+        document.getElementById('preview-prompt-2').innerHTML = p2LinesHtml.join('\n');
+
+        // Prompt 3
+        var tS1 = token('q5_metric1', '貼上指標 ①');
+        var tS2 = token('q5_metric2', '貼上指標 ②');
+        var tS3 = token('q5_metric3', '貼上指標 ③');
+        var forbiddenVal = val('q5_forbidden');
+        var forbiddenText = forbiddenVal || '姓名、身分證字號';
+        var forbiddenHtml = forbiddenVal
+          ? '<span class="tok-filled">' + escapeHtml(forbiddenVal) + '</span>'
+          : '姓名、身分證字號';
+
+        plainPrompts.p3 = [
+          '在剛才的單一 .html 裡，多加「現狀統計」頁籤，用純 HTML/CSS/SVG 圖表（禁外部 CDN）呈現：',
+          '1. ' + tS1.text,
+          '2. ' + tS2.text,
+          '3. ' + tS3.text,
+          '注意：僅顯示去識別化彙總與圖表，絕不出現' + forbiddenText + '等個資明細。'
+        ].join('\n');
+
+        document.getElementById('preview-prompt-3').innerHTML = [
+          '在剛才的單一 .html 裡，多加「現狀統計」頁籤，用純 HTML/CSS/SVG 圖表（禁外部 CDN）呈現：',
+          '1. ' + tS1.html,
+          '2. ' + tS2.html,
+          '3. ' + tS3.html,
+          '注意：僅顯示去識別化彙總與圖表，絕不出現' + forbiddenHtml + '等個資明細。'
+        ].join('\n');
+
+        var l3DoneCount = L3_REQUIRED_KEYS.filter(function (k) { return val(k).length > 0; }).length;
+        var l3Missing = L3_REQUIRED_KEYS.length - l3DoneCount;
+        var statusP3El = document.getElementById('status-p3');
+        if (l3Missing === 0) {
+          statusP3El.textContent = '✓ 已自動帶入完成';
+          statusP3El.className = 'pill ok';
+        } else {
+          statusP3El.textContent = '尚缺 ' + l3Missing + ' 項指標';
+          statusP3El.className = 'pill warn';
+        }
+
+        // Prompt Standalone
+        plainPrompts.standalone = [
+          '驗收過關！請改造成「辦公室純單機 .html 檔」：',
+          '1. 移除內建假資料，改用「選擇檔案」匯入本機 CSV，全程在瀏覽器離線運算。',
+          '2. 加上「匯出稽核結果 CSV（含 UTF-8 BOM）」按鈕。',
+          '3. 確認為單一 .html 檔、零外部網址／CDN，斷網也能開。'
+        ].join('\n');
+        document.getElementById('preview-prompt-standalone').textContent = plainPrompts.standalone;
+      }
+
+      function copyText(text, btn) {
+        function onSuccess() {
+          var orig = btn.textContent;
+          btn.textContent = '✓ 已複製！';
+          btn.classList.add('copied');
+          showToast('已複製指令到剪貼簿，可直接貼到 AI 使用');
+          setTimeout(function () {
+            btn.textContent = orig;
+            btn.classList.remove('copied');
+          }, 1800);
+        }
+
+        function fallbackCopy() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            onSuccess();
+          } catch (e) {
+            showToast('複製失敗，請手動選取文字複製');
+          }
+          document.body.removeChild(ta);
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(onSuccess, fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      // Wire inputs & checkboxes
+      fieldEls.forEach(function (el) {
+        el.addEventListener('input', function () {
+          readInputsToState();
+          saveState();
+          renderPromptsAndProgress();
+        });
+      });
+
+      checkEls.forEach(function (el) {
+        el.addEventListener('change', function () {
+          readInputsToState();
+          saveState();
+        });
+      });
+
+      // Wire copy buttons
+      Array.prototype.slice.call(document.querySelectorAll('[data-copy]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-copy');
+          if (plainPrompts[key]) {
+            copyText(plainPrompts[key], btn);
+          }
+        });
+      });
+
+      // Fill example
+      document.getElementById('btn-fill-example').addEventListener('click', function () {
+        var hasContent = fieldEls.some(function (el) { return el.value.trim().length > 0; });
+        if (hasContent && !window.confirm('確定要用「客語認證獎勵金」範例覆蓋目前填寫的內容嗎？')) {
+          return;
+        }
+        state.fields = Object.assign({}, EXAMPLE_DATA.fields);
+        state.checks = Object.assign({}, EXAMPLE_DATA.checks);
+        applyStateToInputs();
+        saveState();
+        renderPromptsAndProgress();
+        showToast('已套用客語認證獎勵金範例，指令也已自動帶入');
+      });
+
+      // Print
+      document.getElementById('btn-print').addEventListener('click', function () {
+        window.print();
+      });
+
+      // Clear all
+      document.getElementById('btn-clear').addEventListener('click', function () {
+        if (!window.confirm('確定要清除所有填寫內容與本機存檔嗎？')) {
+          return;
+        }
+        state = { fields: {}, checks: {} };
+        applyStateToInputs();
+        if (storageAvailable) {
+          try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        }
+        saveStatusEl.textContent = '已清除所有內容';
+        renderPromptsAndProgress();
+        showToast('已清除全部內容');
+      });
+
+      // Init
+      loadState();
+      applyStateToInputs();
+      renderPromptsAndProgress();
+    })();
+  </script>
+</body>
+</html>

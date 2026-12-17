@@ -1312,20 +1312,30 @@
         <p class="lead">沒有主機、不用安裝，就只是一個單純的檔案（<span class="mono">.html</span>），放在資料夾裡就能直接用。</p>
         <div class="body-area">
           <div class="step-row three">
-            <article class="step-box">
+            <article class="step-box" style="padding:24px 22px">
               <span class="num-badge">01</span>
               <h2>點兩下直接打開</h2>
               <p>跟開 PDF 一樣簡單，直接用公務電腦原本就有的 Edge 或 Chrome 瀏覽器開啟。</p>
             </article>
-            <article class="step-box">
+            <article class="step-box" style="padding:24px 22px">
               <span class="num-badge">02</span>
               <h2>資料只在本機運算</h2>
               <p>把清冊匯入畫面後，所有的比對與篩選都在自己電腦記憶體裡完成，不會上網。</p>
             </article>
-            <article class="step-box">
+            <article class="step-box" style="padding:24px 22px">
               <span class="num-badge">03</span>
               <h2>核對完匯出交差</h2>
               <p>一秒抓出有問題的案件，修正後直接匯出整份清冊檔案，接回原本的核銷作業。</p>
+            </article>
+          </div>
+          <div class="grid-2" style="margin-top:22px">
+            <article class="card soft" style="padding:20px 26px;gap:8px">
+              <span class="pill neutral">平常瀏覽網頁（連到外面）</span>
+              <p style="font-size:21px;line-height:1.48;color:var(--ink)">瀏覽器連到別人的主機拿畫面，你在畫面上輸入的資料會透過網路送出去。</p>
+            </article>
+            <article class="card accent" style="padding:20px 26px;gap:8px">
+              <span class="pill ok">點兩下開本機 .html（就像用 Chrome 開 PDF）</span>
+              <p style="font-size:21px;line-height:1.48;color:var(--ink)">瀏覽器只是「閱讀器」，檔案與運算全都在這台電腦裡——<strong>拔掉網路線、關掉 Wi-Fi 一樣一秒跑完</strong>（純單機版不連外部資源）。</p>
             </article>
           </div>
         </div>
@@ -1720,14 +1730,14 @@
             </article>
             <div class="tier-stack">
               <article class="card" style="padding:30px">
-                <span class="pill ok">L2 進階｜免存檔體驗 → 帶回辦公室</span>
-                <h2>先用 AI 預覽驗收，再轉成 Standalone 單機檔</h2>
-                <p style="font-size:23px">用 <strong>AI 內建預覽（Canvas / Artifacts）</strong> 跑出看板並拿 3 個地雷驗收，確認無誤後再用 Standalone 指令打包成離線 <span class="mono">.html</span> 帶回辦公室！</p>
+                <span class="pill ok">L2 進階｜免裝軟體體驗 → 帶回辦公室</span>
+                <h2>用純單檔 HTML 跑 AI 預覽，過關再打包</h2>
+                <p style="font-size:23px">把拆解單貼進 AI，明確限制做成<strong>單一純 <span class="mono">.html</span> 檔</strong>（不裝 Node.js／框架），先在 <strong>AI 預覽畫面（Canvas / Artifacts）</strong> 驗收 3 顆地雷，全部沒問題再執行最後一步打包帶回辦公室！</p>
               </article>
               <article class="card soft" style="padding:30px">
                 <span class="pill neutral">L3 挑戰｜幫長官多做一頁統計看板</span>
                 <h2>加上不含個人明細的統計圖表頁籤</h2>
-                <p style="font-size:23px">寫出長官最常問的 3 個統計數字（如各鄉鎮人數、金額總計、各類別比例），請 AI 在看板多加一頁只顯示彙總數字的圖表頁籤。</p>
+                <p style="font-size:23px">寫出長官最常問的 3 個統計數字（如各鄉鎮人數、金額總計、各類別比例），請 AI 在看板多加一頁只顯示彙總數字的純 HTML/CSS/SVG 圖表頁籤，再一起打包。</p>
               </article>
             </div>
           </div>
@@ -1779,20 +1789,18 @@
                 </div>
                 <button class="btn primary" data-copy-target="prompt-1">複製這段指令</button>
               </div>
-              <pre class="prompt-pre" id="prompt-1" style="font-size:18px;line-height:1.45">我是一名公務員，試算表欄位有：
-[貼上學習單第二區第 1 題的欄位]
+              <pre class="prompt-pre" id="prompt-1" style="font-size:18px;line-height:1.45">我是公務員，試算表欄位如下：
+[貼上第二區第 1 題的欄位]
 
-審核規則是：
+審核規則：
 1. [貼上規則 ①]
 2. [貼上規則 ②]
 3. [貼上規則 ③]
 
-請幫我產生 20 筆完全虛構的假資料，並刻意埋入以下 3 筆違反規則的測試案例：
+請產生 20 筆虛構假資料，刻意埋入這 3 筆違規測試案例，並告訴我分別是哪幾號方便驗收：
 - 地雷 1：[貼上地雷案例 ①]
 - 地雷 2：[貼上地雷案例 ②]
-- 地雷 3：[貼上地雷案例 ③]
-
-最後請告訴我這 3 筆地雷分別是哪幾號，方便我等一下驗收。</pre>
+- 地雷 3：[貼上地雷案例 ③]</pre>
             </article>
           </div>
         </div>
@@ -1807,8 +1815,8 @@
         </div>
       </section>
 
-      <!-- P18｜實作小抄（下）：L2 預覽 → Standalone 單機檔 → L3 統計看板 -->
-      <section class="slide" data-title="實作小抄（下）：預覽、Standalone 單機與 L3 統計">
+      <!-- P18｜實作小抄（下）：L2 預覽 → L3 統計看板 → 最後一步 Standalone 單機打包 -->
+      <section class="slide" data-title="實作小抄（下）：L2 預覽、L3 統計與最後一步 Standalone 打包">
         <span class="kicker">第四段｜實作小抄（下）</span>
         <h1>從 AI 預覽到帶回辦公室：三段進階指令直接複製</h1>
         <div class="body-area">
@@ -1816,47 +1824,48 @@
             <article class="prompt-card" style="padding:20px 22px">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
                 <div>
-                  <span class="pill ok">L2 第二步</span>
+                  <span class="pill ok">L2 第二步｜純單檔 HTML</span>
                   <h2 style="margin-top:6px;font-size:25px">AI 預覽看板驗收</h2>
                 </div>
                 <button class="btn primary sm" data-copy-target="prompt-2">複製這段指令</button>
               </div>
-              <pre class="prompt-pre" id="prompt-2" style="font-size:17px;line-height:1.45;padding:14px 16px">請根據上面的欄位、規則與這 20 筆假資料，做一個單頁互動審核看板，讓我看得到異常總數、能篩選違規案件並用白話顯示原因。
-預設請直接載入剛才的 20 筆假資料，方便我在預覽畫面檢查那 3 個地雷有沒有全抓到！</pre>
-            </article>
-
-            <article class="prompt-card" style="padding:20px 22px;border-color:var(--accent);background:var(--accent-soft)">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                <div>
-                  <span class="pill accent">帶回公務電腦必用</span>
-                  <h2 style="margin-top:6px;font-size:25px">Standalone 單機匯出</h2>
-                </div>
-                <button class="btn primary sm" data-copy-target="prompt-standalone">複製這段指令</button>
-              </div>
-              <pre class="prompt-pre" id="prompt-standalone" style="font-size:17px;line-height:1.45;padding:14px 16px;background:var(--surface)">驗收都正確了！現在請幫我把這個審核看板打包成「單一離線 .html 檔案」（Standalone）：
-1. 不要引用任何外部網址或 CDN，所有程式都包在同一個檔案裡。
-2. 改成由我自己用「選擇檔案」按鈕匯入本機試算表 CSV，預設不再內建假資料，所有比對運算只留在我這台電腦瀏覽器裡。
-3. 請加上「匯出稽核結果 CSV（含 UTF-8 BOM）」按鈕，方便我帶回原本的試算表軟體打開。</pre>
+              <pre class="prompt-pre" id="prompt-2" style="font-size:18px;line-height:1.48;padding:16px 18px">用上面的規則與 20 筆假資料，做成「單一 .html」互動審核看板：
+1. 僅用純 HTML/CSS/JS，不裝 Node.js/Python，禁用框架與外部 CDN。
+2. 預設載入 20 筆假資料，顯示異常總數、可篩選違規並用白話說明原因，方便我驗收 3 顆地雷。</pre>
             </article>
 
             <article class="prompt-card" style="padding:20px 22px">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
                 <div>
-                  <span class="pill neutral">L3 挑戰</span>
+                  <span class="pill neutral">L3 挑戰｜選配加碼</span>
                   <h2 style="margin-top:6px;font-size:25px">去識別化統計看板</h2>
                 </div>
                 <button class="btn primary sm" data-copy-target="prompt-3">複製這段指令</button>
               </div>
-              <pre class="prompt-pre" id="prompt-3" style="font-size:17px;line-height:1.45;padding:14px 16px">請在剛才的審核看板裡，多加一個「現狀統計看板」頁籤，用圖表呈現以下 3 個統計數字：
+              <pre class="prompt-pre" id="prompt-3" style="font-size:18px;line-height:1.48;padding:16px 18px">在剛才的單一 .html 裡，多加「現狀統計」頁籤，用純 HTML/CSS/SVG 圖表（禁外部 CDN）呈現：
 1. [貼上指標 ①]
 2. [貼上指標 ②]
 3. [貼上指標 ③]
-請注意：這個統計頁籤只顯示去識別化的總數、比例與圖表，不要出現任何姓名、身分證字號等個人明細。</pre>
+注意：僅顯示去識別化彙總與圖表，絕不出現姓名、身分證字號等個資明細。</pre>
+            </article>
+
+            <article class="prompt-card" style="padding:20px 22px;border-color:var(--accent);background:var(--accent-soft)">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <div>
+                  <span class="pill accent">最後一步｜帶回公務電腦</span>
+                  <h2 style="margin-top:6px;font-size:25px">Standalone 單機打包</h2>
+                </div>
+                <button class="btn primary sm" data-copy-target="prompt-standalone">複製這段指令</button>
+              </div>
+              <pre class="prompt-pre" id="prompt-standalone" style="font-size:18px;line-height:1.48;padding:16px 18px;background:var(--surface)">驗收過關！請改造成「辦公室純單機 .html 檔」：
+1. 移除內建假資料，改用「選擇檔案」匯入本機 CSV，全程在瀏覽器離線運算。
+2. 加上「匯出稽核結果 CSV（含 UTF-8 BOM）」按鈕。
+3. 確認為單一 .html 檔、零外部網址／CDN，斷網也能開。</pre>
             </article>
           </div>
         </div>
         <div class="footer">
-          <span class="footer-takeaway">如果預覽畫面沒抓到地雷，不用改程式，直接告訴 AI「第幾筆應該抓出什麼錯」就好；驗收過關再打包 Standalone 帶回辦公室</span>
+          <span class="footer-takeaway">先在預覽把 L2（與選配 L3）驗收過關，最後再用右邊指令一次打包成離線單機檔帶回辦公室</span>
           <div class="footer-nav">
             <button class="nav-btn" data-nav="prev">←</button>
             <span class="nav-page">18 / 22</span>
