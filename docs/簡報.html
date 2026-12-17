@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>別再跟一萬筆 Excel 硬拚｜公民科技體驗營 新竹場</title>
+  <title>別再跟一萬筆試算表硬拚｜公民科技體驗營 新竹場</title>
   <style>
     :root {
       --frame: #181A1B;
@@ -424,13 +424,10 @@
       gap: 28px;
     }
 
-    .interactive-zone.p16-layout {
+    .interactive-zone.grid-3 {
       display: grid;
-      grid-template-columns: 350px 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
-      height: 100%;
-      min-height: 0;
-      padding: 0;
     }
 
     /* Demo #1 & #3 KPI strip & compact table */
@@ -926,7 +923,10 @@
     .slide.active .dash-chart-grid > *:nth-child(3) { animation-delay: 240ms; }
 
     .slide.active .grid-4 > *:nth-child(4),
+    .slide.active .step-row > *:nth-child(4),
     .slide.active .dash-kpi-grid > *:nth-child(4) { animation-delay: 310ms; }
+
+    .slide.active .step-row > *:nth-child(5) { animation-delay: 380ms; }
 
     .slide.active .tier-stack > *:nth-child(1) { animation-delay: 170ms; }
     .slide.active .tier-stack > *:nth-child(2) { animation-delay: 250ms; }
@@ -1028,9 +1028,9 @@
       </div>
 
       <!-- P01｜封面 -->
-      <section class="slide cover active" data-title="別再跟一萬筆 Excel 硬拚">
+      <section class="slide cover active" data-title="別再跟一萬筆試算表硬拚">
         <span class="kicker">公民科技體驗營｜新竹場</span>
-        <h1>別再跟一萬筆 Excel 硬拚</h1>
+        <h1>別再跟一萬筆試算表硬拚</h1>
         <p class="lead">不會寫程式也沒關係，安全打造你的公務小工具</p>
         <div class="cover-meta">
           <span>案例主線：新竹縣政府民政處 客家事務科「客語能力認證獎勵金稽核」</span>
@@ -1172,11 +1172,11 @@
           <div class="grid-2">
             <article class="card soft">
               <span class="pill neutral">每天聽到的表面抱怨</span>
-              <h2>檔案好卡、長官一問又要重算半天</h2>
+              <h2>試算表好卡、長官一問又要重算半天</h2>
               <ul class="list">
-                <li>勾稽用 Excel 累積超過 11,000 筆，輸入人名就要等 30 秒以上</li>
-                <li>開新檔輸入再貼回去，主表還是越貼越慢</li>
-                <li>長官臨時問今年進度或各區發放統計時，又要重拉樞紐分析表算半天</li>
+                <li>勾稽用試算表累積超過 11,000 筆，輸入人名就要等 30 秒以上</li>
+                <li>開新試算表輸入再貼回去，主表還是越貼越慢</li>
+                <li>長官臨時問今年進度或各區發放統計時，又要重拉表格算半天</li>
               </ul>
             </article>
             <article class="card accent">
@@ -1200,32 +1200,52 @@
         </div>
       </section>
 
-      <!-- P05｜為什麼不架新系統或買現成商業軟體？ -->
-      <section class="slide" data-title="為什麼不架新系統或買現成商業軟體">
-        <span class="kicker">第一段｜環境限制</span>
-        <h1>為什麼不請資訊室架新系統，或買現成商業軟體？</h1>
-        <p class="lead">一開始我們也評估過現成的商業軟體或套裝資料庫，但對照公務機關這三個現場限制後決定捨棄。</p>
-        <div class="body-area">
-          <div class="grid-3">
-            <article class="card">
+      <!-- P05｜全景流程圖：從業務試算表到單機小工具 -->
+      <section class="slide" data-title="從業務試算表到單機工具的流程圖">
+        <span class="kicker">第一段｜全景流程圖</span>
+        <h1>在選工具前，先看懂完整 5 步驟路線</h1>
+        <p class="lead">真試算表與縣民個資從頭到尾留在本機，只用假資料與規則跟 AI 做工具。</p>
+        <div class="body-area" style="gap:24px">
+          <div class="step-row">
+            <article class="step-box">
               <span class="num-badge">01</span>
-              <h2>不能隨便架機器</h2>
-              <p>機關要申請新主機、開對外連線、過弱點掃描流程冗長，往往一等就是好幾個月，急用等不起。</p>
+              <h3>拆解試算表規則</h3>
+              <p>只整理空白欄位名稱與 5 條審核條件，完全不含真實名單。</p>
             </article>
-            <article class="card">
+            <article class="step-box">
               <span class="num-badge">02</span>
-              <h2>個資審查嚴格</h2>
-              <p>清冊裡有姓名與身分證字號，若放在外部雲端或商業平台，個資落地與資安審查就有疑慮。</p>
+              <h3>生假資料埋地雷</h3>
+              <p>請 AI 依規則生成虛構測試清冊，並刻意埋入已知違規案例。</p>
             </article>
-            <article class="card">
+            <article class="step-box" style="border-color:var(--accent);background:var(--accent-soft)">
               <span class="num-badge">03</span>
-              <h2>承辦人會輪調</h2>
-              <p>系統越複雜，只要一換承辦人就沒人會維護，最後往往淪為蚊子館，又退回用 Excel 硬撐。</p>
+              <h3>Vibe Coding</h3>
+              <p>用白話對 AI 說出畫面需求，幾分鐘內生成單頁審核工具。</p>
             </article>
+            <article class="step-box">
+              <span class="num-badge">04</span>
+              <h3>地雷驗收過關</h3>
+              <p>拿步驟 02 的假資料實測，確認所有地雷都被抓出來才算完成。</p>
+            </article>
+            <article class="step-box" style="border-color:var(--ok);background:var(--ok-soft)">
+              <span class="num-badge" style="background:var(--ok)">05</span>
+              <h3>本機套真試算表</h3>
+              <p>把單機檔存回公務電腦，點兩下打開並匯入真實業務試算表。</p>
+            </article>
+          </div>
+          <div class="grid-2" style="gap:22px">
+            <div class="card accent" style="padding:18px 24px;flex-direction:row;align-items:center;justify-content:space-between">
+              <span class="pill accent">步驟 01–04｜連線用 AI</span>
+              <span style="font-size:21px;font-weight:700;color:var(--ink)">只談欄位、規則與假資料（完全無真實個資）</span>
+            </div>
+            <div class="card" style="padding:18px 24px;flex-direction:row;align-items:center;justify-content:space-between;border-color:var(--ok);background:var(--ok-soft)">
+              <span class="pill ok">步驟 05｜回到公務電腦</span>
+              <span style="font-size:21px;font-weight:700;color:var(--ink)">離線匯入真實清冊，運算結果不傳上網</span>
+            </div>
           </div>
         </div>
         <div class="footer">
-          <span class="footer-takeaway">做工具的第一步不是選最厲害的技術，而是先認清機關現場限制，避開一定會卡死的路</span>
+          <span class="footer-takeaway">先有假資料替身、再用 Vibe Coding 做出單機工具，真個資從頭到尾不進網路</span>
           <div class="footer-nav">
             <button class="nav-btn" data-nav="prev">←</button>
             <span class="nav-page">05 / 22</span>
@@ -1235,37 +1255,47 @@
         </div>
       </section>
 
-      <!-- P06｜挑解法的四把尺 -->
-      <section class="slide" data-title="挑解法的四把尺">
-        <span class="kicker">第一段｜選型標準</span>
-        <h1>公務小工具的選型四把尺</h1>
-        <p class="lead">面對公務現場，我們改用這四個標準來挑做法：</p>
+      <!-- P06｜為什麼用 Vibe Coding 打造公務小工具？（正面表述，著重 1、2） -->
+      <section class="slide" data-title="為什麼用 Vibe Coding 打造公務小工具">
+        <span class="kicker">第一段｜為什麼用 Vibe Coding</span>
+        <h1>為什麼用 Vibe Coding 打造公務小工具？</h1>
+        <p class="lead">用日常白話跟 AI 協作出單機小工具，同時滿足公務現場最關鍵的效率與資安要求：</p>
         <div class="body-area">
-          <div class="grid-4">
-            <article class="card">
-              <span class="num-badge">1</span>
-              <h2>先解最痛的八成</h2>
-              <p>先解決「快速勾稽重複與異常」，不求一開始就做滿整套簽核大系統。</p>
+          <div class="grid-2" style="gap:22px">
+            <article class="card accent" style="padding:26px 30px;gap:12px">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <span class="num-badge">01</span>
+                <span class="pill accent">核心優勢 1｜最快見效</span>
+              </div>
+              <h2>快速直擊最痛的 80%，免等漫長開發</h2>
+              <p style="color:var(--ink)">不用申請主機、開對外連線或等數月採購流程，承辦人當天就能針對最耗時的勾稽痛點做出最小可行工具。</p>
             </article>
-            <article class="card">
-              <span class="num-badge">2</span>
-              <h2>換人接手也能用</h2>
-              <p>不用裝軟體、不用記帳號密碼、不用煩惱誰要維護伺服器。</p>
+            <article class="card accent" style="padding:26px 30px;gap:12px">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <span class="num-badge">02</span>
+                <span class="pill ok">核心優勢 2｜資安合規</span>
+              </div>
+              <h2>個資留在自己電腦，完全不上雲端</h2>
+              <p style="color:var(--ink)">開發全程只給 AI 假資料測試；成品只在自己公務電腦本機執行，真實業務試算表與縣民個資絕不離機。</p>
             </article>
-            <article class="card accent">
-              <span class="num-badge">3</span>
-              <h2>個資留在自己電腦</h2>
-              <p>真實名冊只在本機處理，不傳到任何雲端主機或 AI 服務。</p>
+            <article class="card" style="padding:24px 30px;gap:10px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span class="num-badge">03</span>
+                <h2>換人接手也能用，不怕輪調</h2>
+              </div>
+              <p>免安裝軟體、免記帳號密碼、免伺服器維運，交接時只要把單一檔案寄給下一位承辦人就能直接打開用。</p>
             </article>
-            <article class="card">
-              <span class="num-badge">4</span>
-              <h2>隨時能匯回 Excel</h2>
-              <p>核對完一鍵匯出清冊交差，不被新工具綁架原本的公文流程。</p>
+            <article class="card" style="padding:24px 30px;gap:10px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span class="num-badge">04</span>
+                <h2>隨時匯回既有試算表，不綁架流程</h2>
+              </div>
+              <p>核對完一鍵匯出清冊交差，無縫接回原本的公文簽核與經費核銷作業，沒有系統轉換陣痛。</p>
             </article>
           </div>
         </div>
         <div class="footer">
-          <span class="footer-takeaway">好的公務解法不用複雜，承辦人明天打開就能安全交接才重要</span>
+          <span class="footer-takeaway">用 Vibe Coding 做公務小工具，最快拿到 80% 解方，又讓真個資百分之百留在自己電腦</span>
           <div class="footer-nav">
             <button class="nav-btn" data-nav="prev">←</button>
             <span class="nav-page">06 / 22</span>
@@ -1349,7 +1379,7 @@
             <article class="card">
               <h2>固定四問拆解法</h2>
               <ul class="list" style="margin-top:12px">
-                <li><strong>1. 資料長怎樣？</strong>（Excel 有哪些欄位）</li>
+                <li><strong>1. 資料長怎樣？</strong>（試算表有哪些欄位）</li>
                 <li><strong>2. 誰在什麼時候用？</strong>（承辦人收件核對時）</li>
                 <li><strong>3. 怎樣算對、怎樣算錯？</strong>（明確的判斷條件）</li>
                 <li><strong>4. 畫面要幫我看什麼？</strong>（亮燈警示、原因、匯出）</li>
@@ -1496,7 +1526,7 @@
           <div class="grid-2">
             <article class="card">
               <span class="pill accent">輸入：15 個既有欄位</span>
-              <h2>直接沿用原本 Excel 表頭</h2>
+              <h2>直接沿用原本試算表表頭</h2>
               <p style="font-size:22px;line-height:1.7">申請機關單位、職稱、人員區分、姓名、身分證字號、腔調別、腔調編號、級別、級別編號、獎勵金額、預算年度、認證年度、登載日期、測驗日期、備註。</p>
             </article>
             <article class="card accent">
@@ -1617,7 +1647,7 @@
       <section class="slide" data-title="真資料與 AI 分開走">
         <span class="kicker">第三段｜安全流程</span>
         <h1>一張圖記住：假資料拿去問 AI，真資料留在電腦</h1>
-        <div class="body-area">
+        <div class="body-area" style="gap:20px">
           <div class="grid-2">
             <article class="card">
               <span class="pill accent">左區｜連線用 AI（完全沒有個資）</span>
@@ -1639,7 +1669,7 @@
             </article>
             <article class="card accent">
               <span class="pill ok">右區｜回到公務電腦（保護真個資）</span>
-              <h2>下載檔案後，在本機套真實清冊</h2>
+              <h2>下載檔案後，在本機套真實試算表</h2>
               <div class="step-row three" style="gap:18px;margin-top:16px">
                 <div class="step-box" style="padding:20px 16px">
                   <h3>4. 存單機檔</h3>
@@ -1650,11 +1680,15 @@
                   <p style="font-size:19px">點兩下打開，載入真實 CSV</p>
                 </div>
                 <div class="step-box" style="padding:20px 16px">
-                  <h3>6. 印出清冊</h3>
+                  <h3>6. 匯出交差</h3>
                   <p style="font-size:19px">一秒看結果，真資料從未上網</p>
                 </div>
               </div>
             </article>
+          </div>
+          <div class="card soft" style="padding:18px 26px;flex-direction:row;align-items:center;gap:16px">
+            <span class="pill warn">誠實邊界提醒</span>
+            <p style="font-size:21px;color:var(--ink)"><strong>工具負責「快速初篩」</strong>：幫你在一萬筆試算表裡瞬間挑出異常案件，最終要不要核銷或退件，仍由承辦人確認把關。</p>
           </div>
         </div>
         <div class="footer">
@@ -1668,90 +1702,7 @@
         </div>
       </section>
 
-      <!-- P16｜互動 Demo #3：7 顆地雷驗收與即時新增測試 -->
-      <section class="slide" data-title="實機驗收：7 顆地雷全部抓到了嗎">
-        <span class="kicker">第三段｜現場驗收</span>
-        <h1>現場驗收：7 顆地雷有沒有全部抓到？</h1>
-        <div class="body-area">
-          <div class="p16-layout interactive-zone" style="padding:0;background:transparent;border:0">
-            <aside class="mine-sidebar">
-              <div style="display:flex;justify-content:space-between;align-items:center">
-                <h3>7 顆地雷點名清單</h3>
-                <button class="btn sm" id="d3-show-all">顯示全部</button>
-              </div>
-              <p style="font-size:16px;color:var(--muted)">點擊任一人名，右邊立刻列出關聯案件並勾選驗收：</p>
-              <div id="d3-mine-list" style="display:flex;flex-direction:column;gap:8px;overflow-y:auto"></div>
-            </aside>
-
-            <div class="interactive-zone" style="min-height:0">
-              <div class="demo-toolbar">
-                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-                  <input type="text" class="input" id="d3-search" placeholder="搜尋姓名、身分證、機關..." style="width:260px">
-                  <select class="input" id="d3-filter">
-                    <option value="all">全部狀態</option>
-                    <option value="issues">僅看異常案件</option>
-                    <option value="duplicate">疑似重複申請</option>
-                    <option value="downgrade">高級後申請低級</option>
-                    <option value="other">金額／證號／時序異常</option>
-                    <option value="normal">審核合格</option>
-                  </select>
-                </div>
-                <div style="display:flex;gap:8px;align-items:center">
-                  <input type="file" id="d3-csv-input" accept=".csv" class="hidden">
-                  <button class="btn sm" id="d3-import-btn">載入本機 CSV</button>
-                  <button class="btn primary sm" id="d3-export-btn">匯出稽核結果 CSV</button>
-                  <button class="btn sm" id="d3-reset-btn">重設範例</button>
-                </div>
-              </div>
-
-              <div class="quick-add-bar">
-                <strong style="font-size:17px">現場新增一筆試試看：</strong>
-                <button class="btn sm" id="d3-preset-dup">模擬「彭家豪」跨單位再送件</button>
-                <button class="btn sm" id="d3-preset-amt">模擬「公教初級」誤填 2,000 元</button>
-                <span id="d3-summary-line" class="mono" style="margin-left:auto;font-size:16px;font-weight:700;color:var(--accent)"></span>
-              </div>
-
-              <div class="demo-table-wrap" style="max-height:365px">
-                <table class="demo-table">
-                  <thead>
-                    <tr>
-                      <th style="width:60px">#</th>
-                      <th style="width:105px">狀態</th>
-                      <th style="width:110px">姓名</th>
-                      <th style="width:135px">身分證</th>
-                      <th style="width:225px">申請機關</th>
-                      <th style="width:155px">腔調／級別</th>
-                      <th style="width:95px">金額</th>
-                      <th>稽核原因與關聯筆號</th>
-                    </tr>
-                  </thead>
-                  <tbody id="d3-tbody"></tbody>
-                </table>
-              </div>
-
-              <div class="demo-pager">
-                <span id="d3-count-info">顯示 0 筆</span>
-                <div style="display:flex;align-items:center;gap:10px">
-                  <button class="btn sm" id="d3-prev-page">上一頁</button>
-                  <span id="d3-page-info" class="mono">1 / 1</span>
-                  <button class="btn sm" id="d3-next-page">下一頁</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="footer">
-          <span class="footer-takeaway">小提醒：工具幫你把異常挑出來「初篩」，最終核銷與覆核還是由承辦人確認</span>
-          <div class="footer-nav">
-            <button class="nav-btn" data-nav="prev">←</button>
-            <span class="nav-page">16 / 22</span>
-            <button class="nav-btn" data-nav="next">→</button>
-            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- P17｜接下來 60 分鐘：分級實作 -->
+      <!-- P16｜接下來 60 分鐘：分級實作 -->
       <section class="slide" data-title="分級動手做：完成 L1 就是 100 分">
         <span class="kicker">第四段｜分級實作</span>
         <h1>接下來 60 分鐘：填完 L1 拆解單就是 100 分</h1>
@@ -1760,18 +1711,18 @@
             <article class="card accent" style="justify-content:center;padding:42px">
               <span class="pill accent">L1 基礎｜全員必做（100 分達標）</span>
               <h2 style="font-size:40px;margin-top:8px">完成你的「業務問題拆解單」</h2>
-              <p style="font-size:26px">拿出「問題拆解單」，挑一張自己業務最頭痛的 Excel，寫下這三件事：</p>
+              <p style="font-size:26px">拿出「問題拆解單」，挑一張自己業務最頭痛的試算表，寫下這三件事：</p>
               <ul class="list" style="margin-top:8px">
-                <li><strong>5–8 個關鍵欄位</strong>（表格長什麼樣子）</li>
+                <li><strong>5–8 個關鍵欄位</strong>（試算表長什麼樣子）</li>
                 <li><strong>3 條判斷規則</strong>（怎樣算重複、算填錯）</li>
                 <li><strong>3 個虛構地雷案例</strong>（等一下用來驗收工具）</li>
               </ul>
             </article>
             <div class="tier-stack">
               <article class="card" style="padding:30px">
-                <span class="pill ok">L2 進階｜免存檔體驗做工具</span>
-                <h2>把拆解單貼進 AI，用內建預覽看結果</h2>
-                <p style="font-size:23px">請 AI 先生假資料、再用 <strong>AI 內建預覽畫面（Canvas / Artifacts）</strong> 跑出互動審核看板，零存檔、零副檔名門檻，親自拿 3 個地雷驗收！</p>
+                <span class="pill ok">L2 進階｜免存檔體驗 → 帶回辦公室</span>
+                <h2>先用 AI 預覽驗收，再轉成 Standalone 單機檔</h2>
+                <p style="font-size:23px">用 <strong>AI 內建預覽（Canvas / Artifacts）</strong> 跑出看板並拿 3 個地雷驗收，確認無誤後再用 Standalone 指令打包成離線 <span class="mono">.html</span> 帶回辦公室！</p>
               </article>
               <article class="card soft" style="padding:30px">
                 <span class="pill neutral">L3 挑戰｜幫長官多做一頁統計看板</span>
@@ -1785,29 +1736,51 @@
           <span class="footer-takeaway">今天重點在「把自己的業務拆清楚」，不用趕著做出完美成品</span>
           <div class="footer-nav">
             <button class="nav-btn" data-nav="prev">←</button>
-            <span class="nav-page">17 / 22</span>
+            <span class="nav-page">16 / 22</span>
             <button class="nav-btn" data-nav="next">→</button>
             <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
           </div>
         </div>
       </section>
 
-      <!-- P18｜互動 Demo #4：一鍵複製兩步驟指令 -->
-      <section class="slide" data-title="實作小抄：直接複製貼上的兩步驟指令">
-        <span class="kicker">第四段｜實作小抄</span>
-        <h1>想試 L2 的朋友，這兩步驟指令直接複製貼上</h1>
+      <!-- P17｜實作小抄（上）：L1 拆解範例對照 ＋ L2 第一步 -->
+      <section class="slide" data-title="實作小抄（上）：L1 範例對照與第一步指令">
+        <span class="kicker">第四段｜實作小抄（上）</span>
+        <h1>L1 拆解單範例對照 ＋ L2 第一步：生假資料</h1>
         <div class="body-area">
           <div class="grid-2 interactive-zone" style="background:transparent;border:0;padding:0">
             <article class="prompt-card">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
                 <div>
-                  <span class="pill accent">第一步</span>
+                  <span class="pill ok">L1 範例｜學習單對照（沒帶試算表可直接用）</span>
+                  <h2 style="margin-top:6px">問題拆解單填寫範例（客語補助）</h2>
+                </div>
+                <button class="btn" data-copy-target="prompt-l1">複製這份範例</button>
+              </div>
+              <pre class="prompt-pre" id="prompt-l1" style="font-size:18px;line-height:1.45">【1. 關鍵欄位】
+姓名、身分證字號、申請機關、人員區分、腔調、級別、獎勵金額、測驗日期
+
+【2. 三條判斷規則】
+1. 同身分證＋同腔調＋同級別不可重複領
+2. 領過高級後不可再領低級
+3. 學生與公教民眾獎勵金額不同，不可填錯
+
+【3. 三個虛構地雷案例】
+- 地雷 1：王小明在 112 年領過四縣初級，113 年又送一次四縣初級
+- 地雷 2：林美華 112 年領過高級，113 年回頭報考初級
+- 地雷 3：陳大文是公教人員報初級（應領 1,800），卻誤填成學生金額 2,000</pre>
+            </article>
+
+            <article class="prompt-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                <div>
+                  <span class="pill accent">L2 第一步｜零真實個資</span>
                   <h2 style="margin-top:6px">生假資料 ＋ 埋 3 顆地雷</h2>
                 </div>
                 <button class="btn primary" data-copy-target="prompt-1">複製這段指令</button>
               </div>
-              <pre class="prompt-pre" id="prompt-1">我是一名公務員，表格欄位有：
-[貼上第二區第 1 題的欄位]
+              <pre class="prompt-pre" id="prompt-1" style="font-size:18px;line-height:1.45">我是一名公務員，試算表欄位有：
+[貼上學習單第二區第 1 題的欄位]
 
 審核規則是：
 1. [貼上規則 ①]
@@ -1821,22 +1794,69 @@
 
 最後請告訴我這 3 筆地雷分別是哪幾號，方便我等一下驗收。</pre>
             </article>
+          </div>
+        </div>
+        <div class="footer">
+          <span class="footer-takeaway">L1 寫完就是 100 分；想跑 L2 的同仁可對照左邊範例，把自己的內容填入右邊指令</span>
+          <div class="footer-nav">
+            <button class="nav-btn" data-nav="prev">←</button>
+            <span class="nav-page">17 / 22</span>
+            <button class="nav-btn" data-nav="next">→</button>
+            <button class="nav-btn" data-nav="fs">全螢幕 [F]</button>
+          </div>
+        </div>
+      </section>
 
-            <article class="prompt-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <!-- P18｜實作小抄（下）：L2 預覽 → Standalone 單機檔 → L3 統計看板 -->
+      <section class="slide" data-title="實作小抄（下）：預覽、Standalone 單機與 L3 統計">
+        <span class="kicker">第四段｜實作小抄（下）</span>
+        <h1>從 AI 預覽到帶回辦公室：三段進階指令直接複製</h1>
+        <div class="body-area">
+          <div class="grid-3 interactive-zone" style="background:transparent;border:0;padding:0">
+            <article class="prompt-card" style="padding:20px 22px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
                 <div>
-                  <span class="pill ok">第二步｜直接用 AI 預覽畫面驗收</span>
-                  <h2 style="margin-top:6px">生單頁互動看板並檢查地雷</h2>
+                  <span class="pill ok">L2 第二步</span>
+                  <h2 style="margin-top:6px;font-size:25px">AI 預覽看板驗收</h2>
                 </div>
-                <button class="btn primary" data-copy-target="prompt-2">複製這段指令</button>
+                <button class="btn primary sm" data-copy-target="prompt-2">複製這段指令</button>
               </div>
-              <pre class="prompt-pre" id="prompt-2">請根據上面的欄位、規則與這 20 筆假資料，做一個單頁互動審核看板，讓我看得到異常總數、能篩選違規案件並用白話顯示原因。
+              <pre class="prompt-pre" id="prompt-2" style="font-size:17px;line-height:1.45;padding:14px 16px">請根據上面的欄位、規則與這 20 筆假資料，做一個單頁互動審核看板，讓我看得到異常總數、能篩選違規案件並用白話顯示原因。
 預設請直接載入剛才的 20 筆假資料，方便我在預覽畫面檢查那 3 個地雷有沒有全抓到！</pre>
+            </article>
+
+            <article class="prompt-card" style="padding:20px 22px;border-color:var(--accent);background:var(--accent-soft)">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <div>
+                  <span class="pill accent">帶回公務電腦必用</span>
+                  <h2 style="margin-top:6px;font-size:25px">Standalone 單機匯出</h2>
+                </div>
+                <button class="btn primary sm" data-copy-target="prompt-standalone">複製這段指令</button>
+              </div>
+              <pre class="prompt-pre" id="prompt-standalone" style="font-size:17px;line-height:1.45;padding:14px 16px;background:var(--surface)">驗收都正確了！現在請幫我把這個審核看板打包成「單一離線 .html 檔案」（Standalone）：
+1. 不要引用任何外部網址或 CDN，所有程式都包在同一個檔案裡。
+2. 改成由我自己用「選擇檔案」按鈕匯入本機試算表 CSV，預設不再內建假資料，所有比對運算只留在我這台電腦瀏覽器裡。
+3. 請加上「匯出稽核結果 CSV（含 UTF-8 BOM）」按鈕，方便我帶回原本的試算表軟體打開。</pre>
+            </article>
+
+            <article class="prompt-card" style="padding:20px 22px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <div>
+                  <span class="pill neutral">L3 挑戰</span>
+                  <h2 style="margin-top:6px;font-size:25px">去識別化統計看板</h2>
+                </div>
+                <button class="btn primary sm" data-copy-target="prompt-3">複製這段指令</button>
+              </div>
+              <pre class="prompt-pre" id="prompt-3" style="font-size:17px;line-height:1.45;padding:14px 16px">請在剛才的審核看板裡，多加一個「現狀統計看板」頁籤，用圖表呈現以下 3 個統計數字：
+1. [貼上指標 ①]
+2. [貼上指標 ②]
+3. [貼上指標 ③]
+請注意：這個統計頁籤只顯示去識別化的總數、比例與圖表，不要出現任何姓名、身分證字號等個人明細。</pre>
             </article>
           </div>
         </div>
         <div class="footer">
-          <span class="footer-takeaway">如果預覽畫面沒抓到地雷，不用改程式，直接告訴 AI「第幾筆應該抓出什麼錯」就好</span>
+          <span class="footer-takeaway">如果預覽畫面沒抓到地雷，不用改程式，直接告訴 AI「第幾筆應該抓出什麼錯」就好；驗收過關再打包 Standalone 帶回辦公室</span>
           <div class="footer-nav">
             <button class="nav-btn" data-nav="prev">←</button>
             <span class="nav-page">18 / 22</span>
@@ -2470,7 +2490,7 @@
         return BASE_30_RECORDS.map(r => ({ ...r }));
       }
 
-      // 快速合成 10,000 筆（保留 30 筆教學案例＋9,970 筆隨機合法測試資料）
+      // 快速合成 10,000 筆（保留 30 筆教學案例＋9,970 筆隨機合法測試資料，並確定性注入大量多類型錯誤）
       function generate10kRecords() {
         const list = cloneBaseRecords();
         const agencies = ['新竹縣竹北市公所', '新竹縣竹東鎮公所', '新竹縣新埔鎮公所', '新竹縣關西鎮公所', '新竹縣湖口鄉公所', '新竹縣政府教育局', '新竹縣政府民政處', '新竹縣立竹東國民中學'];
@@ -2479,13 +2499,12 @@
         const surnames = ['鍾', '彭', '范', '溫', '邱', '羅', '徐', '葉', '陳', '林', '黃', '張'];
         const given = ['家豪', '淑芬', '志明', '雅婷', '俊傑', '佳玲', '冠宇', '詩涵', '柏翰', '宜靜'];
 
-        // 預先準備合法末碼查詢用，避免每筆都隨機重算太慢
         function makeValidId(seed) {
           const letters = ['J', 'O', 'K', 'H'];
           const letter = letters[seed % 4];
           const n = TW_ID_LETTER_MAP[letter];
           const g = (seed % 2) + 1;
-          const bodyNum = String(1000000 + ((seed * 7919) % 8999999)).padStart(7, '0');
+          const bodyNum = String(1000000 + seed * 733).padStart(7, '0');
           const d = [g, ...bodyNum.split('').map(Number)];
           const w = [8, 7, 6, 5, 4, 3, 2, 1];
           let sum = Math.floor(n / 10) + (n % 10) * 9;
@@ -2525,6 +2544,106 @@
             備註: ''
           });
         }
+
+        const reserved = new Set();
+        function pickFreeIdx(start) {
+          let idx = start;
+          while (idx < list.length && reserved.has(idx)) idx++;
+          if (idx >= list.length) return -1;
+          reserved.add(idx);
+          return idx;
+        }
+
+        // 1. 高級後申請低級（50 組）
+        for (let k = 0; k < 50; k++) {
+          const prevIdx = pickFreeIdx(100 + k * 190);
+          const currIdx = pickFreeIdx(prevIdx + 50);
+          if (prevIdx < 0 || currIdx < 0) break;
+          const prev = list[prevIdx];
+          const curr = list[currIdx];
+          const highLvl = k % 2 === 0 ? ['高級', '05'] : ['中高級', '04'];
+          const lowLvl = k % 2 === 0 ? ['初級', '02'] : ['基礎級', '01'];
+          prev['級別'] = highLvl[0];
+          prev['級別編號'] = highLvl[1];
+          prev['預算年度'] = yearConfigs[0].yr;
+          prev['認證年度'] = yearConfigs[0].yr;
+          prev['登載日期'] = yearConfigs[0].log;
+          prev['測驗日期'] = yearConfigs[0].exam;
+          prev['獎勵金額'] = getExpectedReward(prev['人員區分'], highLvl[0]);
+
+          curr['姓名'] = prev['姓名'];
+          curr['身分證字號'] = prev['身分證字號'];
+          curr['人員區分'] = prev['人員區分'];
+          curr['職稱'] = prev['職稱'];
+          curr['身腔調別'] = prev['身腔調別'];
+          curr['腔調編號'] = prev['腔調編號'];
+          curr['級別'] = lowLvl[0];
+          curr['級別編號'] = lowLvl[1];
+          curr['預算年度'] = yearConfigs[1].yr;
+          curr['認證年度'] = yearConfigs[1].yr;
+          curr['登載日期'] = yearConfigs[1].log;
+          curr['測驗日期'] = yearConfigs[1].exam;
+          curr['獎勵金額'] = getExpectedReward(curr['人員區分'], lowLvl[0]);
+        }
+
+        // 2. 疑似重複申請（90 組＝180 筆：同年度跨機關 & 跨年度重複）
+        for (let m = 0; m < 90; m++) {
+          const srcIdx = pickFreeIdx(55 + m * 105);
+          const dupIdx = pickFreeIdx(srcIdx + 12);
+          if (srcIdx < 0 || dupIdx < 0) break;
+          const src = list[srcIdx];
+          const dup = list[dupIdx];
+          dup['姓名'] = src['姓名'];
+          dup['身分證字號'] = src['身分證字號'];
+          dup['人員區分'] = src['人員區分'];
+          dup['職稱'] = src['職稱'];
+          dup['身腔調別'] = src['身腔調別'];
+          dup['腔調編號'] = src['腔調編號'];
+          dup['級別'] = src['級別'];
+          dup['級別編號'] = src['級別編號'];
+          dup['獎勵金額'] = src['獎勵金額'];
+          if (m % 2 === 0) {
+            dup['申請機關單位'] = agencies[(agencies.indexOf(src['申請機關單位']) + 1) % agencies.length];
+            dup['預算年度'] = src['預算年度'];
+            dup['認證年度'] = src['認證年度'];
+            dup['登載日期'] = src['登載日期'];
+            dup['測驗日期'] = src['測驗日期'];
+          } else {
+            const nextConf = yearConfigs[(yearConfigs.findIndex(y => y.yr === src['認證年度']) + 1) % yearConfigs.length];
+            dup['申請機關單位'] = src['申請機關單位'];
+            dup['預算年度'] = nextConf.yr;
+            dup['認證年度'] = nextConf.yr;
+            dup['登載日期'] = nextConf.log;
+            dup['測驗日期'] = nextConf.exam;
+          }
+        }
+
+        // 3. 獎勵金額不符（55 筆）
+        for (let a = 0; a < 55; a++) {
+          const idx = pickFreeIdx(70 + a * 175);
+          if (idx < 0) break;
+          const rec = list[idx];
+          if (rec['級別'] === '高級') rec['獎勵金額'] = 8000;
+          else rec['獎勵金額'] = rec['人員區分'] === '學生' ? Number(rec['獎勵金額']) - 200 : Number(rec['獎勵金額']) + 200;
+        }
+
+        // 4. 身分證號錯碼（45 筆）
+        for (let d = 0; d < 45; d++) {
+          const idx = pickFreeIdx(90 + d * 210);
+          if (idx < 0) break;
+          const id = list[idx]['身分證字號'];
+          const badLast = (Number(id[9]) + 1) % 10;
+          list[idx]['身分證字號'] = id.slice(0, 9) + String(badLast);
+        }
+
+        // 5. 時序邏輯異常（40 筆）
+        for (let t = 0; t < 40; t++) {
+          const idx = pickFreeIdx(115 + t * 235);
+          if (idx < 0) break;
+          list[idx]['測驗日期'] = '2024/10/05';
+          list[idx]['登載日期'] = '2024/07/12';
+        }
+
         return list;
       }
 
@@ -2618,11 +2737,12 @@
         const big = generate10kRecords();
         d1Records = runAudit(big);
         const ms = Math.max(1, Math.round(performance.now() - t0));
+        const sum = getAuditSummary(d1Records);
         d1Filter = 'issues';
         d1Page = 1;
         const badge = document.getElementById('d1-perf-badge');
         badge.className = 'pill ok kpi-bump';
-        badge.textContent = `10,000 筆產生＋全套 5 規則核對完成：耗時 ${ms} 毫秒（原本 Excel 卡 30 秒）`;
+        badge.textContent = `10,000 筆產生＋5 規則核對完成：耗時 ${ms} 毫秒（原本試算表卡 30 秒）｜抓出 ${sum.totalIssues.toLocaleString()} 筆異常（重複 ${sum.duplicate}／降級 ${sum.downgrade}／金額證號時序 ${sum.other}）`;
         renderDemo1(true);
       }
 
@@ -2706,282 +2826,7 @@
       });
 
       // ============================================================
-      // 6. Demo #3 (P16)：7 顆地雷點名驗收 ＋ 新增測試 ＋ CSV 匯入匯出
-      // ============================================================
-      const MINES = [
-        { name: '彭家豪', label: '同年度跨機關重複' },
-        { name: '溫淑芬', label: '跨年度重複請領' },
-        { name: '鍾志偉', label: '高級後報初級' },
-        { name: '范姜玉珠', label: '中高級後報基礎級' },
-        { name: '羅仕榮', label: '金額誤填學生價' },
-        { name: '邱冠宇', label: '身分證檢核碼錯誤' },
-        { name: '葉佩珊', label: '登載早於測驗日' }
-      ];
-
-      let d3Records = runAudit(cloneBaseRecords());
-      let d3ActiveMine = null;
-      let d3CheckedMines = new Set();
-      let d3Page = 1;
-      const D3_PAGE_SIZE = 7;
-
-      function renderMineSidebar() {
-        const box = document.getElementById('d3-mine-list');
-        box.innerHTML = MINES.map(m => {
-          const isActive = d3ActiveMine === m.name;
-          const isChecked = d3CheckedMines.has(m.name);
-          return `
-            <button class="mine-item ${isActive ? 'active' : ''} ${isChecked ? 'checked' : ''}" data-mine="${m.name}">
-              <div>
-                <strong>${m.name}</strong>
-                <span class="mine-sub">${m.label}</span>
-              </div>
-              <span class="mine-check">${isChecked ? '已驗收' : '點我看'}</span>
-            </button>
-          `;
-        }).join('');
-      }
-
-      function renderDemo3(flashFirstRow = false) {
-        renderMineSidebar();
-        const sum = getAuditSummary(d3Records);
-        document.getElementById('d3-summary-line').textContent = `總計 ${sum.total} 筆｜異常 ${sum.totalIssues} 筆（重複 ${sum.duplicate}／降級 ${sum.downgrade}／其他 ${sum.other}）`;
-
-        const kw = document.getElementById('d3-search').value.trim().toLowerCase();
-        const ft = document.getElementById('d3-filter').value;
-
-        let filtered = filterByType(d3Records, ft);
-        if (d3ActiveMine) {
-          filtered = filtered.filter(r => r['姓名'] === d3ActiveMine);
-        } else if (kw) {
-          filtered = filtered.filter(r =>
-            String(r['姓名']).toLowerCase().includes(kw) ||
-            String(r['身分證字號']).toLowerCase().includes(kw) ||
-            String(r['申請機關單位']).toLowerCase().includes(kw) ||
-            String(r['備註']).toLowerCase().includes(kw)
-          );
-        }
-
-        const totalPages = Math.max(1, Math.ceil(filtered.length / D3_PAGE_SIZE));
-        if (d3Page > totalPages) d3Page = totalPages;
-        const slice = filtered.slice((d3Page - 1) * D3_PAGE_SIZE, d3Page * D3_PAGE_SIZE);
-
-        document.getElementById('d3-tbody').innerHTML = slice.map((r, idx) => `
-          <tr class="${r.audit.has_issues ? 'row-error' : ''} ${flashFirstRow && idx === 0 ? 'row-flash' : ''}">
-            <td class="mono">#${r.id}</td>
-            <td>${statusPill(r)}</td>
-            <td><strong>${r['姓名']}</strong><br><span style="font-size:14px;color:var(--muted)">${r['人員區分']}</span></td>
-            <td class="mono">${r['身分證字號']}</td>
-            <td>${r['申請機關單位']}</td>
-            <td>${r['身腔調別']}・${r['級別']}<br><span style="font-size:14px;color:var(--muted)">${r['認證年度']} 年度</span></td>
-            <td class="mono">NT$${Number(r['獎勵金額']).toLocaleString()}</td>
-            <td style="font-size:16px">${formatIssues(r)}</td>
-          </tr>
-        `).join('');
-
-        document.getElementById('d3-count-info').textContent = d3ActiveMine
-          ? `正檢視地雷【${d3ActiveMine}】關聯案件：共 ${filtered.length} 筆`
-          : `顯示 ${filtered.length} 筆（總數 ${d3Records.length} 筆）`;
-        document.getElementById('d3-page-info').textContent = `${d3Page} / ${totalPages}`;
-        document.getElementById('d3-prev-page').disabled = d3Page <= 1;
-        document.getElementById('d3-next-page').disabled = d3Page >= totalPages;
-      }
-
-      function selectDemo3Mine(name) {
-        d3ActiveMine = name;
-        d3CheckedMines.add(name);
-        document.getElementById('d3-filter').value = 'all';
-        d3Page = 1;
-        renderDemo3(false);
-      }
-
-      function triggerDemo3PresetDup() {
-        const nextId = Math.max(0, ...d3Records.map(r => r.id)) + 1;
-        d3Records.unshift({
-          id: nextId,
-          申請機關單位: '新竹縣竹北市公所',
-          職稱: '辦事員',
-          人員區分: '公教人員',
-          姓名: '彭家豪',
-          身分證字號: 'J120034565',
-          身腔調別: '海陸',
-          腔調編號: '02',
-          級別: '初級',
-          級別編號: '02',
-          獎勵金額: 1800,
-          預算年度: '113',
-          認證年度: '113',
-          登載日期: '2024/12/01',
-          測驗日期: '2024/09/07',
-          備註: '現場新增測試：跨單位第 3 次送件'
-        });
-        d3Records = runAudit(d3Records);
-        d3ActiveMine = '彭家豪';
-        d3CheckedMines.add('彭家豪');
-        d3Page = 1;
-        renderDemo3(true);
-      }
-
-      function triggerDemo3PresetAmt() {
-        const nextId = Math.max(0, ...d3Records.map(r => r.id)) + 1;
-        d3Records.unshift({
-          id: nextId,
-          申請機關單位: '新竹縣政府民政處',
-          職稱: '課員',
-          人員區分: '公教人員',
-          姓名: '陳大文',
-          身分證字號: 'J123456789',
-          身腔調別: '四縣',
-          腔調編號: '01',
-          級別: '初級',
-          級別編號: '02',
-          獎勵金額: 2000,
-          預算年度: '113',
-          認證年度: '113',
-          登載日期: '2024/11/20',
-          測驗日期: '2024/09/07',
-          備註: '現場新增測試：公教誤填學生 2,000 元'
-        });
-        d3Records = runAudit(d3Records);
-        d3ActiveMine = null;
-        document.getElementById('d3-filter').value = 'other';
-        d3Page = 1;
-        renderDemo3(true);
-      }
-
-      function resetDemo3() {
-        d3Records = runAudit(cloneBaseRecords());
-        d3ActiveMine = null;
-        d3CheckedMines.clear();
-        document.getElementById('d3-search').value = '';
-        document.getElementById('d3-filter').value = 'all';
-        d3Page = 1;
-        renderDemo3(false);
-      }
-
-      document.querySelector('#d3-mine-list').closest('.p16-layout').addEventListener('click', e => {
-        if (e.isTrusted && e.target.closest('button')) cancelAutoDemoManual();
-      }, true);
-
-      document.getElementById('d3-mine-list').addEventListener('click', e => {
-        const btn = e.target.closest('.mine-item');
-        if (!btn) return;
-        selectDemo3Mine(btn.dataset.mine);
-      });
-
-      document.getElementById('d3-show-all').addEventListener('click', () => {
-        d3ActiveMine = null;
-        d3Page = 1;
-        renderDemo3();
-      });
-
-      document.getElementById('d3-search').addEventListener('input', () => {
-        cancelAutoDemoManual();
-        d3ActiveMine = null;
-        d3Page = 1;
-        renderDemo3();
-      });
-
-      document.getElementById('d3-filter').addEventListener('change', () => {
-        cancelAutoDemoManual();
-        d3ActiveMine = null;
-        d3Page = 1;
-        renderDemo3();
-      });
-
-      document.getElementById('d3-prev-page').addEventListener('click', () => { if (d3Page > 1) { d3Page--; renderDemo3(); } });
-      document.getElementById('d3-next-page').addEventListener('click', () => { d3Page++; renderDemo3(); });
-      document.getElementById('d3-preset-dup').addEventListener('click', triggerDemo3PresetDup);
-      document.getElementById('d3-preset-amt').addEventListener('click', triggerDemo3PresetAmt);
-      document.getElementById('d3-reset-btn').addEventListener('click', resetDemo3);
-
-      // CSV 匯入與匯出（UTF-8 BOM）
-      function parseCsvLine(line) {
-        const out = [];
-        let cur = '', inQ = false;
-        for (let i = 0; i < line.length; i++) {
-          const ch = line[i];
-          if (inQ) {
-            if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
-            else if (ch === '"') inQ = false;
-            else cur += ch;
-          } else {
-            if (ch === '"') inQ = true;
-            else if (ch === ',') { out.push(cur); cur = ''; }
-            else cur += ch;
-          }
-        }
-        out.push(cur);
-        return out;
-      }
-
-      document.getElementById('d3-import-btn').addEventListener('click', () => document.getElementById('d3-csv-input').click());
-      document.getElementById('d3-csv-input').addEventListener('change', e => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = ev => {
-          const text = String(ev.target.result || '').replace(/^\uFEFF/, '');
-          const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
-          if (lines.length < 2) return;
-          const loaded = [];
-          for (let i = 1; i < lines.length; i++) {
-            const cols = parseCsvLine(lines[i]);
-            if (cols.length < 5) continue;
-            loaded.push({
-              id: i,
-              申請機關單位: (cols[0] || '').trim(),
-              職稱: (cols[1] || '').trim(),
-              人員區分: (cols[2] || '').trim(),
-              姓名: (cols[3] || '').trim(),
-              身分證字號: (cols[4] || '').trim().toUpperCase(),
-              身腔調別: (cols[5] || '').trim(),
-              腔調編號: (cols[6] || '').trim(),
-              級別: (cols[7] || '').trim(),
-              級別編號: (cols[8] || '').trim(),
-              獎勵金額: Number(cols[9]) || 0,
-              預算年度: (cols[10] || '').trim(),
-              認證年度: (cols[11] || '').trim(),
-              登載日期: (cols[12] || '').trim(),
-              測驗日期: (cols[13] || '').trim(),
-              備註: (cols[14] || '').trim()
-            });
-          }
-          if (loaded.length) {
-            d3Records = runAudit(loaded);
-            d3ActiveMine = null;
-            d3Page = 1;
-            renderDemo3();
-          }
-        };
-        reader.readAsText(file, 'utf-8');
-        e.target.value = '';
-      });
-
-      document.getElementById('d3-export-btn').addEventListener('click', () => {
-        const headers = ['申請機關單位', '職稱', '人員區分', '姓名', '身分證字號', '身腔調別', '編號', '級別', '編號', '獎勵金額', '預算年度', '認證年度', '登載日期', '測驗日期', '備註', '稽核結果說明'];
-        const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-        const rows = d3Records.map(r => {
-          const issText = (r.audit?.issues || []).map(x => `[${x.title}] ${x.message}`).join('; ') || '合格無異常';
-          return [
-            r['申請機關單位'], r['職稱'], r['人員區分'], r['姓名'], r['身分證字號'],
-            r['身腔調別'], r['腔調編號'], r['級別'], r['級別編號'], r['獎勵金額'],
-            r['預算年度'], r['認證年度'], r['登載日期'], r['測驗日期'], r['備註'], issText
-          ].map(esc).join(',');
-        });
-        const csvContent = '\uFEFF' + [headers.map(esc).join(','), ...rows].join('\r\n');
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = '客語獎勵金稽核結果.csv';
-        a.click();
-        URL.revokeObjectURL(url);
-      });
-
-      renderDemo3();
-
-      // ============================================================
-      // 7. Demo #4 (P20)：長官現狀統計 Dashboard ＋ P21 去識別化互動檢查
+      // 6. Demo #3 (P20)：長官現狀統計 Dashboard ＋ P21 去識別化互動檢查
       // ============================================================
       let d4Year = 'all';
       let d4Use10k = false;
@@ -3224,7 +3069,7 @@
       applyP21Step(0, false);
 
       // ============================================================
-      // 8. Demo #5 (P18)：一鍵複製指令
+      // 7. Demo #4 (P17–P18)：一鍵複製指令
       // ============================================================
       document.querySelectorAll('[data-copy-target]').forEach(btn => {
         btn.addEventListener('click', async () => {
@@ -3248,7 +3093,7 @@
       });
 
       // ============================================================
-      // 9. 自動演示編排與簡報筆分步控制器（P03 / P09 / P16 / P20 / P21）
+      // 8. 自動演示編排與簡報筆分步控制器（P03 / P09 / P20 / P21）
       // ============================================================
       const demoHud = document.getElementById('demo-hud');
       const demoHudText = document.getElementById('demo-hud-text');
@@ -3355,15 +3200,6 @@
         { delay: 2200, label: '自動揭曉 4/4：葉佩珊登載早於測驗日', focus: () => document.querySelectorAll('#d2-table .challenge-row')[4], danger: true, run: () => { applyP09Step(4, false); } }
       ];
 
-      const P16_SEQUENCE = [
-        { delay: 1100, prepLabel: '自動驗收準備中…', label: '自動驗收 1/6：彭家豪（跨機關重複）', focus: () => document.querySelector('#d3-mine-list [data-mine="彭家豪"]'), danger: true, run: () => selectDemo3Mine('彭家豪') },
-        { delay: 2400, label: '自動驗收 2/6：鍾志偉（高級後報初級）', focus: () => document.querySelector('#d3-mine-list [data-mine="鍾志偉"]'), run: () => selectDemo3Mine('鍾志偉') },
-        { delay: 2200, label: '自動驗收 3/6：羅仕榮（金額誤填學生價）', focus: () => document.querySelector('#d3-mine-list [data-mine="羅仕榮"]'), run: () => selectDemo3Mine('羅仕榮') },
-        { delay: 2200, label: '自動驗收 4/6：邱冠宇（身分證錯碼）', focus: () => document.querySelector('#d3-mine-list [data-mine="邱冠宇"]'), danger: true, run: () => selectDemo3Mine('邱冠宇') },
-        { delay: 2200, label: '自動驗收 5/6：葉佩珊（登載早於測驗日）', focus: () => document.querySelector('#d3-mine-list [data-mine="葉佩珊"]'), danger: true, run: () => selectDemo3Mine('葉佩珊') },
-        { delay: 2400, label: '自動驗收 6/6：模擬彭家豪跨單位再送件', focus: () => document.getElementById('d3-preset-dup'), danger: true, run: () => triggerDemo3PresetDup() }
-      ];
-
       const P20_SEQUENCE = [
         { delay: 1300, prepLabel: '統計看板動畫載入中…', label: '自動演示 1/4：篩選「113 年度」統計', focus: () => document.querySelector('#d4-year-filters [data-year="113"]'), run: () => setDashYear('113') },
         { delay: 2500, label: '自動演示 2/4：篩選「114 年度」統計', focus: () => document.querySelector('#d4-year-filters [data-year="114"]'), run: () => setDashYear('114') },
@@ -3410,10 +3246,6 @@
           resetP09();
           if (forceAuto) runSequence(P09_SEQUENCE, 0);
           else updateP09Hud();
-        } else if (idx === 15) {
-          resetDemo3();
-          if (autoDemoEnabled || forceAuto) runSequence(P16_SEQUENCE, 0);
-          else setHud('paused', '手動模式（按 R 可自動驗收）', { showPause: false, replayLabel: '自動驗收 [R]' });
         } else if (idx === 19) {
           resetDash();
           if (autoDemoEnabled || forceAuto) runSequence(P20_SEQUENCE, 0);
@@ -3468,7 +3300,7 @@
         demoPaused = false;
         if (current === 8) updateP09Hud();
         else if (current === 20) updateP21Hud();
-        else if ([2, 15, 19].includes(current)) {
+        else if ([2, 19].includes(current)) {
           setHud('paused', '手動操作中（按 R 可重新自動演示）', { showPause: false, replayLabel: '重播 [R]' });
         }
       };
@@ -3479,17 +3311,17 @@
           btn.textContent = autoDemoEnabled ? '自動演示：開 [A]' : '自動演示：關 [A]';
           btn.classList.toggle('auto-on', autoDemoEnabled);
         });
-        if (!autoDemoEnabled && [2, 15, 19].includes(current)) {
+        if (!autoDemoEnabled && [2, 19].includes(current)) {
           clearDemoTimers();
           activeSequence = null;
           setHud('paused', '已關閉自動演示（按 R 可單頁播放）', { showPause: false, replayLabel: '自動演示 [R]' });
-        } else if (autoDemoEnabled && [2, 15, 19].includes(current)) {
+        } else if (autoDemoEnabled && [2, 19].includes(current)) {
           startSlideDemo(current, true);
         }
       };
 
       replayCurrentDemo = () => {
-        if ([2, 8, 15, 19, 20].includes(current)) startSlideDemo(current, true);
+        if ([2, 8, 19, 20].includes(current)) startSlideDemo(current, true);
       };
 
       togglePauseCurrentDemo = () => {
