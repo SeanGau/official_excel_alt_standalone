@@ -5,10 +5,12 @@ app.py
 """
 
 import os
+import sys
 import csv
 import io
 import shutil
 import webbrowser
+from pathlib import Path
 from typing import List, Dict, Any, Optional
 from datetime import datetime
 import urllib.parse
@@ -19,10 +21,16 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 import openpyxl
 
+BASE_DIR = Path(__file__).resolve().parent
+ROOT_DIR = BASE_DIR.parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
 from audit_engine import run_audit, get_audit_summary, get_expected_reward
 
-CSV_FILE = "fake_data.csv"
-BACKUP_FILE = "fake_data_backup.csv"
+CSV_FILE = str(ROOT_DIR / "data" / "fake_data.csv")
+BACKUP_FILE = str(ROOT_DIR / "data" / "fake_data_backup.csv")
+STATIC_DIR = str(BASE_DIR / "static")
 CSV_HEADERS = [
     '申請機關單位', '職稱', '人員區分', '姓名', '身分證字號',
     '身腔調別', '編號', '級別', '編號', '獎勵金額',
@@ -380,12 +388,12 @@ def export_xlsx():
 
 
 # 靜態檔案託管
-os.makedirs("static", exist_ok=True)
-app.mount("/static", StaticFiles(directory="static"), name="static")
+os.makedirs(STATIC_DIR, exist_ok=True)
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 @app.get("/")
 def serve_index():
-    index_path = os.path.join("static", "index.html")
+    index_path = os.path.join(STATIC_DIR, "index.html")
     if os.path.exists(index_path):
         return FileResponse(index_path)
     return HTMLResponse("<h1>請先建立 static/index.html</h1>")
@@ -393,7 +401,6 @@ def serve_index():
 
 if __name__ == "__main__":
     import uvicorn
-    import sys
     
     port = 8000
     print(f"==================================================")
@@ -409,4 +416,4 @@ if __name__ == "__main__":
         except Exception:
             pass
             
-    uvicorn.run("app:app", host="127.0.0.1", port=port, reload=False)
+    uvicorn.run(app, host="127.0.0.1", port=port, reload=False)

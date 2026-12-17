@@ -3,9 +3,16 @@ test_audit.py
 測試 audit_engine.py 對 fake_data.csv 的檢核結果
 """
 import csv
+import sys
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR / "backend") not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR / "backend"))
+
 from audit_engine import run_audit, get_audit_summary
 
-def load_csv(filepath='fake_data.csv'):
+def load_csv(filepath=ROOT_DIR / 'data' / 'fake_data.csv'):
     records = []
     with open(filepath, 'r', encoding='utf-8-sig') as f:
         reader = csv.reader(f)

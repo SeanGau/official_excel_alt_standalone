@@ -2,6 +2,13 @@
 test_api.py
 測試 FastAPI 後端 API 端點完整性與資料互動
 """
+import sys
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR / "backend") not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR / "backend"))
+
 from fastapi.testclient import TestClient
 from app import app, load_records_from_csv
 

@@ -1,6 +1,9 @@
 import csv
 import random
 import argparse
+from pathlib import Path
+
+DEFAULT_OUTPUT = Path(__file__).resolve().parent.parent / "data" / "fake_data.csv"
 
 def generate_tw_id(gender='M', letter=None):
     """
@@ -32,7 +35,7 @@ def generate_tw_id(gender='M', letter=None):
     dig_str = ''.join(map(str, digits))
     return f"{letter}{dig_str}{check_digit}"
 
-def generate_data(num_records=100, output_file='fake_data.csv', code_mode='code', include_errors=True, seed=42):
+def generate_data(num_records=100, output_file=DEFAULT_OUTPUT, code_mode='code', include_errors=True, seed=42):
     """
     產生客語檢定記錄假資料
     code_mode:
@@ -337,17 +340,19 @@ def generate_data(num_records=100, output_file='fake_data.csv', code_mode='code'
             remark
         ])
 
-    with open(output_file, 'w', newline='', encoding='utf-8-sig') as f:
+    output_path = Path(output_file)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(output_path, 'w', newline='', encoding='utf-8-sig') as f:
         writer = csv.writer(f)
         writer.writerow(headers)
         writer.writerows(rows)
 
-    print(f"已成功產生 {num_records} 筆資料至 '{output_file}' (模式: {code_mode}, 包含異常測試資料: {include_errors})。")
+    print(f"已成功產生 {num_records} 筆資料至 '{output_path}' (模式: {code_mode}, 包含異常測試資料: {include_errors})。")
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='產生客語檢定記錄假資料')
     parser.add_argument('--count', type=int, default=100, help='產生筆數 (預設: 100)')
-    parser.add_argument('--output', type=str, default='fake_data.csv', help='輸出檔名 (預設: fake_data.csv)')
+    parser.add_argument('--output', type=str, default=str(DEFAULT_OUTPUT), help=f'輸出檔名 (預設: {DEFAULT_OUTPUT})')
     parser.add_argument('--mode', type=str, choices=['code', 'cert'], default='code', help='編號欄位格式: code (01~05代碼) 或 cert (准考證/證書號)')
     parser.add_argument('--no-errors', action='store_true', help='不包含異常測試資料')
     args = parser.parse_args()

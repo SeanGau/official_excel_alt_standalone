@@ -1,47 +1,4 @@
-"""
-build_standalone.py
-將 fake_data.csv 與完整的純前端審核介面打包為單一獨立的 standalone.html
-無需後端、無需 Python 伺服器，雙擊即可在任何瀏覽器中運行。
-"""
-
-import csv
-import json
-
-def load_data(filepath='fake_data.csv'):
-    records = []
-    with open(filepath, 'r', encoding='utf-8-sig') as f:
-        reader = csv.reader(f)
-        headers = next(reader)
-        for idx, row in enumerate(reader, 1):
-            if not row:
-                continue
-            while len(row) < 15:
-                row.append('')
-            records.append({
-                "id": idx,
-                "申請機關單位": row[0].strip(),
-                "職稱": row[1].strip(),
-                "人員區分": row[2].strip(),
-                "姓名": row[3].strip(),
-                "身分證字號": row[4].strip(),
-                "身腔調別": row[5].strip(),
-                "腔調編號": row[6].strip(),
-                "級別": row[7].strip(),
-                "級別編號": row[8].strip(),
-                "獎勵金額": int(float(row[9])) if row[9].strip().replace('.', '', 1).isdigit() else 0,
-                "預算年度": row[10].strip(),
-                "認證年度": row[11].strip(),
-                "登載日期": row[12].strip(),
-                "測驗日期": row[13].strip(),
-                "備註": row[14].strip()
-            })
-    return records
-
-def build():
-    records = load_data('fake_data.csv')
-    json_data = json.dumps(records, ensure_ascii=False)
-
-    html_content = f'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
@@ -54,11 +11,11 @@ def build():
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    [v-cloak] {{ display: none; }}
-    ::-webkit-scrollbar {{ width: 8px; height: 8px; }}
-    ::-webkit-scrollbar-track {{ background: #f1f5f9; }}
-    ::-webkit-scrollbar-thumb {{ background: #cbd5e1; border-radius: 4px; }}
-    ::-webkit-scrollbar-thumb:hover {{ background: #94a3b8; }}
+    [v-cloak] { display: none; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
@@ -122,7 +79,7 @@ def build():
             </div>
           </div>
           <div class="mt-2 flex items-baseline space-x-2">
-            <span class="text-2xl font-bold text-slate-800 tracking-tight">{{{{ summary.total_records }}}}</span>
+            <span class="text-2xl font-bold text-slate-800 tracking-tight">{{ summary.total_records }}</span>
             <span class="text-xs text-slate-400">筆資料</span>
           </div>
           <div class="mt-1 text-[11px] text-slate-500">所有申請資料</div>
@@ -139,7 +96,7 @@ def build():
             </div>
           </div>
           <div class="mt-2 flex items-baseline space-x-2">
-            <span class="text-2xl font-bold text-emerald-600 tracking-tight">{{{{ summary.normal_records }}}}</span>
+            <span class="text-2xl font-bold text-emerald-600 tracking-tight">{{ summary.normal_records }}</span>
             <span class="text-xs text-emerald-600/70 font-medium">件</span>
           </div>
           <div class="mt-1 text-[11px] text-emerald-600/80">資格無異常</div>
@@ -159,7 +116,7 @@ def build():
             </div>
           </div>
           <div class="mt-2 flex items-baseline space-x-2">
-            <span class="text-2xl font-bold text-rose-600 tracking-tight">{{{{ summary.duplicate_records }}}}</span>
+            <span class="text-2xl font-bold text-rose-600 tracking-tight">{{ summary.duplicate_records }}</span>
             <span class="text-xs text-rose-600/70 font-medium">件衝突</span>
           </div>
           <div class="mt-1 text-[11px] text-rose-600/90 font-medium">跨機關/跨年度同級重複</div>
@@ -179,7 +136,7 @@ def build():
             </div>
           </div>
           <div class="mt-2 flex items-baseline space-x-2">
-            <span class="text-2xl font-bold text-amber-600 tracking-tight">{{{{ summary.downgrade_records }}}}</span>
+            <span class="text-2xl font-bold text-amber-600 tracking-tight">{{ summary.downgrade_records }}</span>
             <span class="text-xs text-amber-600/70 font-medium">件降級</span>
           </div>
           <div class="mt-1 text-[11px] text-amber-700/90 font-medium">取得高級後回頭請領</div>
@@ -196,7 +153,7 @@ def build():
             </div>
           </div>
           <div class="mt-2 flex items-baseline space-x-2">
-            <span class="text-2xl font-bold text-purple-600 tracking-tight">{{{{ summary.amount_error_records + summary.id_error_records + summary.date_error_records }}}}</span>
+            <span class="text-2xl font-bold text-purple-600 tracking-tight">{{ summary.amount_error_records + summary.id_error_records + summary.date_error_records }}</span>
             <span class="text-xs text-purple-600/70 font-medium">件</span>
           </div>
           <div class="mt-1 text-[11px] text-purple-600/80">金額/證號/時序異常</div>
@@ -237,27 +194,27 @@ def build():
           <button @click="setFilterType('all')"
             class="px-2.5 py-1 text-xs rounded-lg font-medium transition"
             :class="activeFilterType === 'all' ? 'bg-slate-800 text-white shadow-sm' : 'bg-slate-100 hover:bg-slate-200 text-slate-600'">
-            全部 ({{{{ summary.total_records }}}})
+            全部 ({{ summary.total_records }})
           </button>
           <button @click="setFilterType('duplicate')"
             class="px-2.5 py-1 text-xs rounded-lg font-medium transition flex items-center space-x-1"
             :class="activeFilterType === 'duplicate' ? 'bg-rose-600 text-white shadow-sm shadow-rose-600/20' : 'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/60'">
-            <span>🚨 疑似重複申請 ({{{{ summary.duplicate_records }}}})</span>
+            <span>🚨 疑似重複申請 ({{ summary.duplicate_records }})</span>
           </button>
           <button @click="setFilterType('downgrade')"
             class="px-2.5 py-1 text-xs rounded-lg font-medium transition flex items-center space-x-1"
             :class="activeFilterType === 'downgrade' ? 'bg-amber-600 text-white shadow-sm shadow-amber-600/20' : 'bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200/60'">
-            <span>⚠️ 高級後申請低級 ({{{{ summary.downgrade_records }}}})</span>
+            <span>⚠️ 高級後申請低級 ({{ summary.downgrade_records }})</span>
           </button>
           <button @click="setFilterType('issues')"
             class="px-2.5 py-1 text-xs rounded-lg font-medium transition"
             :class="activeFilterType === 'issues' ? 'bg-purple-600 text-white shadow-sm' : 'bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200/60'">
-            💥 任何異常案件 ({{{{ summary.total_issues }}}})
+            💥 任何異常案件 ({{ summary.total_issues }})
           </button>
           <button @click="setFilterType('normal')"
             class="px-2.5 py-1 text-xs rounded-lg font-medium transition"
             :class="activeFilterType === 'normal' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/60'">
-            ✅ 審核合格 ({{{{ summary.normal_records }}}})
+            ✅ 審核合格 ({{ summary.normal_records }})
           </button>
         </div>
 
@@ -268,8 +225,8 @@ def build():
           <div>
             <label class="block text-[11px] font-medium text-slate-500 mb-1">申請機關單位</label>
             <select v-model="filterAgency" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 text-slate-700">
-              <option value="">全部機關 ({{{{ uniqueAgencies.length }}}})</option>
-              <option v-for="ag in uniqueAgencies" :key="ag" :value="ag">{{{{ ag }}}}</option>
+              <option value="">全部機關 ({{ uniqueAgencies.length }})</option>
+              <option v-for="ag in uniqueAgencies" :key="ag" :value="ag">{{ ag }}</option>
             </select>
           </div>
 
@@ -316,7 +273,7 @@ def build():
             <div class="flex items-center space-x-1.5">
               <select v-model="filterYear" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 text-slate-700">
                 <option value="">全部年度</option>
-                <option v-for="yr in uniqueYears" :key="yr" :value="yr">{{{{ yr }}}} 年度</option>
+                <option v-for="yr in uniqueYears" :key="yr" :value="yr">{{ yr }} 年度</option>
               </select>
               <button v-if="hasFilters" @click="clearAllFilters" class="px-2 py-1.5 text-xs text-rose-600 hover:bg-rose-50 rounded-lg transition whitespace-nowrap" title="重設所有篩選">
                 <i class="fa-solid fa-rotate-left"></i>
@@ -335,9 +292,9 @@ def build():
         <div class="px-5 py-3.5 border-b border-slate-200/80 flex items-center justify-between text-xs text-slate-600 bg-slate-50/50">
           <div class="flex items-center space-x-2">
             <span>檢視案件清單：</span>
-            <span class="font-bold text-slate-800">{{{{ filteredRecords.length }}}}</span>
+            <span class="font-bold text-slate-800">{{ filteredRecords.length }}</span>
             <span>筆資料符合條件</span>
-            <span v-if="filteredRecords.length !== records.length" class="text-slate-400">（總數 {{{{ records.length }}}} 筆）</span>
+            <span v-if="filteredRecords.length !== records.length" class="text-slate-400">（總數 {{ records.length }} 筆）</span>
           </div>
 
           <!-- 每頁筆數 -->
@@ -420,15 +377,15 @@ def build():
               </tr>
               <tr v-for="rec in paginatedRecords" :key="rec.id"
                 class="hover:bg-slate-50 transition-colors"
-                :class="{{
+                :class="{
                   'bg-rose-50/40': rec.audit?.is_duplicate,
                   'bg-amber-50/40': rec.audit?.is_downgrade,
                   'bg-purple-50/20': !rec.audit?.is_duplicate && !rec.audit?.is_downgrade && rec.audit?.has_issues
-                }}">
+                }">
                 
                 <!-- 序號 ID -->
                 <td class="py-3 px-3 font-mono text-slate-400 text-[11px]">
-                  #{{{{ rec.id }}}}
+                  #{{ rec.id }}
                 </td>
 
                 <!-- 稽核狀態徽章 -->
@@ -491,18 +448,18 @@ def build():
                 <!-- 申請人 / 身分證 -->
                 <td class="py-3 px-3">
                   <div class="font-bold text-slate-900 flex items-center space-x-1.5">
-                    <span>{{{{ rec['姓名'] }}}}</span>
+                    <span>{{ rec['姓名'] }}</span>
                     <span class="text-[10px] px-1.5 py-0.2 rounded font-normal"
-                      :class="{{
+                      :class="{
                         'bg-blue-50 text-blue-700 border border-blue-200': rec['人員區分'] === '公教人員',
                         'bg-amber-50 text-amber-700 border border-amber-200': rec['人員區分'] === '學生',
                         'bg-slate-100 text-slate-700 border border-slate-200': rec['人員區分'] === '民眾'
-                      }}">
-                      {{{{ rec['人員區分'] }}}}
+                      }">
+                      {{ rec['人員區分'] }}
                     </span>
                   </div>
                   <div class="font-mono text-[11px] text-slate-500 flex items-center mt-0.5">
-                    <span>{{{{ rec['身分證字號'] }}}}</span>
+                    <span>{{ rec['身分證字號'] }}</span>
                     <i v-if="rec.audit?.is_id_error" class="fa-solid fa-circle-exclamation text-rose-500 ml-1 text-[10px]" title="身分證檢核碼異常"></i>
                   </div>
                 </td>
@@ -510,62 +467,62 @@ def build():
                 <!-- 申請機關單位 / 職稱 -->
                 <td class="py-3 px-3">
                   <div class="text-slate-800 font-medium truncate max-w-[180px]" :title="rec['申請機關單位']">
-                    {{{{ rec['申請機關單位'] }}}}
+                    {{ rec['申請機關單位'] }}
                   </div>
                   <div class="text-[11px] text-slate-500">
-                    {{{{ rec['職稱'] || '無' }}}}
+                    {{ rec['職稱'] || '無' }}
                   </div>
                 </td>
 
                 <!-- 腔調 -->
                 <td class="py-3 px-3">
-                  <span class="font-medium text-slate-700">{{{{ rec['身腔調別'] }}}}</span>
-                  <span v-if="rec['腔調編號']" class="text-[10px] text-slate-400 block font-mono">({{{{ rec['腔調編號'] }}}})</span>
+                  <span class="font-medium text-slate-700">{{ rec['身腔調別'] }}</span>
+                  <span v-if="rec['腔調編號']" class="text-[10px] text-slate-400 block font-mono">({{ rec['腔調編號'] }})</span>
                 </td>
 
                 <!-- 級別 -->
                 <td class="py-3 px-3">
                   <span class="font-semibold"
-                    :class="{{
+                    :class="{
                       'text-purple-700 font-bold': rec['級別'] === '高級',
                       'text-indigo-600': rec['級別'] === '中高級',
                       'text-blue-600': rec['級別'] === '中級',
                       'text-teal-600': rec['級別'] === '初級',
                       'text-slate-600': rec['級別'] === '基礎級'
-                    }}">
-                    {{{{ rec['級別'] }}}}
+                    }">
+                    {{ rec['級別'] }}
                   </span>
-                  <span v-if="rec['級別編號']" class="text-[10px] text-slate-400 block font-mono">({{{{ rec['級別編號'] }}}})</span>
+                  <span v-if="rec['級別編號']" class="text-[10px] text-slate-400 block font-mono">({{ rec['級別編號'] }})</span>
                 </td>
 
                 <!-- 獎勵金額 -->
                 <td class="py-3 px-3">
                   <div class="font-semibold font-mono"
                     :class="rec.audit?.is_amount_error ? 'text-rose-600' : 'text-slate-900'">
-                    NT$ {{{{ formatMoney(rec['獎勵金額']) }}}}
+                    NT$ {{ formatMoney(rec['獎勵金額']) }}
                   </div>
                   <div v-if="rec.audit?.is_amount_error" class="text-[10px] text-rose-500">
-                    標準: NT$ {{{{ formatMoney(getStandardReward(rec['人員區分'], rec['級別'])) }}}}
+                    標準: NT$ {{ formatMoney(getStandardReward(rec['人員區分'], rec['級別'])) }}
                   </div>
                 </td>
 
                 <!-- 年度 -->
                 <td class="py-3 px-3">
-                  <span class="font-mono text-slate-700 font-medium">{{{{ rec['認證年度'] }}}}年</span>
+                  <span class="font-mono text-slate-700 font-medium">{{ rec['認證年度'] }}年</span>
                   <span v-if="rec['預算年度'] && rec['預算年度'] !== rec['認證年度']" class="text-[10px] text-slate-400 block">
-                    (預算:{{{{ rec['預算年度'] }}}})
+                    (預算:{{ rec['預算年度'] }})
                   </span>
                 </td>
 
                 <!-- 測驗 / 登載日 -->
                 <td class="py-3 px-3 font-mono text-[11px] text-slate-600">
-                  <div>測: {{{{ rec['測驗日期'] || '-' }}}}</div>
-                  <div class="text-slate-400">登: {{{{ rec['登載日期'] || '-' }}}}</div>
+                  <div>測: {{ rec['測驗日期'] || '-' }}</div>
+                  <div class="text-slate-400">登: {{ rec['登載日期'] || '-' }}</div>
                 </td>
 
                 <!-- 備註 -->
                 <td class="py-3 px-3 max-w-[130px] truncate text-slate-500" :title="rec['備註']">
-                  {{{{ rec['備註'] || '-' }}}}
+                  {{ rec['備註'] || '-' }}
                 </td>
 
                 <!-- 操作按鈕 Actions -->
@@ -593,7 +550,7 @@ def build():
         <!-- 表格分頁控制 Pagination -->
         <div class="px-5 py-3 border-t border-slate-200/80 bg-slate-50/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
           <div>
-            顯示第 <span class="font-semibold text-slate-800">{{{{ pageStart }}}}</span> 至 <span class="font-semibold text-slate-800">{{{{ pageEnd }}}}</span> 筆，共 <span class="font-semibold text-slate-800">{{{{ filteredRecords.length }}}}</span> 筆
+            顯示第 <span class="font-semibold text-slate-800">{{ pageStart }}</span> 至 <span class="font-semibold text-slate-800">{{ pageEnd }}</span> 筆，共 <span class="font-semibold text-slate-800">{{ filteredRecords.length }}</span> 筆
           </div>
           <div class="flex items-center space-x-1.5">
             <button @click="currentPage = 1" :disabled="currentPage === 1"
@@ -605,7 +562,7 @@ def build():
               <i class="fa-solid fa-angle-left"></i> 上一頁
             </button>
             <span class="px-3 py-1 font-medium bg-teal-50 text-teal-700 border border-teal-200 rounded">
-              第 {{{{ currentPage }}}} / {{{{ totalPages || 1 }}}} 頁
+              第 {{ currentPage }} / {{ totalPages || 1 }} 頁
             </span>
             <button @click="currentPage++" :disabled="currentPage >= totalPages"
               class="px-2.5 py-1 rounded bg-white border border-slate-200 disabled:opacity-40 hover:bg-slate-100 transition">
@@ -640,7 +597,7 @@ def build():
             </div>
             <div>
               <h3 class="font-bold text-sm">案件稽核診斷報告</h3>
-              <p class="text-[11px] text-slate-400">案件編號 #{{{{ inspectingRecord.id }}}} - {{{{ inspectingRecord['姓名'] }}}} ({{{{ inspectingRecord['身分證字號'] }}}})</p>
+              <p class="text-[11px] text-slate-400">案件編號 #{{ inspectingRecord.id }} - {{ inspectingRecord['姓名'] }} ({{ inspectingRecord['身分證字號'] }})</p>
             </div>
           </div>
           <button @click="inspectingRecord = null" class="text-slate-400 hover:text-white p-1 rounded">
@@ -652,53 +609,53 @@ def build():
           <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
             <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">受檢案件基本資料</div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div><span class="text-slate-400 block">姓名</span><span class="font-bold text-slate-800">{{{{ inspectingRecord['姓名'] }}}}</span></div>
-              <div><span class="text-slate-400 block">身分證字號</span><span class="font-mono text-slate-800">{{{{ inspectingRecord['身分證字號'] }}}}</span></div>
-              <div><span class="text-slate-400 block">人員區分</span><span class="text-slate-800">{{{{ inspectingRecord['人員區分'] }}}}</span></div>
-              <div><span class="text-slate-400 block">獎勵金</span><span class="font-bold font-mono text-slate-800">NT$ {{{{ formatMoney(inspectingRecord['獎勵金額']) }}}}</span></div>
-              <div class="col-span-2"><span class="text-slate-400 block">申請機關單位</span><span class="text-slate-800">{{{{ inspectingRecord['申請機關單位'] }}}}</span></div>
-              <div><span class="text-slate-400 block">腔調 / 級別</span><span class="font-bold text-teal-700">{{{{ inspectingRecord['身腔調別'] }}}} {{{{ inspectingRecord['級別'] }}}}</span></div>
-              <div><span class="text-slate-400 block">認證年度 / 測驗日</span><span class="text-slate-800">{{{{ inspectingRecord['認證年度'] }}}}年 ({{{{ inspectingRecord['測驗日期'] }}}})</span></div>
+              <div><span class="text-slate-400 block">姓名</span><span class="font-bold text-slate-800">{{ inspectingRecord['姓名'] }}</span></div>
+              <div><span class="text-slate-400 block">身分證字號</span><span class="font-mono text-slate-800">{{ inspectingRecord['身分證字號'] }}</span></div>
+              <div><span class="text-slate-400 block">人員區分</span><span class="text-slate-800">{{ inspectingRecord['人員區分'] }}</span></div>
+              <div><span class="text-slate-400 block">獎勵金</span><span class="font-bold font-mono text-slate-800">NT$ {{ formatMoney(inspectingRecord['獎勵金額']) }}</span></div>
+              <div class="col-span-2"><span class="text-slate-400 block">申請機關單位</span><span class="text-slate-800">{{ inspectingRecord['申請機關單位'] }}</span></div>
+              <div><span class="text-slate-400 block">腔調 / 級別</span><span class="font-bold text-teal-700">{{ inspectingRecord['身腔調別'] }} {{ inspectingRecord['級別'] }}</span></div>
+              <div><span class="text-slate-400 block">認證年度 / 測驗日</span><span class="text-slate-800">{{ inspectingRecord['認證年度'] }}年 ({{ inspectingRecord['測驗日期'] }})</span></div>
             </div>
           </div>
 
           <div class="space-y-3">
             <div class="text-xs font-bold text-slate-700 flex items-center">
               <i class="fa-solid fa-list-check mr-1.5 text-teal-600"></i>
-              稽核發現之異常事項 ({{{{ inspectingRecord.audit?.issues?.length || 0 }}}} 項)：
+              稽核發現之異常事項 ({{ inspectingRecord.audit?.issues?.length || 0 }} 項)：
             </div>
 
             <div v-for="(iss, idx) in inspectingRecord.audit?.issues" :key="idx"
               class="p-4 rounded-xl border text-xs space-y-2"
-              :class="{{
+              :class="{
                 'bg-rose-50/70 border-rose-200 text-rose-900': iss.severity === 'error' && iss.type === 'duplicate',
                 'bg-amber-50/70 border-amber-200 text-amber-900': iss.severity === 'error' && iss.type === 'downgrade',
                 'bg-yellow-50/70 border-yellow-200 text-yellow-900': iss.type === 'amount',
                 'bg-purple-50/70 border-purple-200 text-purple-900': iss.type === 'id_card',
                 'bg-indigo-50/70 border-indigo-200 text-indigo-900': iss.type === 'date_logic',
                 'bg-slate-100 border-slate-200 text-slate-800': iss.type === 'downgrade_reference'
-              }}">
+              }">
               
               <div class="flex items-center justify-between font-bold text-sm">
                 <span class="flex items-center">
                   <i class="fa-solid mr-1.5"
-                    :class="{{
+                    :class="{
                       'fa-clone text-rose-600': iss.type === 'duplicate',
                       'fa-arrow-down-wide-short text-amber-600': iss.type === 'downgrade',
                       'fa-dollar-sign text-yellow-600': iss.type === 'amount',
                       'fa-id-card text-purple-600': iss.type === 'id_card',
                       'fa-clock text-indigo-600': iss.type === 'date_logic',
                       'fa-link text-slate-500': iss.type === 'downgrade_reference'
-                    }}"></i>
-                  {{{{ iss.title }}}}
+                    }"></i>
+                  {{ iss.title }}
                 </span>
                 <span class="text-[10px] uppercase px-2 py-0.5 rounded font-mono"
                   :class="iss.severity === 'error' ? 'bg-rose-200 text-rose-800' : 'bg-amber-200 text-amber-800'">
-                  {{{{ iss.severity }}}}
+                  {{ iss.severity }}
                 </span>
               </div>
 
-              <p class="leading-relaxed">{{{{ iss.message }}}}</p>
+              <p class="leading-relaxed">{{ iss.message }}</p>
 
               <!-- 衝突案件對照展示卡 -->
               <div v-if="iss.related_ids && iss.related_ids.length > 0" class="mt-3 pt-3 border-t border-black/10">
@@ -708,16 +665,16 @@ def build():
                     class="bg-white p-3 rounded-lg border border-slate-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div class="space-y-0.5">
                       <div class="font-bold text-slate-800 flex items-center space-x-2">
-                        <span>第 #{{{{ relId }}}} 筆案件</span>
+                        <span>第 #{{ relId }} 筆案件</span>
                         <span class="text-teal-700 bg-teal-50 px-1.5 py-0.2 rounded border border-teal-200">
-                          {{{{ getRecordById(relId)?.['身腔調別'] }}}} {{{{ getRecordById(relId)?.['級別'] }}}}
+                          {{ getRecordById(relId)?.['身腔調別'] }} {{ getRecordById(relId)?.['級別'] }}
                         </span>
                         <span class="text-slate-500 font-normal">
-                          ({{{{ getRecordById(relId)?.['認證年度'] }}}}年度)
+                          ({{ getRecordById(relId)?.['認證年度'] }}年度)
                         </span>
                       </div>
                       <div class="text-slate-500 text-[11px]">
-                        機關：{{{{ getRecordById(relId)?.['申請機關單位'] }}}} | 測驗日：{{{{ getRecordById(relId)?.['測驗日期'] }}}} | 金額：NT$ {{{{ formatMoney(getRecordById(relId)?.['獎勵金額']) }}}}
+                        機關：{{ getRecordById(relId)?.['申請機關單位'] }} | 測驗日：{{ getRecordById(relId)?.['測驗日期'] }} | 金額：NT$ {{ formatMoney(getRecordById(relId)?.['獎勵金額']) }}
                       </div>
                     </div>
                     <button @click="openEditModal(getRecordById(relId))"
@@ -753,7 +710,7 @@ def build():
             <div class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center">
               <i :class="isCreating ? 'fa-solid fa-plus' : 'fa-solid fa-pen-to-square'"></i>
             </div>
-            <h3 class="font-bold text-sm">{{{{ isCreating ? '新增申請案件' : ('編輯案件 #' + editingRecord.id) }}}}</h3>
+            <h3 class="font-bold text-sm">{{ isCreating ? '新增申請案件' : ('編輯案件 #' + editingRecord.id) }}</h3>
           </div>
           <button @click="editingRecord = null" class="text-slate-400 hover:text-white p-1 rounded">
             <i class="fa-solid fa-xmark text-lg"></i>
@@ -904,7 +861,7 @@ def build():
             </button>
             <button type="submit"
               class="px-5 py-2 text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white rounded-xl shadow-md shadow-teal-600/20 transition">
-              <i class="fa-solid fa-check mr-1"></i> {{{{ isCreating ? '確定新增' : '儲存修改' }}}}
+              <i class="fa-solid fa-check mr-1"></i> {{ isCreating ? '確定新增' : '儲存修改' }}
             </button>
           </div>
 
@@ -922,7 +879,7 @@ def build():
         <div>
           <h4 class="font-bold text-base text-slate-800">確定刪除此案件？</h4>
           <p class="text-xs text-slate-500 mt-1">
-            即將刪除第 #{{{{ deletingRecord.id }}}} 筆案件（{{{{ deletingRecord['姓名'] }}}}，{{{{ deletingRecord['身腔調別'] }}}} {{{{ deletingRecord['級別'] }}}}）。
+            即將刪除第 #{{ deletingRecord.id }} 筆案件（{{ deletingRecord['姓名'] }}，{{ deletingRecord['身腔調別'] }} {{ deletingRecord['級別'] }}）。
           </p>
         </div>
         <div class="flex items-center justify-center space-x-2 pt-2">
@@ -940,18 +897,18 @@ def build():
     <div class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none">
       <div v-for="toast in toasts" :key="toast.id"
         class="pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs font-medium flex items-center space-x-2 transition-all transform animate-in slide-in-from-bottom duration-200"
-        :class="{{
+        :class="{
           'bg-emerald-800 text-emerald-100 border-emerald-700 shadow-emerald-900/20': toast.type === 'success',
           'bg-rose-800 text-rose-100 border-rose-700 shadow-rose-900/20': toast.type === 'error',
           'bg-slate-800 text-slate-100 border-slate-700 shadow-slate-900/20': toast.type === 'info'
-        }}">
+        }">
         <i class="fa-solid text-sm"
-          :class="{{
+          :class="{
             'fa-circle-check text-emerald-400': toast.type === 'success',
             'fa-circle-xmark text-rose-400': toast.type === 'error',
             'fa-circle-info text-teal-400': toast.type === 'info'
-          }}"></i>
-        <span>{{{{ toast.message }}}}</span>
+          }"></i>
+        <span>{{ toast.message }}</span>
       </div>
     </div>
 
@@ -959,18 +916,18 @@ def build():
 
   <!-- 內嵌預設假資料 (100 筆) -->
   <script id="default-data" type="application/json">
-    {json_data}
+    [{"id": 1, "申請機關單位": "新竹縣竹北市公所", "職稱": "自由業", "人員區分": "民眾", "姓名": "葉宗翰", "身分證字號": "J118196005", "身腔調別": "四縣", "腔調編號": "01", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": "撥入農會帳戶"}, {"id": 2, "申請機關單位": "新竹縣竹北市公所", "職稱": "退休", "人員區分": "民眾", "姓名": "鍾美蘭", "身分證字號": "O265423516", "身腔調別": "四縣", "腔調編號": "01", "級別": "中級", "級別編號": "03", "獎勵金額": 2800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/12/16", "測驗日期": "2024/10/05", "備註": "符合獎勵要點核發"}, {"id": 3, "申請機關單位": "苗栗縣南庄鄉公所", "職稱": "家管", "人員區分": "民眾", "姓名": "范宜萱", "身分證字號": "J295931035", "身腔調別": "詔安", "腔調編號": "05", "級別": "中高級", "級別編號": "04", "獎勵金額": 3800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/05/20", "測驗日期": "2024/03/16", "備註": "檢附存摺與證書影本"}, {"id": 4, "申請機關單位": "新竹縣湖口鄉公所", "職稱": "退休", "人員區分": "民眾", "姓名": "邱敏捷", "身分證字號": "K241928323", "身腔調別": "四縣", "腔調編號": "01", "級別": "中高級", "級別編號": "04", "獎勵金額": 3800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/12/16", "測驗日期": "2024/10/05", "備註": ""}, {"id": 5, "申請機關單位": "新竹縣橫山鄉公所", "職稱": "幹事", "人員區分": "公教人員", "姓名": "徐志明", "身分證字號": "O164139531", "身腔調別": "四縣", "腔調編號": "01", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": ""}, {"id": 6, "申請機關單位": "苗栗縣苗栗市公所", "職稱": "無", "人員區分": "民眾", "姓名": "廖雅雯", "身分證字號": "F228710123", "身腔調別": "海陸", "腔調編號": "02", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/03", "備註": ""}, {"id": 7, "申請機關單位": "新竹縣立竹東國民小學", "職稱": "學生", "人員區分": "學生", "姓名": "吳雅婷", "身分證字號": "H218451468", "身腔調別": "海陸", "腔調編號": "02", "級別": "高級", "級別編號": "05", "獎勵金額": 10000, "預算年度": "113", "認證年度": "113", "登載日期": "2024/12/16", "測驗日期": "2024/10/05", "備註": ""}, {"id": 8, "申請機關單位": "苗栗縣南庄鄉公所", "職稱": "工", "人員區分": "民眾", "姓名": "謝彥廷", "身分證字號": "O189325284", "身腔調別": "饒平", "腔調編號": "04", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/07", "備註": "初次報考通過"}, {"id": 9, "申請機關單位": "新竹縣立新埔國民中學", "職稱": "學生", "人員區分": "學生", "姓名": "徐美英", "身分證字號": "J291171828", "身腔調別": "海陸", "腔調編號": "02", "級別": "中高級", "級別編號": "04", "獎勵金額": 4000, "預算年度": "112", "認證年度": "112", "登載日期": "2023/05/25", "測驗日期": "2023/03/18", "備註": "撥入農會帳戶"}, {"id": 10, "申請機關單位": "新竹縣立二重國民中學", "職稱": "學生", "人員區分": "學生", "姓名": "鄒國華", "身分證字號": "F157871339", "身腔調別": "四縣", "腔調編號": "01", "級別": "初級", "級別編號": "02", "獎勵金額": 2000, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/02", "備註": "學生證影本已核驗"}, {"id": 11, "申請機關單位": "新竹縣新埔鎮公所", "職稱": "服務業", "人員區分": "民眾", "姓名": "范志明", "身分證字號": "T118347386", "身腔調別": "四縣", "腔調編號": "01", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/07", "備註": "合格證書已驗訖"}, {"id": 12, "申請機關單位": "新竹縣關西鎮公所", "職稱": "自由業", "人員區分": "民眾", "姓名": "林玉珠", "身分證字號": "K201065132", "身腔調別": "海陸", "腔調編號": "02", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/03", "備註": "撥入農會帳戶"}, {"id": 13, "申請機關單位": "國立苗栗高級中學", "職稱": "學生", "人員區分": "學生", "姓名": "黃瑞祥", "身分證字號": "J180132671", "身腔調別": "四縣", "腔調編號": "01", "級別": "初級", "級別編號": "02", "獎勵金額": 2000, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/03", "備註": "符合資格，核撥獎勵金"}, {"id": 14, "申請機關單位": "苗栗縣銅鑼鄉公所", "職稱": "課員", "人員區分": "公教人員", "姓名": "鄒玉珠", "身分證字號": "H287234302", "身腔調別": "海陸", "腔調編號": "02", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/07", "備註": "符合資格，核撥獎勵金"}, {"id": 15, "申請機關單位": "新竹縣竹北市公所", "職稱": "自由業", "人員區分": "民眾", "姓名": "溫淑芬", "身分證字號": "J221145685", "身腔調別": "四縣", "腔調編號": "01", "級別": "中級", "級別編號": "03", "獎勵金額": 2800, "預算年度": "112", "認證年度": "112", "登載日期": "2023/12/20", "測驗日期": "2023/10/14", "備註": "撥入郵局帳戶"}, {"id": 16, "申請機關單位": "新竹縣立自強國民中學", "職稱": "學生", "人員區分": "學生", "姓名": "邱俊傑", "身分證字號": "K136193996", "身腔調別": "海陸", "腔調編號": "02", "級別": "初級", "級別編號": "02", "獎勵金額": 2000, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": "學生證影本已核驗"}, {"id": 17, "申請機關單位": "國立陽明交通大學", "職稱": "學生", "人員區分": "學生", "姓名": "葉國華", "身分證字號": "J147510797", "身腔調別": "詔安", "腔調編號": "05", "級別": "基礎級", "級別編號": "01", "獎勵金額": 1000, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/03", "備註": "撥入郵局帳戶"}, {"id": 18, "申請機關單位": "新竹縣立博愛國民中學", "職稱": "學生", "人員區分": "學生", "姓名": "廖彥廷", "身分證字號": "J184980842", "身腔調別": "饒平", "腔調編號": "04", "級別": "基礎級", "級別編號": "01", "獎勵金額": 1000, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/02", "備註": "學生證影本已核驗"}, {"id": 19, "申請機關單位": "新竹縣政府教育局", "職稱": "課員", "人員區分": "公教人員", "姓名": "涂柏翰", "身分證字號": "H148740163", "身腔調別": "四縣", "腔調編號": "01", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "114", "認證年度": "114", "登載日期": "2025/11/17", "測驗日期": "2025/09/06", "備註": "符合獎勵要點核發"}, {"id": 20, "申請機關單位": "新竹縣峨眉鄉公所", "職稱": "無", "人員區分": "民眾", "姓名": "吳雅婷", "身分證字號": "J228059824", "身腔調別": "四縣", "腔調編號": "01", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "114", "認證年度": "114", "登載日期": "2025/11/17", "測驗日期": "2025/09/06", "備註": "初次報考通過"}, {"id": 21, "申請機關單位": "新竹縣政府客家事務局", "職稱": "書記", "人員區分": "公教人員", "姓名": "古冠宇", "身分證字號": "K186923220", "身腔調別": "海陸", "腔調編號": "02", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "114", "認證年度": "114", "登載日期": "2025/11/17", "測驗日期": "2025/09/06", "備註": "檢附存摺與證書影本"}, {"id": 22, "申請機關單位": "新竹縣立大同國民小學", "職稱": "校長", "人員區分": "公教人員", "姓名": "陳志明", "身分證字號": "T133754332", "身腔調別": "四縣", "腔調編號": "01", "級別": "中高級", "級別編號": "04", "獎勵金額": 3800, "預算年度": "114", "認證年度": "114", "登載日期": "2025/05/22", "測驗日期": "2025/03/15", "備註": "初次報考通過"}, {"id": 23, "申請機關單位": "新竹縣竹北市公所", "職稱": "退休", "人員區分": "民眾", "姓名": "古宜萱", "身分證字號": "J201429402", "身腔調別": "四縣", "腔調編號": "01", "級別": "中級", "級別編號": "03", "獎勵金額": 2800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/12/16", "測驗日期": "2024/10/05", "備註": "同年度跨腔調報考通過"}, {"id": 24, "申請機關單位": "國立竹東高級中學", "職稱": "學生", "人員區分": "學生", "姓名": "葉志明", "身分證字號": "H108835610", "身腔調別": "海陸", "腔調編號": "02", "級別": "中級", "級別編號": "03", "獎勵金額": 3000, "預算年度": "112", "認證年度": "112", "登載日期": "2023/05/25", "測驗日期": "2023/03/18", "備註": ""}, {"id": 25, "申請機關單位": "新竹縣立竹東國民中學", "職稱": "教師", "人員區分": "公教人員", "姓名": "鍾志偉", "身分證字號": "J122334451", "身腔調別": "四縣", "腔調編號": "01", "級別": "高級", "級別編號": "05", "獎勵金額": 10000, "預算年度": "112", "認證年度": "112", "登載日期": "2023/12/20", "測驗日期": "2023/10/14", "備註": "符合獎勵要點核發"}, {"id": 26, "申請機關單位": "新竹縣橫山鄉公所", "職稱": "無", "人員區分": "民眾", "姓名": "鄒宜萱", "身分證字號": "J266299466", "身腔調別": "四縣", "腔調編號": "01", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": "符合獎勵要點核發"}, {"id": 27, "申請機關單位": "桃園市楊梅區公所", "職稱": "自由業", "人員區分": "民眾", "姓名": "李育德", "身分證字號": "O121489514", "身腔調別": "海陸", "腔調編號": "02", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/02", "備註": "符合資格，核撥獎勵金"}, {"id": 28, "申請機關單位": "新竹縣立竹東國民中學", "職稱": "教師", "人員區分": "公教人員", "姓名": "楊美蘭", "身分證字號": "J269367630", "身腔調別": "海陸", "腔調編號": "02", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": "符合資格，核撥獎勵金"}, {"id": 29, "申請機關單位": "新竹縣峨眉鄉公所", "職稱": "工", "人員區分": "民眾", "姓名": "黃宇軒", "身分證字號": "O188957988", "身腔調別": "四縣", "腔調編號": "01", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": "檢附存摺與證書影本"}, {"id": 30, "申請機關單位": "國立竹東高級中學", "職稱": "學生", "人員區分": "學生", "姓名": "李芸熙", "身分證字號": "H247143457", "身腔調別": "饒平", "腔調編號": "04", "級別": "基礎級", "級別編號": "01", "獎勵金額": 1000, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/03", "備註": "撥入郵局帳戶"}, {"id": 31, "申請機關單位": "新竹縣立竹東國民中學", "職稱": "主任", "人員區分": "公教人員", "姓名": "涂宜萱", "身分證字號": "K203669094", "身腔調別": "四縣", "腔調編號": "01", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": ""}, {"id": 32, "申請機關單位": "新竹縣立新埔國民中學", "職稱": "學生", "人員區分": "學生", "姓名": "張宗翰", "身分證字號": "J170656271", "身腔調別": "詔安", "腔調編號": "05", "級別": "初級", "級別編號": "02", "獎勵金額": 2000, "預算年度": "114", "認證年度": "114", "登載日期": "2025/11/17", "測驗日期": "2025/09/06", "備註": "合格證書已驗訖"}, {"id": 33, "申請機關單位": "苗栗縣政府文化觀光局", "職稱": "技佐", "人員區分": "公教人員", "姓名": "邱美英", "身分證字號": "J253755642", "身腔調別": "大埔", "腔調編號": "03", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/07", "備註": "初次報考通過"}, {"id": 34, "申請機關單位": "新竹縣政府民政處", "職稱": "約僱人員", "人員區分": "公教人員", "姓名": "謝志明", "身分證字號": "O133092325", "身腔調別": "饒平", "腔調編號": "04", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/03", "備註": "撥入郵局帳戶"}, {"id": 35, "申請機關單位": "國立竹東高級中學", "職稱": "學生", "人員區分": "學生", "姓名": "范姜玉珠", "身分證字號": "H223344550", "身腔調別": "海陸", "腔調編號": "02", "級別": "中高級", "級別編號": "04", "獎勵金額": 4000, "預算年度": "112", "認證年度": "112", "登載日期": "2023/12/20", "測驗日期": "2023/10/14", "備註": "學生證影本已核驗"}, {"id": 36, "申請機關單位": "苗栗縣頭份市公所", "職稱": "自由業", "人員區分": "民眾", "姓名": "邱彥廷", "身分證字號": "J104966311", "身腔調別": "四縣", "腔調編號": "01", "級別": "中級", "級別編號": "03", "獎勵金額": 2800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/12/16", "測驗日期": "2024/10/05", "備註": ""}, {"id": 37, "申請機關單位": "苗栗縣立頭份國民中學", "職稱": "學生", "人員區分": "學生", "姓名": "吳玉珠", "身分證字號": "H218506717", "身腔調別": "詔安", "腔調編號": "05", "級別": "初級", "級別編號": "02", "獎勵金額": 2000, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/07", "備註": "學生證影本已核驗"}, {"id": 38, "申請機關單位": "新竹縣芎林鄉公所", "職稱": "服務業", "人員區分": "民眾", "姓名": "楊宜萱", "身分證字號": "O276945318", "身腔調別": "四縣", "腔調編號": "01", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": "初次報考通過"}, {"id": 39, "申請機關單位": "新竹縣新埔鎮公所", "職稱": "辦事員", "人員區分": "公教人員", "姓名": "邱芸熙", "身分證字號": "J245494809", "身腔調別": "四縣", "腔調編號": "01", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/07", "備註": "符合獎勵要點核發"}, {"id": 40, "申請機關單位": "新竹縣橫山鄉公所", "職稱": "工", "人員區分": "民眾", "姓名": "黃雅婷", "身分證字號": "J236349579", "身腔調別": "四縣", "腔調編號": "01", "級別": "高級", "級別編號": "05", "獎勵金額": 10000, "預算年度": "113", "認證年度": "113", "登載日期": "2024/12/16", "測驗日期": "2024/10/05", "備註": "符合獎勵要點核發"}, {"id": 41, "申請機關單位": "國立陽明交通大學", "職稱": "幹事", "人員區分": "公教人員", "姓名": "徐欣怡", "身分證字號": "H251823379", "身腔調別": "海陸", "腔調編號": "02", "級別": "高級", "級別編號": "05", "獎勵金額": 10000, "預算年度": "113", "認證年度": "113", "登載日期": "2024/12/16", "測驗日期": "2024/10/05", "備註": "撥入農會帳戶"}, {"id": 42, "申請機關單位": "新竹縣竹東鎮公所", "職稱": "辦事員", "人員區分": "公教人員", "姓名": "彭家豪", "身分證字號": "J120034565", "身腔調別": "海陸", "腔調編號": "02", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/07", "備註": "符合資格，核撥獎勵金"}, {"id": 43, "申請機關單位": "新竹縣竹北市公所", "職稱": "無", "人員區分": "民眾", "姓名": "鍾映潔", "身分證字號": "K240084279", "身腔調別": "海陸", "腔調編號": "02", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/07", "備註": "符合資格，核撥獎勵金"}, {"id": 44, "申請機關單位": "新竹縣立二重國民小學", "職稱": "教師", "人員區分": "公教人員", "姓名": "范姜佩珊", "身分證字號": "K219022945", "身腔調別": "海陸", "腔調編號": "02", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/07", "備註": ""}, {"id": 45, "申請機關單位": "苗栗縣苗栗市公所", "職稱": "自由業", "人員區分": "民眾", "姓名": "鄒靜宜", "身分證字號": "F249909139", "身腔調別": "四縣", "腔調編號": "01", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/02", "備註": "撥入郵局帳戶"}, {"id": 46, "申請機關單位": "桃園市平鎮區公所", "職稱": "約僱人員", "人員區分": "公教人員", "姓名": "楊芸熙", "身分證字號": "J234471345", "身腔調別": "海陸", "腔調編號": "02", "級別": "中高級", "級別編號": "04", "獎勵金額": 3800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/12/16", "測驗日期": "2024/10/05", "備註": ""}, {"id": 47, "申請機關單位": "新竹縣橫山鄉公所", "職稱": "技佐", "人員區分": "公教人員", "姓名": "溫佩珊", "身分證字號": "J249947178", "身腔調別": "海陸", "腔調編號": "02", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/02", "備註": "同年度跨腔調報考通過"}, {"id": 48, "申請機關單位": "國立苗栗高級中學", "職稱": "學生", "人員區分": "學生", "姓名": "鍾佩珊", "身分證字號": "J299049029", "身腔調別": "海陸", "腔調編號": "02", "級別": "初級", "級別編號": "02", "獎勵金額": 2000, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/03", "備註": ""}, {"id": 49, "申請機關單位": "國立中央大學", "職稱": "學生", "人員區分": "學生", "姓名": "廖玉珠", "身分證字號": "J212567468", "身腔調別": "四縣", "腔調編號": "01", "級別": "基礎級", "級別編號": "01", "獎勵金額": 1000, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/02", "備註": "同年度跨腔調報考通過"}, {"id": 50, "申請機關單位": "新竹縣政府教育局", "職稱": "辦事員", "人員區分": "公教人員", "姓名": "彭家豪", "身分證字號": "J120034565", "身腔調別": "海陸", "腔調編號": "02", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/25", "測驗日期": "2024/09/07", "備註": "申請獎勵金"}, {"id": 51, "申請機關單位": "新竹縣立自強國民中學", "職稱": "學生", "人員區分": "學生", "姓名": "古瑞祥", "身分證字號": "K103859774", "身腔調別": "四縣", "腔調編號": "01", "級別": "初級", "級別編號": "02", "獎勵金額": 2000, "預算年度": "114", "認證年度": "114", "登載日期": "2025/11/17", "測驗日期": "2025/09/06", "備註": "學生證影本已核驗"}, {"id": 52, "申請機關單位": "新竹縣立新埔國民中學", "職稱": "學生", "人員區分": "學生", "姓名": "邱彥廷", "身分證字號": "K186131713", "身腔調別": "海陸", "腔調編號": "02", "級別": "中級", "級別編號": "03", "獎勵金額": 3000, "預算年度": "113", "認證年度": "113", "登載日期": "2024/05/20", "測驗日期": "2024/03/16", "備註": "同年度跨腔調報考通過"}, {"id": 53, "申請機關單位": "國立竹東高級中學", "職稱": "學生", "人員區分": "學生", "姓名": "黃瑞祥", "身分證字號": "J139821469", "身腔調別": "饒平", "腔調編號": "04", "級別": "初級", "級別編號": "02", "獎勵金額": 2000, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": "檢附存摺與證書影本"}, {"id": 54, "申請機關單位": "桃園市楊梅區公所", "職稱": "自由業", "人員區分": "民眾", "姓名": "溫詠婕", "身分證字號": "K255886758", "身腔調別": "詔安", "腔調編號": "05", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/03", "備註": "符合資格，核撥獎勵金"}, {"id": 55, "申請機關單位": "苗栗縣頭份市公所", "職稱": "辦事員", "人員區分": "公教人員", "姓名": "陳慧君", "身分證字號": "F227028957", "身腔調別": "海陸", "腔調編號": "02", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": ""}, {"id": 56, "申請機關單位": "國立中央大學", "職稱": "學生", "人員區分": "學生", "姓名": "張承翰", "身分證字號": "J161586579", "身腔調別": "四縣", "腔調編號": "01", "級別": "基礎級", "級別編號": "01", "獎勵金額": 1000, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": "撥入農會帳戶"}, {"id": 57, "申請機關單位": "新竹縣芎林鄉公所", "職稱": "自營商", "人員區分": "民眾", "姓名": "謝志偉", "身分證字號": "T172400506", "身腔調別": "四縣", "腔調編號": "01", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/07", "備註": "撥入郵局帳戶"}, {"id": 58, "申請機關單位": "苗栗縣頭份市公所", "職稱": "技佐", "人員區分": "公教人員", "姓名": "楊詩涵", "身分證字號": "J292374743", "身腔調別": "海陸", "腔調編號": "02", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": ""}, {"id": 59, "申請機關單位": "新竹縣立北埔國民小學", "職稱": "主任", "人員區分": "公教人員", "姓名": "葉詠婕", "身分證字號": "O236713690", "身腔調別": "四縣", "腔調編號": "01", "級別": "中級", "級別編號": "03", "獎勵金額": 2800, "預算年度": "112", "認證年度": "112", "登載日期": "2023/12/20", "測驗日期": "2023/10/14", "備註": ""}, {"id": 60, "申請機關單位": "新竹縣竹北市公所", "職稱": "自由業", "人員區分": "民眾", "姓名": "溫淑芬", "身分證字號": "J221145685", "身腔調別": "四縣", "腔調編號": "01", "級別": "中級", "級別編號": "03", "獎勵金額": 2800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/12/16", "測驗日期": "2024/10/05", "備註": "符合資格，核撥獎勵金"}, {"id": 61, "申請機關單位": "新竹縣立新埔國民小學", "職稱": "學生", "人員區分": "學生", "姓名": "楊展鵬", "身分證字號": "K143953395", "身腔調別": "海陸", "腔調編號": "02", "級別": "中級", "級別編號": "03", "獎勵金額": 3000, "預算年度": "113", "認證年度": "113", "登載日期": "2024/12/16", "測驗日期": "2024/10/05", "備註": "學生證影本已核驗"}, {"id": 62, "申請機關單位": "新竹縣關西鎮公所", "職稱": "無", "人員區分": "民眾", "姓名": "鄒宏銘", "身分證字號": "J152145622", "身腔調別": "海陸", "腔調編號": "02", "級別": "中高級", "級別編號": "04", "獎勵金額": 3800, "預算年度": "112", "認證年度": "112", "登載日期": "2023/05/25", "測驗日期": "2023/03/18", "備註": "撥入郵局帳戶"}, {"id": 63, "申請機關單位": "國立關西高級中學", "職稱": "教師", "人員區分": "公教人員", "姓名": "鄒琬婷", "身分證字號": "T217123688", "身腔調別": "四縣", "腔調編號": "01", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/03", "備註": ""}, {"id": 64, "申請機關單位": "苗栗縣苗栗市公所", "職稱": "服務業", "人員區分": "民眾", "姓名": "范姜詩涵", "身分證字號": "J209859313", "身腔調別": "饒平", "腔調編號": "04", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/07", "備註": "符合資格，核撥獎勵金"}, {"id": 65, "申請機關單位": "國立陽明交通大學", "職稱": "學生", "人員區分": "學生", "姓名": "張欣怡", "身分證字號": "J282675868", "身腔調別": "海陸", "腔調編號": "02", "級別": "基礎級", "級別編號": "01", "獎勵金額": 1000, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/07", "備註": "符合獎勵要點核發"}, {"id": 66, "申請機關單位": "國立竹北高級中學", "職稱": "學生", "人員區分": "學生", "姓名": "彭映潔", "身分證字號": "K277351585", "身腔調別": "四縣", "腔調編號": "01", "級別": "初級", "級別編號": "02", "獎勵金額": 2000, "預算年度": "114", "認證年度": "114", "登載日期": "2025/11/17", "測驗日期": "2025/09/06", "備註": "合格證書已驗訖"}, {"id": 67, "申請機關單位": "新竹縣關西鎮公所", "職稱": "自由業", "人員區分": "民眾", "姓名": "彭威廷", "身分證字號": "J129318393", "身腔調別": "四縣", "腔調編號": "01", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "114", "認證年度": "114", "登載日期": "2025/11/17", "測驗日期": "2025/09/06", "備註": "檢附存摺與證書影本"}, {"id": 68, "申請機關單位": "國立陽明交通大學", "職稱": "學生", "人員區分": "學生", "姓名": "溫瑞祥", "身分證字號": "J121020538", "身腔調別": "四縣", "腔調編號": "01", "級別": "基礎級", "級別編號": "01", "獎勵金額": 1000, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/03", "備註": "學生證影本已核驗"}, {"id": 69, "申請機關單位": "新竹縣政府客家事務局", "職稱": "課員", "人員區分": "公教人員", "姓名": "廖采潔", "身分證字號": "K278390844", "身腔調別": "詔安", "腔調編號": "05", "級別": "中級", "級別編號": "03", "獎勵金額": 2800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/12/16", "測驗日期": "2024/10/05", "備註": "符合獎勵要點核發"}, {"id": 70, "申請機關單位": "國立竹東高級中學", "職稱": "學生", "人員區分": "學生", "姓名": "范佩珊", "身分證字號": "J221249982", "身腔調別": "四縣", "腔調編號": "01", "級別": "初級", "級別編號": "02", "獎勵金額": 2000, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/03", "備註": "合格證書已驗訖"}, {"id": 71, "申請機關單位": "高雄市美濃區公所", "職稱": "技佐", "人員區分": "公教人員", "姓名": "林宏銘", "身分證字號": "T165766151", "身腔調別": "四縣", "腔調編號": "01", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "114", "認證年度": "114", "登載日期": "2025/11/17", "測驗日期": "2025/09/06", "備註": "合格證書已驗訖"}, {"id": 72, "申請機關單位": "新竹縣竹東鎮公所", "職稱": "教師", "人員區分": "公教人員", "姓名": "鍾志偉", "身分證字號": "J122334451", "身腔調別": "四縣", "腔調編號": "01", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/07", "備註": "合格證書已驗訖"}, {"id": 73, "申請機關單位": "國立竹東高級中學", "職稱": "學生", "人員區分": "學生", "姓名": "林冠宇", "身分證字號": "H152809880", "身腔調別": "海陸", "腔調編號": "02", "級別": "初級", "級別編號": "02", "獎勵金額": 2000, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": "符合資格，核撥獎勵金"}, {"id": 74, "申請機關單位": "新竹縣竹北市公所", "職稱": "家管", "人員區分": "民眾", "姓名": "范姜靜宜", "身分證字號": "K227315851", "身腔調別": "海陸", "腔調編號": "02", "級別": "中級", "級別編號": "03", "獎勵金額": 2800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/12/16", "測驗日期": "2024/10/05", "備註": ""}, {"id": 75, "申請機關單位": "國立關西高級中學", "職稱": "學生", "人員區分": "學生", "姓名": "鍾佳玲", "身分證字號": "J245502299", "身腔調別": "四縣", "腔調編號": "01", "級別": "中級", "級別編號": "03", "獎勵金額": 3000, "預算年度": "114", "認證年度": "114", "登載日期": "2025/12/15", "測驗日期": "2025/10/04", "備註": "學生證影本已核驗"}, {"id": 76, "申請機關單位": "苗栗縣南庄鄉公所", "職稱": "無", "人員區分": "民眾", "姓名": "邱敏捷", "身分證字號": "J259910227", "身腔調別": "海陸", "腔調編號": "02", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": ""}, {"id": 77, "申請機關單位": "苗栗縣苗栗市公所", "職稱": "家管", "人員區分": "民眾", "姓名": "羅美蘭", "身分證字號": "K256149781", "身腔調別": "四縣", "腔調編號": "01", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/07", "備註": "撥入農會帳戶"}, {"id": 78, "申請機關單位": "新竹縣立二重國民小學", "職稱": "幹事", "人員區分": "公教人員", "姓名": "溫榮基", "身分證字號": "J151076226", "身腔調別": "海陸", "腔調編號": "02", "級別": "中級", "級別編號": "03", "獎勵金額": 2800, "預算年度": "112", "認證年度": "112", "登載日期": "2023/05/25", "測驗日期": "2023/03/18", "備註": "符合資格，核撥獎勵金"}, {"id": 79, "申請機關單位": "新竹縣北埔鄉公所", "職稱": "無", "人員區分": "民眾", "姓名": "范秀英", "身分證字號": "K296641602", "身腔調別": "大埔", "腔調編號": "03", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": "合格證書已驗訖"}, {"id": 80, "申請機關單位": "國立竹東高級中學", "職稱": "學生", "人員區分": "學生", "姓名": "范姜玉珠", "身分證字號": "H223344550", "身腔調別": "海陸", "腔調編號": "02", "級別": "基礎級", "級別編號": "01", "獎勵金額": 1000, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/07", "備註": "學生證影本已核驗"}, {"id": 81, "申請機關單位": "苗栗縣南庄鄉公所", "職稱": "無", "人員區分": "民眾", "姓名": "徐仕榮", "身分證字號": "K181645356", "身腔調別": "四縣", "腔調編號": "01", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/07", "備註": "初次報考通過"}, {"id": 82, "申請機關單位": "新竹縣湖口鄉公所", "職稱": "服務業", "人員區分": "民眾", "姓名": "徐冠宇", "身分證字號": "J132921279", "身腔調別": "海陸", "腔調編號": "02", "級別": "中高級", "級別編號": "04", "獎勵金額": 3800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/05/20", "測驗日期": "2024/03/16", "備註": ""}, {"id": 83, "申請機關單位": "苗栗縣立公館國民中學", "職稱": "教師", "人員區分": "公教人員", "姓名": "范芸熙", "身分證字號": "K244905813", "身腔調別": "四縣", "腔調編號": "01", "級別": "中級", "級別編號": "03", "獎勵金額": 2800, "預算年度": "112", "認證年度": "112", "登載日期": "2023/12/20", "測驗日期": "2023/10/14", "備註": ""}, {"id": 84, "申請機關單位": "新竹縣橫山鄉公所", "職稱": "無", "人員區分": "民眾", "姓名": "黃靜宜", "身分證字號": "K207935973", "身腔調別": "詔安", "腔調編號": "05", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": "合格證書已驗訖"}, {"id": 85, "申請機關單位": "桃園市平鎮區公所", "職稱": "家管", "人員區分": "民眾", "姓名": "彭宗翰", "身分證字號": "H178892554", "身腔調別": "四縣", "腔調編號": "01", "級別": "中級", "級別編號": "03", "獎勵金額": 2800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/12/16", "測驗日期": "2024/10/05", "備註": ""}, {"id": 86, "申請機關單位": "苗栗縣頭份市公所", "職稱": "無", "人員區分": "民眾", "姓名": "涂冠宇", "身分證字號": "K164492511", "身腔調別": "饒平", "腔調編號": "04", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": "撥入郵局帳戶"}, {"id": 87, "申請機關單位": "新竹縣竹東鎮公所", "職稱": "自營商", "人員區分": "民眾", "姓名": "鄒瑞祥", "身分證字號": "K152816850", "身腔調別": "四縣", "腔調編號": "01", "級別": "高級", "級別編號": "05", "獎勵金額": 10000, "預算年度": "112", "認證年度": "112", "登載日期": "2023/12/20", "測驗日期": "2023/10/14", "備註": "撥入農會帳戶"}, {"id": 88, "申請機關單位": "苗栗縣政府文化觀光局", "職稱": "課員", "人員區分": "公教人員", "姓名": "羅仕榮", "身分證字號": "K123456706", "身腔調別": "四縣", "腔調編號": "01", "級別": "初級", "級別編號": "02", "獎勵金額": 2000, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/07", "備註": "符合資格，核撥獎勵金"}, {"id": 89, "申請機關單位": "國立關西高級中學", "職稱": "代理教師", "人員區分": "公教人員", "姓名": "溫俊傑", "身分證字號": "J118880593", "身腔調別": "四縣", "腔調編號": "01", "級別": "中級", "級別編號": "03", "獎勵金額": 2800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/12/16", "測驗日期": "2024/10/05", "備註": "符合獎勵要點核發"}, {"id": 90, "申請機關單位": "國立苗栗高級中學", "職稱": "代理教師", "人員區分": "公教人員", "姓名": "古琬婷", "身分證字號": "J279473832", "身腔調別": "四縣", "腔調編號": "01", "級別": "中高級", "級別編號": "04", "獎勵金額": 3800, "預算年度": "114", "認證年度": "114", "登載日期": "2025/05/22", "測驗日期": "2025/03/15", "備註": "檢附存摺與證書影本"}, {"id": 91, "申請機關單位": "國立聯合大學", "職稱": "學生", "人員區分": "學生", "姓名": "邱淑芬", "身分證字號": "O224075818", "身腔調別": "大埔", "腔調編號": "03", "級別": "初級", "級別編號": "02", "獎勵金額": 2000, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": "符合獎勵要點核發"}, {"id": 92, "申請機關單位": "新竹縣立二重國民中學", "職稱": "主任", "人員區分": "公教人員", "姓名": "范雅雯", "身分證字號": "O250606852", "身腔調別": "四縣", "腔調編號": "01", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/03", "備註": "撥入郵局帳戶"}, {"id": 93, "申請機關單位": "新竹縣芎林鄉公所", "職稱": "無", "人員區分": "民眾", "姓名": "邱冠宇", "身分證字號": "J199999999", "身腔調別": "海陸", "腔調編號": "02", "級別": "中級", "級別編號": "03", "獎勵金額": 2800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/12/16", "測驗日期": "2024/10/05", "備註": "檢附存摺與證書影本"}, {"id": 94, "申請機關單位": "新竹縣立新埔國民中學", "職稱": "幹事", "人員區分": "公教人員", "姓名": "張映潔", "身分證字號": "O277901043", "身腔調別": "饒平", "腔調編號": "04", "級別": "初級", "級別編號": "02", "獎勵金額": 1800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": "撥入農會帳戶"}, {"id": 95, "申請機關單位": "國立聯合大學", "職稱": "幹事", "人員區分": "公教人員", "姓名": "徐仕榮", "身分證字號": "H197117987", "身腔調別": "四縣", "腔調編號": "01", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": "撥入農會帳戶"}, {"id": 96, "申請機關單位": "新竹縣竹東鎮公所", "職稱": "退休", "人員區分": "民眾", "姓名": "古銘偉", "身分證字號": "J151888888", "身腔調別": "大埔", "腔調編號": "03", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "112", "認證年度": "112", "登載日期": "2023/11/15", "測驗日期": "2023/09/03", "備註": "檢附存摺與證書影本"}, {"id": 97, "申請機關單位": "國立竹東高級中學", "職稱": "學生", "人員區分": "學生", "姓名": "范敏捷", "身分證字號": "J219520589", "身腔調別": "大埔", "腔調編號": "03", "級別": "基礎級", "級別編號": "01", "獎勵金額": 1000, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": "符合獎勵要點核發"}, {"id": 98, "申請機關單位": "新竹縣新埔鎮公所", "職稱": "家管", "人員區分": "民眾", "姓名": "葉佩珊", "身分證字號": "J224466887", "身腔調別": "饒平", "腔調編號": "04", "級別": "中級", "級別編號": "03", "獎勵金額": 2800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/08/15", "測驗日期": "2024/10/05", "備註": "初次報考通過"}, {"id": 99, "申請機關單位": "國立中央大學", "職稱": "學生", "人員區分": "學生", "姓名": "黃志明", "身分證字號": "J103054867", "身腔調別": "海陸", "腔調編號": "02", "級別": "基礎級", "級別編號": "01", "獎勵金額": 1000, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": "初次報考通過"}, {"id": 100, "申請機關單位": "新竹縣湖口鄉公所", "職稱": "約聘人員", "人員區分": "公教人員", "姓名": "葉欣怡", "身分證字號": "O266765273", "身腔調別": "四縣", "腔調編號": "01", "級別": "基礎級", "級別編號": "01", "獎勵金額": 800, "預算年度": "113", "認證年度": "113", "登載日期": "2024/11/18", "測驗日期": "2024/09/08", "備註": ""}]
   </script>
 
   <script>
-    const {{ createApp, ref, computed, onMounted }} = Vue;
+    const { createApp, ref, computed, onMounted } = Vue;
 
-    createApp({{
-      setup() {{
+    createApp({
+      setup() {
         // 預設資料
         const defaultRaw = JSON.parse(document.getElementById('default-data').textContent);
         const records = ref([]);
-        const summary = ref({{
+        const summary = ref({
           total_records: 0,
           normal_records: 0,
           total_issues: 0,
@@ -979,7 +936,7 @@ def build():
           amount_error_records: 0,
           id_error_records: 0,
           date_error_records: 0
-        }});
+        });
 
         // 搜尋與篩選狀態
         const searchKeyword = ref('');
@@ -1007,77 +964,77 @@ def build():
 
         // Toast 訊息
         const toasts = ref([]);
-        function showToast(message, type = 'success') {{
+        function showToast(message, type = 'success') {
           const id = Date.now();
-          toasts.value.push({{ id, message, type }});
-          setTimeout(() => {{
+          toasts.value.push({ id, message, type });
+          setTimeout(() => {
             toasts.value = toasts.value.filter(t => t.id !== id);
-          }}, 3500);
-        }}
+          }, 3500);
+        }
 
         // 級別階層權重
-        const LEVEL_RANK = {{
+        const LEVEL_RANK = {
           '基礎級': 1, '初級': 2, '中級': 3, '中高級': 4, '高級': 5
-        }};
+        };
 
         // 標準獎勵金對照
-        const REWARD_TABLE = {{
-          '學生': {{ '基礎級': 1000, '初級': 2000, '中級': 3000, '中高級': 4000, '高級': 10000 }},
-          '公教人員': {{ '基礎級': 800, '初級': 1800, '中級': 2800, '中高級': 3800, '高級': 10000 }},
-          '民眾': {{ '基礎級': 800, '初級': 1800, '中級': 2800, '中高級': 3800, '高級': 10000 }},
-        }};
+        const REWARD_TABLE = {
+          '學生': { '基礎級': 1000, '初級': 2000, '中級': 3000, '中高級': 4000, '高級': 10000 },
+          '公教人員': { '基礎級': 800, '初級': 1800, '中級': 2800, '中高級': 3800, '高級': 10000 },
+          '民眾': { '基礎級': 800, '初級': 1800, '中級': 2800, '中高級': 3800, '高級': 10000 },
+        };
 
-        const DIALECT_CODE_MAP = {{
+        const DIALECT_CODE_MAP = {
           '四縣': '01', '海陸': '02', '大埔': '03', '饒平': '04', '詔安': '05'
-        }};
-        const LEVEL_CODE_MAP = {{
+        };
+        const LEVEL_CODE_MAP = {
           '基礎級': '01', '初級': '02', '中級': '03', '中高級': '04', '高級': '05'
-        }};
+        };
 
-        function getStandardReward(category, level) {{
+        function getStandardReward(category, level) {
           const cat = category || '民眾';
           const lvl = level || '初級';
           return REWARD_TABLE[cat]?.[lvl] || 0;
-        }}
+        }
 
         // 身分證字號檢核
-        function isIdValid(idStr) {{
+        function isIdValid(idStr) {
           if (!idStr || typeof idStr !== 'string') return false;
           const clean = idStr.trim().toUpperCase();
-          if (!/^[A-Z][1289]\d{{8}}$/.test(clean)) return false;
-          const letterMap = {{
+          if (!/^[A-Z][1289]\d{8}$/.test(clean)) return false;
+          const letterMap = {
             'A': 10, 'B': 11, 'C': 12, 'D': 13, 'E': 14, 'F': 15, 'G': 16, 'H': 17,
             'I': 34, 'J': 18, 'K': 19, 'L': 20, 'M': 21, 'N': 22, 'O': 35, 'P': 23,
             'Q': 24, 'R': 25, 'S': 26, 'T': 27, 'U': 28, 'V': 29, 'W': 32, 'X': 30,
             'Y': 31, 'Z': 33
-          }};
+          };
           const n = letterMap[clean[0]];
           const n1 = Math.floor(n / 10);
           const n2 = n % 10;
           const digits = clean.slice(1).split('').map(Number);
           const weights = [8, 7, 6, 5, 4, 3, 2, 1];
           let sum = n1 * 1 + n2 * 9;
-          for (let i = 0; i < 8; i++) {{
+          for (let i = 0; i < 8; i++) {
             sum += digits[i] * weights[i];
-          }}
+          }
           const checkDigit = (10 - (sum % 10)) % 10;
           return checkDigit === digits[8];
-        }}
+        }
 
-        function parseDate(dateStr) {{
+        function parseDate(dateStr) {
           if (!dateStr) return null;
           const clean = String(dateStr).trim().replace(/-/g, '/');
           const parts = clean.split('/');
-          if (parts.length >= 3) {{
+          if (parts.length >= 3) {
             return new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
-          }}
+          }
           return null;
-        }}
+        }
 
         // 純 JavaScript 稽核分析引擎
-        function performAudit(list) {{
-          for (const rec of list) {{
-            rec.audit = {{
+        function performAudit(list) {
+          for (const rec of list) {
+            rec.audit = {
               status: 'normal',
               has_issues: false,
               is_duplicate: false,
@@ -1086,7 +1043,7 @@ def build():
               is_id_error: false,
               is_date_error: false,
               issues: []
-            }};
+            };
 
             // 1. 單筆獨立驗證
             const idCard = String(rec['身分證字號'] || '').trim();
@@ -1096,58 +1053,58 @@ def build():
             const examDate = String(rec['測驗日期'] || '').trim();
             const logDate = String(rec['登載日期'] || '').trim();
 
-            if (!isIdValid(idCard)) {{
+            if (!isIdValid(idCard)) {
               rec.audit.is_id_error = true;
-              rec.audit.issues.push({{
+              rec.audit.issues.push({
                 type: 'id_card',
                 severity: 'error',
                 title: '身分證號檢核異常',
-                message: `身分證字號 [${{idCard}}] 不符合中華民國檢核碼演算規則。`,
+                message: `身分證字號 [${idCard}] 不符合中華民國檢核碼演算規則。`,
                 related_ids: []
-              }});
-            }}
+              });
+            }
 
             const expectedReward = getStandardReward(category, level);
-            if (expectedReward > 0 && reward !== expectedReward) {{
+            if (expectedReward > 0 && reward !== expectedReward) {
               rec.audit.is_amount_error = true;
-              rec.audit.issues.push({{
+              rec.audit.issues.push({
                 type: 'amount',
                 severity: 'warning',
                 title: '獎勵金額不符標準',
-                message: `身分 [${{category}}] 報考 [${{level}}] 標準獎勵金應為 NT$${{expectedReward.toLocaleString()}}，實際填報為 NT$${{reward.toLocaleString()}}。`,
+                message: `身分 [${category}] 報考 [${level}] 標準獎勵金應為 NT$${expectedReward.toLocaleString()}，實際填報為 NT$${reward.toLocaleString()}。`,
                 related_ids: []
-              }});
-            }}
+              });
+            }
 
             const edt = parseDate(examDate);
             const ldt = parseDate(logDate);
-            if (edt && ldt && ldt < edt) {{
+            if (edt && ldt && ldt < edt) {
               rec.audit.is_date_error = true;
-              rec.audit.issues.push({{
+              rec.audit.issues.push({
                 type: 'date_logic',
                 severity: 'error',
                 title: '時序邏輯異常',
-                message: `登載日期 (${{logDate}}) 早於測驗日期 (${{examDate}})，不合常理。`,
+                message: `登載日期 (${logDate}) 早於測驗日期 (${examDate})，不合常理。`,
                 related_ids: []
-              }});
-            }}
-          }}
+              });
+            }
+          }
 
           // 2. 跨案件稽核 (依身分證字號分組)
-          const groups = {{}};
-          for (const rec of list) {{
+          const groups = {};
+          for (const rec of list) {
             const id = String(rec['身分證字號'] || '').trim().toUpperCase();
             if (!id) continue;
             if (!groups[id]) groups[id] = [];
             groups[id].push(rec);
-          }}
+          }
 
-          for (const [id, grp] of Object.entries(groups)) {{
+          for (const [id, grp] of Object.entries(groups)) {
             if (grp.length < 2) continue;
 
             // 2.1 疑似重複申請
-            for (let i = 0; i < grp.length; i++) {{
-              for (let j = i + 1; j < grp.length; j++) {{
+            for (let i = 0; i < grp.length; i++) {
+              for (let j = i + 1; j < grp.length; j++) {
                 const r1 = grp[i];
                 const r2 = grp[j];
                 const d1 = String(r1['身腔調別'] || '').trim();
@@ -1163,88 +1120,88 @@ def build():
                 let msg1 = '';
                 let msg2 = '';
 
-                if (d1 && d2 && d1 === d2 && l1 && l2 && l1 === l2) {{
+                if (d1 && d2 && d1 === d2 && l1 && l2 && l1 === l2) {
                   isDup = true;
-                  if (y1 === y2 && ag1 !== ag2) {{
-                    msg1 = `與第 #${{r2.id}} 筆 (${{ag2}}, ${{y2}}年度) 衝突：同年度跨機關重複送件請領【${{d1}} ${{l1}}】獎勵金！`;
-                    msg2 = `與第 #${{r1.id}} 筆 (${{ag1}}, ${{y1}}年度) 衝突：同年度跨機關重複送件請領【${{d1}} ${{l1}}】獎勵金！`;
-                  }} else if (y1 !== y2) {{
-                    msg1 = `與第 #${{r2.id}} 筆 (${{ag2}}, ${{y2}}年度) 衝突：跨年度重複請領相同【${{d1}} ${{l1}}】獎勵金！`;
-                    msg2 = `與第 #${{r1.id}} 筆 (${{ag1}}, ${{y1}}年度) 衝突：跨年度重複請領相同【${{d1}} ${{l1}}】獎勵金！`;
-                  }} else {{
-                    msg1 = `與第 #${{r2.id}} 筆 (${{ag2}}) 衝突：重複送件請領相同【${{d1}} ${{l1}}】獎勵金！`;
-                    msg2 = `與第 #${{r1.id}} 筆 (${{ag1}}) 衝突：重複送件請領相同【${{d1}} ${{l1}}】獎勵金！`;
-                  }}
-                }} else if (y1 && y2 && y1 === y2 && l1 && l2 && l1 === l2) {{
+                  if (y1 === y2 && ag1 !== ag2) {
+                    msg1 = `與第 #${r2.id} 筆 (${ag2}, ${y2}年度) 衝突：同年度跨機關重複送件請領【${d1} ${l1}】獎勵金！`;
+                    msg2 = `與第 #${r1.id} 筆 (${ag1}, ${y1}年度) 衝突：同年度跨機關重複送件請領【${d1} ${l1}】獎勵金！`;
+                  } else if (y1 !== y2) {
+                    msg1 = `與第 #${r2.id} 筆 (${ag2}, ${y2}年度) 衝突：跨年度重複請領相同【${d1} ${l1}】獎勵金！`;
+                    msg2 = `與第 #${r1.id} 筆 (${ag1}, ${y1}年度) 衝突：跨年度重複請領相同【${d1} ${l1}】獎勵金！`;
+                  } else {
+                    msg1 = `與第 #${r2.id} 筆 (${ag2}) 衝突：重複送件請領相同【${d1} ${l1}】獎勵金！`;
+                    msg2 = `與第 #${r1.id} 筆 (${ag1}) 衝突：重複送件請領相同【${d1} ${l1}】獎勵金！`;
+                  }
+                } else if (y1 && y2 && y1 === y2 && l1 && l2 && l1 === l2) {
                   isDup = true;
-                  msg1 = `與第 #${{r2.id}} 筆 (${{ag2}}) 衝突：同年度重複請領【${{l1}}】獎勵金！`;
-                  msg2 = `與第 #${{r1.id}} 筆 (${{ag1}}) 衝突：同年度重複請領【${{l1}}】獎勵金！`;
-                }}
+                  msg1 = `與第 #${r2.id} 筆 (${ag2}) 衝突：同年度重複請領【${l1}】獎勵金！`;
+                  msg2 = `與第 #${r1.id} 筆 (${ag1}) 衝突：同年度重複請領【${l1}】獎勵金！`;
+                }
 
-                if (isDup) {{
+                if (isDup) {
                   r1.audit.is_duplicate = true;
-                  r1.audit.issues.push({{
+                  r1.audit.issues.push({
                     type: 'duplicate',
                     severity: 'error',
                     title: '🚨 疑似重複申請獎勵金',
                     message: msg1,
                     related_ids: [r2.id]
-                  }});
+                  });
                   r2.audit.is_duplicate = true;
-                  r2.audit.issues.push({{
+                  r2.audit.issues.push({
                     type: 'duplicate',
                     severity: 'error',
                     title: '🚨 疑似重複申請獎勵金',
                     message: msg2,
                     related_ids: [r1.id]
-                  }});
-                }}
-              }}
-            }}
+                  });
+                }
+              }
+            }
 
             // 2.2 高級後申請低級 (降級違規)
-            const sortedGrp = [...grp].sort((a, b) => {{
+            const sortedGrp = [...grp].sort((a, b) => {
               const yA = parseInt(a['認證年度'] || a['預算年度'] || 0);
               const yB = parseInt(b['認證年度'] || b['預算年度'] || 0);
               if (yA !== yB) return yA - yB;
               const edA = parseDate(a['測驗日期']) || 0;
               const edB = parseDate(b['測驗日期']) || 0;
               return edA - edB;
-            }});
+            });
 
-            for (let idx = 0; idx < sortedGrp.length; idx++) {{
+            for (let idx = 0; idx < sortedGrp.length; idx++) {
               const curr = sortedGrp[idx];
               const currRank = LEVEL_RANK[curr['級別']] || 0;
               if (currRank === 0) continue;
 
-              for (let pIdx = 0; pIdx < idx; pIdx++) {{
+              for (let pIdx = 0; pIdx < idx; pIdx++) {
                 const prev = sortedGrp[pIdx];
                 const prevRank = LEVEL_RANK[prev['級別']] || 0;
-                if (prevRank > currRank) {{
+                if (prevRank > currRank) {
                   const prevY = prev['認證年度'] || prev['預算年度'] || '';
                   const prevAg = prev['申請機關單位'] || '';
                   const currY = curr['認證年度'] || curr['預算年度'] || '';
 
                   curr.audit.is_downgrade = true;
-                  curr.audit.issues.push({{
+                  curr.audit.issues.push({
                     type: 'downgrade',
                     severity: 'error',
                     title: '⚠️ 高級後申請低級（降級違規）',
-                    message: `申請人先前已於第 #${{prev.id}} 筆 (${{prevAg}}, ${{prevY}}年度) 取得較高級別【${{prev['級別']}}】，後續又於 ${{currY}}年度申領較低級別【${{curr['級別']}}】，違反「取得較高級別後不得再申請次級別獎勵」之要點規定！`,
+                    message: `申請人先前已於第 #${prev.id} 筆 (${prevAg}, ${prevY}年度) 取得較高級別【${prev['級別']}】，後續又於 ${currY}年度申領較低級別【${curr['級別']}】，違反「取得較高級別後不得再申請次級別獎勵」之要點規定！`,
                     related_ids: [prev.id]
-                  }});
+                  });
 
-                  prev.audit.issues.push({{
+                  prev.audit.issues.push({
                     type: 'downgrade_reference',
                     severity: 'warning',
                     title: '📌 曾取得高級之參照紀錄',
-                    message: `此筆【${{prev['級別']}}】為後續第 #${{curr.id}} 筆違規申請低級【${{curr['級別']}}】之比對基準案件。`,
+                    message: `此筆【${prev['級別']}】為後續第 #${curr.id} 筆違規申請低級【${curr['級別']}】之比對基準案件。`,
                     related_ids: [curr.id]
-                  }});
-                }}
-              }}
-            }}
-          }}
+                  });
+                }
+              }
+            }
+          }
 
           // 3. 匯總狀態
           let normalCount = 0;
@@ -1255,29 +1212,29 @@ def build():
           let dateCount = 0;
           let issuesTotal = 0;
 
-          for (const rec of list) {{
+          for (const rec of list) {
             const audit = rec.audit;
             const seen = new Set();
-            audit.issues = audit.issues.filter(i => {{
+            audit.issues = audit.issues.filter(i => {
               const k = i.type + '_' + (i.related_ids || []).sort().join(',');
               if (seen.has(k)) return false;
               seen.add(k);
               return true;
-            }});
+            });
 
             const hasError = audit.issues.some(i => i.severity === 'error');
             const hasWarn = audit.issues.some(i => i.severity === 'warning');
 
-            if (hasError) {{
+            if (hasError) {
               audit.status = 'error';
               audit.has_issues = true;
-            }} else if (hasWarn) {{
+            } else if (hasWarn) {
               audit.status = 'warning';
               audit.has_issues = true;
-            }} else {{
+            } else {
               audit.status = 'normal';
               audit.has_issues = false;
-            }}
+            }
 
             if (!audit.has_issues) normalCount++;
             else issuesTotal++;
@@ -1287,9 +1244,9 @@ def build():
             if (audit.is_amount_error) amountCount++;
             if (audit.is_id_error) idCount++;
             if (audit.is_date_error) dateCount++;
-          }}
+          }
 
-          summary.value = {{
+          summary.value = {
             total_records: list.length,
             normal_records: normalCount,
             total_issues: issuesTotal,
@@ -1298,35 +1255,35 @@ def build():
             amount_error_records: amountCount,
             id_error_records: idCount,
             date_error_records: dateCount
-          }};
-        }}
+          };
+        }
 
         // 載入預設資料
-        function resetToDefault() {{
+        function resetToDefault() {
           records.value = JSON.parse(JSON.stringify(defaultRaw));
           performAudit(records.value);
           showToast('已重置為預設測試資料 (100 筆)', 'info');
-        }}
+        }
 
         // 處理 CSV 檔案上傳
-        function handleFileUpload(e) {{
+        function handleFileUpload(e) {
           const file = e.target.files?.[0];
           if (!file) return;
           const reader = new FileReader();
-          reader.onload = (evt) => {{
-            try {{
+          reader.onload = (evt) => {
+            try {
               const text = evt.target.result;
-              const lines = text.split(/\\r?\\n/).filter(Boolean);
-              if (lines.length <= 1) {{
+              const lines = text.split(/\r?\n/).filter(Boolean);
+              if (lines.length <= 1) {
                 showToast('CSV 檔案無有效資料', 'error');
                 return;
-              }}
+              }
               const parsed = [];
-              for (let i = 1; i < lines.length; i++) {{
+              for (let i = 1; i < lines.length; i++) {
                 // 簡易逗號切割 (支援雙引號)
                 const row = lines[i].split(',').map(s => s.replace(/^"(.*)"$/, '$1').trim());
-                if (row.length >= 10) {{
-                  parsed.push({{
+                if (row.length >= 10) {
+                  parsed.push({
                     id: i,
                     申請機關單位: row[0] || '',
                     職稱: row[1] || '',
@@ -1343,69 +1300,69 @@ def build():
                     登載日期: row[12] || '',
                     測驗日期: row[13] || '',
                     備註: row[14] || ''
-                  }});
-                }}
-              }}
+                  });
+                }
+              }
               records.value = parsed;
               performAudit(records.value);
-              showToast(`成功載入 ${{parsed.length}} 筆自訂案件！`, 'success');
-            }} catch (err) {{
+              showToast(`成功載入 ${parsed.length} 筆自訂案件！`, 'success');
+            } catch (err) {
               showToast('解析 CSV 檔案失敗', 'error');
-            }}
-          }};
+            }
+          };
           reader.readAsText(file, 'utf-8');
           e.target.value = '';
-        }}
+        }
 
         // 匯出 CSV (含 UTF-8 BOM 避免 Excel 亂碼)
-        function exportCsv() {{
+        function exportCsv() {
           const headers = [
             '申請機關單位', '職稱', '人員區分', '姓名', '身分證字號',
             '身腔調別', '編號', '級別', '編號', '獎勵金額',
             '預算年度', '認證年度', '登載日期', '測驗日期', '備註', '稽核結果說明'
           ];
           const lines = [headers.join(',')];
-          for (const r of records.value) {{
-            const auditMsg = (r.audit?.issues || []).map(i => `[${{i.title}}] ${{i.message}}`).join('; ') || '合格無異常';
+          for (const r of records.value) {
+            const auditMsg = (r.audit?.issues || []).map(i => `[${i.title}] ${i.message}`).join('; ') || '合格無異常';
             const row = [
               r['申請機關單位'], r['職稱'], r['人員區分'], r['姓名'], r['身分證字號'],
               r['身腔調別'], r['腔調編號'], r['級別'], r['級別編號'], r['獎勵金額'],
               r['預算年度'], r['認證年度'], r['登載日期'], r['測驗日期'], r['備註'],
-              `"${{auditMsg.replace(/"/g, '""')}}"`
+              `"${auditMsg.replace(/"/g, '""')}"`
             ];
             lines.push(row.join(','));
-          }}
-          const blob = new Blob(['\\uFEFF' + lines.join('\\n')], {{ type: 'text/csv;charset=utf-8;' }});
+          }
+          const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
           const url = URL.createObjectURL(blob);
           const link = document.createElement('a');
           link.href = url;
-          link.download = `客語認證獎勵金稽核清冊_${{new Date().toISOString().slice(0, 10)}}.csv`;
+          link.download = `客語認證獎勵金稽核清冊_${new Date().toISOString().slice(0, 10)}.csv`;
           link.click();
           URL.revokeObjectURL(url);
           showToast('已匯出稽核清冊 CSV 檔案', 'success');
-        }}
+        }
 
         // 下拉選單不重複清單
-        const uniqueAgencies = computed(() => {{
+        const uniqueAgencies = computed(() => {
           const set = new Set();
-          records.value.forEach(r => {{ if (r['申請機關單位']) set.add(r['申請機關單位']); }});
+          records.value.forEach(r => { if (r['申請機關單位']) set.add(r['申請機關單位']); });
           return Array.from(set).sort();
-        }});
+        });
 
-        const uniqueYears = computed(() => {{
+        const uniqueYears = computed(() => {
           const set = new Set();
-          records.value.forEach(r => {{
+          records.value.forEach(r => {
             const y = r['認證年度'] || r['預算年度'];
             if (y) set.add(y);
-          }});
+          });
           return Array.from(set).sort().reverse();
-        }});
+        });
 
-        const hasFilters = computed(() => {{
+        const hasFilters = computed(() => {
           return Boolean(searchKeyword.value || activeFilterType.value !== 'all' || filterAgency.value || filterCategory.value || filterDialect.value || filterLevel.value || filterYear.value);
-        }});
+        });
 
-        function clearAllFilters() {{
+        function clearAllFilters() {
           searchKeyword.value = '';
           activeFilterType.value = 'all';
           filterAgency.value = '';
@@ -1414,20 +1371,20 @@ def build():
           filterLevel.value = '';
           filterYear.value = '';
           currentPage.value = 1;
-        }}
+        }
 
-        function setFilterType(type) {{
+        function setFilterType(type) {
           activeFilterType.value = type;
           currentPage.value = 1;
-        }}
+        }
 
         // 篩選後資料
-        const filteredRecords = computed(() => {{
+        const filteredRecords = computed(() => {
           let list = records.value;
 
-          if (searchKeyword.value.trim()) {{
+          if (searchKeyword.value.trim()) {
             const kw = searchKeyword.value.trim().toLowerCase();
-            list = list.filter(r => {{
+            list = list.filter(r => {
               return (
                 (r['姓名'] && r['姓名'].toLowerCase().includes(kw)) ||
                 (r['身分證字號'] && r['身分證字號'].toLowerCase().includes(kw)) ||
@@ -1435,108 +1392,108 @@ def build():
                 (r['備註'] && r['備註'].toLowerCase().includes(kw)) ||
                 (r['職稱'] && r['職稱'].toLowerCase().includes(kw))
               );
-            }});
-          }}
+            });
+          }
 
-          if (activeFilterType.value === 'duplicate') {{
+          if (activeFilterType.value === 'duplicate') {
             list = list.filter(r => r.audit?.is_duplicate);
-          }} else if (activeFilterType.value === 'downgrade') {{
+          } else if (activeFilterType.value === 'downgrade') {
             list = list.filter(r => r.audit?.is_downgrade);
-          }} else if (activeFilterType.value === 'issues') {{
+          } else if (activeFilterType.value === 'issues') {
             list = list.filter(r => r.audit?.has_issues);
-          }} else if (activeFilterType.value === 'normal') {{
+          } else if (activeFilterType.value === 'normal') {
             list = list.filter(r => !r.audit?.has_issues);
-          }} else if (activeFilterType.value === 'other_issues') {{
+          } else if (activeFilterType.value === 'other_issues') {
             list = list.filter(r => r.audit?.is_amount_error || r.audit?.is_id_error || r.audit?.is_date_error);
-          }}
+          }
 
-          if (filterAgency.value) {{
+          if (filterAgency.value) {
             list = list.filter(r => r['申請機關單位'] === filterAgency.value);
-          }}
-          if (filterCategory.value) {{
+          }
+          if (filterCategory.value) {
             list = list.filter(r => r['人員區分'] === filterCategory.value);
-          }}
-          if (filterDialect.value) {{
+          }
+          if (filterDialect.value) {
             list = list.filter(r => r['身腔調別'] === filterDialect.value);
-          }}
-          if (filterLevel.value) {{
+          }
+          if (filterLevel.value) {
             list = list.filter(r => r['級別'] === filterLevel.value);
-          }}
-          if (filterYear.value) {{
+          }
+          if (filterYear.value) {
             list = list.filter(r => (r['認證年度'] === filterYear.value || r['預算年度'] === filterYear.value));
-          }}
+          }
 
           const field = sortField.value;
           const asc = sortAsc.value;
-          list = [...list].sort((a, b) => {{
+          list = [...list].sort((a, b) => {
             let va = a[field] ?? '';
             let vb = b[field] ?? '';
-            if (field === 'id' || field === '獎勵金額') {{
+            if (field === 'id' || field === '獎勵金額') {
               va = Number(va) || 0;
               vb = Number(vb) || 0;
-            }}
+            }
             if (va < vb) return asc ? -1 : 1;
             if (va > vb) return asc ? 1 : -1;
             return 0;
-          }});
+          });
 
           return list;
-        }});
+        });
 
-        const totalPages = computed(() => {{
+        const totalPages = computed(() => {
           return Math.ceil(filteredRecords.value.length / pageSize.value) || 1;
-        }});
+        });
 
-        const paginatedRecords = computed(() => {{
+        const paginatedRecords = computed(() => {
           if (pageSize.value >= 99999) return filteredRecords.value;
           const start = (currentPage.value - 1) * pageSize.value;
           return filteredRecords.value.slice(start, start + pageSize.value);
-        }});
+        });
 
-        const pageStart = computed(() => {{
+        const pageStart = computed(() => {
           if (filteredRecords.value.length === 0) return 0;
           return (currentPage.value - 1) * pageSize.value + 1;
-        }});
+        });
 
-        const pageEnd = computed(() => {{
+        const pageEnd = computed(() => {
           const end = currentPage.value * pageSize.value;
           return Math.min(end, filteredRecords.value.length);
-        }});
+        });
 
-        function toggleSort(field) {{
-          if (sortField.value === field) {{
+        function toggleSort(field) {
+          if (sortField.value === field) {
             sortAsc.value = !sortAsc.value;
-          }} else {{
+          } else {
             sortField.value = field;
             sortAsc.value = true;
-          }}
-        }}
+          }
+        }
 
-        function getSortIcon(field) {{
+        function getSortIcon(field) {
           if (sortField.value !== field) return 'fa-sort text-slate-300';
           return sortAsc.value ? 'fa-sort-up text-teal-600' : 'fa-sort-down text-teal-600';
-        }}
+        }
 
-        function formatMoney(num) {{
+        function formatMoney(num) {
           if (!num && num !== 0) return '0';
           return Number(num).toLocaleString('zh-TW');
-        }}
+        }
 
-        function hasIssueType(rec, type) {{
+        function hasIssueType(rec, type) {
           return Boolean(rec.audit?.issues?.some(i => i.type === type));
-        }}
+        }
 
-        function getRecordById(id) {{
+        function getRecordById(id) {
           return records.value.find(r => r.id === Number(id));
-        }}
+        }
 
-        function inspectConflict(rec) {{
+        function inspectConflict(rec) {
           inspectingRecord.value = rec;
-        }}
+        }
 
-        function openCreateModal() {{
+        function openCreateModal() {
           isCreating.value = true;
-          editingRecord.value = {{
+          editingRecord.value = {
             申請機關單位: uniqueAgencies.value[0] || '新竹縣竹東鎮公所',
             職稱: '課員',
             人員區分: '民眾',
@@ -1552,86 +1509,86 @@ def build():
             登載日期: new Date().toISOString().slice(0, 10).replace(/-/g, '/'),
             測驗日期: '2024/09/07',
             備註: '初次報考通過'
-          }};
-        }}
+          };
+        }
 
-        function openEditModal(rec) {{
+        function openEditModal(rec) {
           if (!rec) return;
           isCreating.value = false;
           inspectingRecord.value = null;
           editingRecord.value = JSON.parse(JSON.stringify(rec));
-        }}
+        }
 
-        function onLevelChange() {{
+        function onLevelChange() {
           autoFillLevelCode();
           autoFillReward();
-        }}
+        }
 
-        function autoFillDialectCode() {{
+        function autoFillDialectCode() {
           const d = editingRecord.value?.['身腔調別'];
-          if (d && DIALECT_CODE_MAP[d]) {{
+          if (d && DIALECT_CODE_MAP[d]) {
             editingRecord.value['腔調編號'] = DIALECT_CODE_MAP[d];
-          }}
-        }}
+          }
+        }
 
-        function autoFillLevelCode() {{
+        function autoFillLevelCode() {
           const l = editingRecord.value?.['級別'];
-          if (l && LEVEL_CODE_MAP[l]) {{
+          if (l && LEVEL_CODE_MAP[l]) {
             editingRecord.value['級別編號'] = LEVEL_CODE_MAP[l];
-          }}
-        }}
+          }
+        }
 
-        function autoFillReward() {{
+        function autoFillReward() {
           if (!editingRecord.value) return;
           const cat = editingRecord.value['人員區分'];
           const lvl = editingRecord.value['級別'];
           const expected = getStandardReward(cat, lvl);
-          if (expected > 0) {{
+          if (expected > 0) {
             editingRecord.value['獎勵金額'] = expected;
-          }}
-        }}
+          }
+        }
 
-        function saveEditingRecord() {{
+        function saveEditingRecord() {
           if (!editingRecord.value) return;
 
-          if (isCreating.value) {{
+          if (isCreating.value) {
             const newId = Math.max(...records.value.map(r => r.id), 0) + 1;
-            const newRec = {{
+            const newRec = {
               id: newId,
               ...editingRecord.value
-            }};
+            };
             records.value.push(newRec);
             performAudit(records.value);
-            showToast(`成功新增案件 #${{newId}}`, 'success');
-          }} else {{
+            showToast(`成功新增案件 #${newId}`, 'success');
+          } else {
             const idx = records.value.findIndex(r => r.id === editingRecord.value.id);
-            if (idx !== -1) {{
-              records.value[idx] = {{ ...editingRecord.value }};
+            if (idx !== -1) {
+              records.value[idx] = { ...editingRecord.value };
               performAudit(records.value);
-              showToast(`案件 #${{editingRecord.value.id}} 已更新`, 'success');
-            }}
-          }}
+              showToast(`案件 #${editingRecord.value.id} 已更新`, 'success');
+            }
+          }
           editingRecord.value = null;
-        }}
+        }
 
-        function confirmDelete(rec) {{
+        function confirmDelete(rec) {
           deletingRecord.value = rec;
-        }}
+        }
 
-        function executeDelete() {{
+        function executeDelete() {
           if (!deletingRecord.value) return;
           const id = deletingRecord.value.id;
           records.value = records.value.filter(r => r.id !== id);
           performAudit(records.value);
-          showToast(`已刪除案件 #${{id}}`, 'info');
+          showToast(`已刪除案件 #${id}`, 'info');
           deletingRecord.value = null;
-        }}
+        }
 
-        onMounted(() => {{
+        onMounted(() => {
           resetToDefault();
-        }});
+        });
 
-        return {{
+        return {
           records,
           summary,
           searchKeyword,
@@ -1681,16 +1638,9 @@ def build():
           handleFileUpload,
           exportCsv,
           resetToDefault
-        }};
-      }}
-    }}).mount('#app');
+        };
+      }
+    }).mount('#app');
   </script>
 </body>
 </html>
-'''
-    with open('standalone.html', 'w', encoding='utf-8') as f:
-        f.write(html_content)
-    print(f"成功建置 standalone.html！包含 {len(records)} 筆預設資料。")
-
-if __name__ == '__main__':
-    build()
