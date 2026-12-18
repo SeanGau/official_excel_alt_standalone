@@ -1309,13 +1309,13 @@
       <section class="slide" data-title="一個點兩下就開的網頁檔">
         <span class="kicker">第一段｜方案落地</span>
         <h1>最後選出的做法：一個像 PDF 一樣的網頁檔</h1>
-        <p class="lead">沒有主機、不用安裝，就只是一個單純的檔案（<span class="mono">.html</span>），放在資料夾裡就能直接用。</p>
+        <p class="lead">沒有主機、不用安裝，只是一個單純的 <span class="mono">.html</span> 檔，可輕易複製到公務電腦桌機直接開。</p>
         <div class="body-area">
           <div class="step-row three">
             <article class="step-box" style="padding:24px 22px">
               <span class="num-badge">01</span>
-              <h2>點兩下直接打開</h2>
-              <p>跟開 PDF 一樣簡單，直接用公務電腦原本就有的 Edge 或 Chrome 瀏覽器開啟。</p>
+              <h2>複製到桌機，點兩下就開</h2>
+              <p>免安裝、不需管理員權限，把檔案複製到公務電腦桌機後，用原本的 Edge 或 Chrome 就能直接開。</p>
             </article>
             <article class="step-box" style="padding:24px 22px">
               <span class="num-badge">02</span>
@@ -1330,12 +1330,12 @@
           </div>
           <div class="grid-2" style="margin-top:22px">
             <article class="card soft" style="padding:20px 26px;gap:8px">
-              <span class="pill neutral">平常瀏覽網頁（連到外面）</span>
-              <p style="font-size:21px;line-height:1.48;color:var(--ink)">瀏覽器連到別人的主機拿畫面，你在畫面上輸入的資料會透過網路送出去。</p>
+              <span class="pill neutral">部署到雲端的網站（一般上線網頁）</span>
+              <p style="font-size:21px;line-height:1.48;color:var(--ink)">要把系統架在雲端主機、產生對外網址，須連網才能開，且涉及主機維運與資料上傳風險。</p>
             </article>
             <article class="card accent" style="padding:20px 26px;gap:8px">
-              <span class="pill ok">點兩下開本機 .html（就像用 Chrome 開 PDF）</span>
-              <p style="font-size:21px;line-height:1.48;color:var(--ink)">瀏覽器只是「閱讀器」，檔案與運算全都在這台電腦裡——<strong>拔掉網路線、關掉 Wi-Fi 一樣一秒跑完</strong>（純單機版不連外部資源）。</p>
+              <span class="pill ok">本機單一 .html 檔（免部署、不上雲）</span>
+              <p style="font-size:21px;line-height:1.48;color:var(--ink)"><strong>沒有雲端主機、也沒有對外網址</strong>，瀏覽器只當本機「閱讀器」（像開 PDF）——<strong>拔掉網路線一樣一秒跑完</strong>。</p>
             </article>
           </div>
         </div>
@@ -1564,7 +1564,7 @@
       <!-- P12｜第一條紅線 -->
       <section class="slide" data-title="用 AI 的第一條紅線">
         <span class="kicker warn">第三段｜保護個資</span>
-        <h1>用 AI 幫忙做工具，先守住這條紅線</h1>
+        <h1>用 AI 幫忙做工具前，先守住這條紅線</h1>
         <div class="body-area">
           <div class="big-quote danger">
             <div class="headline">絕對不要把含有真實姓名、身分證字號的公務清冊，直接丟進任何雲端 AI！</div>
@@ -1683,7 +1683,7 @@
               <div class="step-row three" style="gap:18px;margin-top:16px">
                 <div class="step-box" style="padding:20px 16px">
                   <h3>4. 存單機檔</h3>
-                  <p style="font-size:19px">把驗收過關的 <span class="mono">.html</span> 下載回電腦</p>
+                  <p style="font-size:19px">單一 <span class="mono">.html</span> 檔可輕易複製到公務電腦桌機，免安裝</p>
                 </div>
                 <div class="step-box" style="padding:20px 16px">
                   <h3>5. 匯真清冊</h3>
@@ -1789,18 +1789,22 @@
                 </div>
                 <button class="btn primary" data-copy-target="prompt-1">複製這段指令</button>
               </div>
-              <pre class="prompt-pre" id="prompt-1" style="font-size:18px;line-height:1.45">我是公務員，試算表欄位如下：
-[貼上第二區第 1 題的欄位]
+              <pre class="prompt-pre" id="prompt-1" style="font-size:18px;line-height:1.45">業務：[貼上第一區第 1 題的業務名稱]
+欄位：[貼上第二區第 1 題的欄位]
 
 審核規則：
 1. [貼上規則 ①]
 2. [貼上規則 ②]
 3. [貼上規則 ③]
 
-請產生 20 筆虛構假資料，刻意埋入這 3 筆違規測試案例，並告訴我分別是哪幾號方便驗收：
+請產生 20 筆虛構假資料，刻意埋入以下 3 筆違規案例：
 - 地雷 1：[貼上地雷案例 ①]
 - 地雷 2：[貼上地雷案例 ②]
-- 地雷 3：[貼上地雷案例 ③]</pre>
+- 地雷 3：[貼上地雷案例 ③]
+
+輸出要求：
+1. 直接輸出可下載的 fake_data.csv（UTF-8 BOM），不要只印在對話中。
+2. 列出 3 顆地雷分別在第幾筆。</pre>
             </article>
           </div>
         </div>
@@ -1829,9 +1833,15 @@
                 </div>
                 <button class="btn primary sm" data-copy-target="prompt-2">複製這段指令</button>
               </div>
-              <pre class="prompt-pre" id="prompt-2" style="font-size:18px;line-height:1.48;padding:16px 18px">用上面的規則與 20 筆假資料，做成「單一 .html」互動審核看板：
-1. 僅用純 HTML/CSS/JS，不裝 Node.js/Python，禁用框架與外部 CDN。
-2. 預設載入 20 筆假資料，顯示異常總數、可篩選違規並用白話說明原因，方便我驗收 3 顆地雷。</pre>
+              <pre class="prompt-pre" id="prompt-2" style="font-size:18px;line-height:1.48;padding:16px 18px">用上面的規則與 20 筆假資料，做成單一 .html 互動審核看板：
+- 痛點：[貼上第一區第 2 題的表面抱怨]
+- 目標：[貼上第一區第 3 題的核心問題]
+- 情境：[貼上第二區第 2 題的對象與時機]
+- 畫面：[貼上第二區第 4 題的畫面需求]
+
+要求：
+1. 純 HTML/CSS/JS，不裝軟體，禁用框架與外部 CDN。
+2. 預設載入 20 筆假資料，顯示異常總數、可篩選違規並以白話說明原因。</pre>
             </article>
 
             <article class="prompt-card" style="padding:20px 22px">
@@ -1842,11 +1852,11 @@
                 </div>
                 <button class="btn primary sm" data-copy-target="prompt-3">複製這段指令</button>
               </div>
-              <pre class="prompt-pre" id="prompt-3" style="font-size:18px;line-height:1.48;padding:16px 18px">在剛才的單一 .html 裡，多加「現狀統計」頁籤，用純 HTML/CSS/SVG 圖表（禁外部 CDN）呈現：
+              <pre class="prompt-pre" id="prompt-3" style="font-size:18px;line-height:1.48;padding:16px 18px">在剛才的單一 .html 加上「現狀統計」頁籤，用純 HTML/CSS/SVG 圖表（禁外部 CDN）呈現：
 1. [貼上指標 ①]
 2. [貼上指標 ②]
 3. [貼上指標 ③]
-注意：僅顯示去識別化彙總與圖表，絕不出現姓名、身分證字號等個資明細。</pre>
+僅顯示去識別化彙總與圖表，不出現[貼上第五區第 2 題的敏感欄位]等個資明細。</pre>
             </article>
 
             <article class="prompt-card" style="padding:20px 22px;border-color:var(--accent);background:var(--accent-soft)">
@@ -1857,15 +1867,16 @@
                 </div>
                 <button class="btn primary sm" data-copy-target="prompt-standalone">複製這段指令</button>
               </div>
-              <pre class="prompt-pre" id="prompt-standalone" style="font-size:18px;line-height:1.48;padding:16px 18px;background:var(--surface)">驗收過關！請改造成「辦公室純單機 .html 檔」：
-1. 移除內建假資料，改用「選擇檔案」匯入本機 CSV，全程在瀏覽器離線運算。
-2. 加上「匯出稽核結果 CSV（含 UTF-8 BOM）」按鈕。
-3. 確認為單一 .html 檔、零外部網址／CDN，斷網也能開。</pre>
+              <pre class="prompt-pre" id="prompt-standalone" style="font-size:18px;line-height:1.48;padding:16px 18px;background:var(--surface)">驗收過關！請改造成單一 .html 離線稽核工具：
+1. 移除內建假資料，改為唯讀匯入本機 .xlsx（可選工作表與標題列）與 .csv。
+2. 純本機瀏覽器運算，不傳送資料，不寫入 localStorage／IndexedDB。
+3. 加上「匯出異常清單」（.xlsx 與 UTF-8 BOM .csv），須包含「原始列號」與違規原因。
+4. 用 SheetJS 處理 .xlsx，同時保留原生 .csv 讀寫（無網路時仍可用 .csv）。</pre>
             </article>
           </div>
         </div>
         <div class="footer">
-          <span class="footer-takeaway">先在預覽把 L2（與選配 L3）驗收過關，最後再用右邊指令一次打包成離線單機檔帶回辦公室</span>
+          <span class="footer-takeaway">打包後的單一 .html 檔免安裝、免權限，可輕易複製到公務電腦桌機，點兩下離線開啟</span>
           <div class="footer-nav">
             <button class="nav-btn" data-nav="prev">←</button>
             <span class="nav-page">18 / 22</span>

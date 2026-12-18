@@ -279,11 +279,6 @@
       color: var(--ink);
     }
 
-    .field-hint {
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
     .input, .textarea {
       width: 100%;
       padding: 11px 14px;
@@ -550,7 +545,7 @@
     <div class="toolbar-inner">
       <div class="toolbar-status">
         <span class="brand-mini">問題拆解互動學習單</span>
-        <span class="pill accent" id="progress-pill">L1 進度：0 / 7</span>
+        <span class="pill accent" id="progress-pill">L1 進度：0 / 12</span>
         <span class="save-status" id="save-status">自動存檔於本機瀏覽器</span>
       </div>
       <div class="toolbar-actions">
@@ -566,7 +561,7 @@
     <section class="hero">
       <span class="pill accent">公民科技體驗營｜新竹場（純單機離線學習單）</span>
       <h1>業務問題拆解學習單（填完自動產生 AI 指令）</h1>
-      <p class="hero-sub">在下方填好你的業務欄位、規則與地雷，系統會<strong>即時存檔並自動帶入第四～六區的 AI 指令</strong>，複製貼上就能直接開工！</p>
+      <p class="hero-sub">下面<strong>每一題填完都會即時存檔並自動帶入對應的 AI 指令</strong>，複製貼上就能直接開工！</p>
       <div class="callout-grid">
         <div class="callout accent">
           <strong>🎯 目標提醒：</strong>今天不需要寫程式！只要完成 <strong>第一～第三區（L1）</strong>，你就已經拿到今天 <strong>100 分</strong>，把業務規則拆清楚就能交給 AI、資訊室或廠商落地。
@@ -590,19 +585,16 @@
       <div class="field-group">
         <div class="field">
           <label class="field-label" for="q1_sheet">1. 我今天想處理的業務試算表是什麼？</label>
-          <span class="field-hint">例：客語認證獎勵金申請清冊</span>
           <input class="input" id="q1_sheet" data-field="q1_sheet" type="text" placeholder="例：客語認證獎勵金申請清冊">
         </div>
 
         <div class="field">
           <label class="field-label" for="q1_symptom">2. 目前最讓人頭痛的「表面抱怨」是什麼？</label>
-          <span class="field-hint">例：試算表 1 萬多筆好卡、長官臨時問進度或發放統計時又要重拉表格算半天</span>
           <textarea class="textarea" id="q1_symptom" data-field="q1_symptom" rows="2" placeholder="例：試算表 1 萬多筆好卡、長官臨時問進度或發放統計時又要重拉表格算半天"></textarea>
         </div>
 
         <div class="field">
           <label class="field-label" for="q1_core">3. 抽絲剝繭後，我真正想解決的核心問題是什麼？</label>
-          <span class="field-hint">例：① 收件時能 1 秒抓出重複申請或填錯金額的案件；② 能即時呈現現狀統計給長官看</span>
           <textarea class="textarea" id="q1_core" data-field="q1_core" rows="2" placeholder="例：① 收件時能 1 秒抓出重複申請或填錯金額的案件；② 能即時呈現現狀統計給長官看"></textarea>
         </div>
       </div>
@@ -621,13 +613,11 @@
       <div class="field-group">
         <div class="field">
           <label class="field-label" for="q2_columns">1. 資料長怎樣？（最重要的 5–8 個欄位名稱，填完會自動帶入指令）</label>
-          <span class="field-hint">例：姓名、身分證字號、申請機關、人員區分、腔調、級別、獎勵金額、測驗日期</span>
           <textarea class="textarea" id="q2_columns" data-field="q2_columns" rows="2" placeholder="例：姓名、身分證字號、申請機關、人員區分、腔調、級別、獎勵金額、測驗日期"></textarea>
         </div>
 
         <div class="field">
           <label class="field-label" for="q2_who_when">2. 誰在什麼時候用？</label>
-          <span class="field-hint">例：承辦人收件審核時，在自己公務電腦打開</span>
           <input class="input" id="q2_who_when" data-field="q2_who_when" type="text" placeholder="例：承辦人收件審核時，在自己公務電腦打開">
         </div>
 
@@ -650,8 +640,7 @@
         </div>
 
         <div class="field">
-          <label class="field-label" for="q2_ui">4. 畫面要幫我看什麼？（選填，有填寫會自動補充到 L2 看板指令）</label>
-          <span class="field-hint">例：顯示總筆數與異常筆數、一鍵篩出違規案件、列出違規原因</span>
+          <label class="field-label" for="q2_ui">4. 畫面要幫我看什麼？（填完會自動帶入步驟 2 看板指令）</label>
           <textarea class="textarea" id="q2_ui" data-field="q2_ui" rows="2" placeholder="例：顯示總筆數與異常筆數、一鍵篩出違規案件、列出違規原因"></textarea>
         </div>
       </div>
@@ -687,7 +676,7 @@
       </div>
 
       <div class="milestone" id="l1-banner">
-        <span id="l1-banner-text">完成「欄位、3 條規則、3 個地雷」共 7 項核心欄位，即達標 L1 100 分！目前已完成 0 / 7 項。</span>
+        <span id="l1-banner-text">完成第一～三區共 12 項拆解欄位，即達標 L1 100 分！目前已完成 0 / 12 項。</span>
         <a class="route-link" href="#sec-4">前往第四區複製指令 ↓</a>
       </div>
     </section>
@@ -711,7 +700,7 @@
             <div class="prompt-title-wrap">
               <span class="pill accent">步驟 1</span>
               <span class="prompt-title">請 AI 生假資料＋埋地雷（零真實個資）</span>
-              <span class="pill warn" id="status-p1">尚缺 7 項欄位</span>
+              <span class="pill warn" id="status-p1">尚缺 8 項欄位</span>
             </div>
             <button type="button" class="btn primary" data-copy="p1">一鍵複製指令</button>
           </div>
@@ -726,7 +715,7 @@
             <div class="prompt-title-wrap">
               <span class="pill ok">步驟 2</span>
               <span class="prompt-title">請 AI 做出單一純 HTML 互動審核看板並驗收</span>
-              <span class="pill ok" id="status-p2">已鎖定純單檔 HTML</span>
+              <span class="pill warn" id="status-p2">尚缺 4 項欄位</span>
             </div>
             <button type="button" class="btn primary" data-copy="p2">一鍵複製指令</button>
           </div>
@@ -774,7 +763,6 @@
       <div class="field-group">
         <div class="field">
           <span class="field-label">1. 長官最常問哪 3 個現狀統計數字？（填完會自動帶入下方加碼指令）</span>
-          <span class="field-hint">例：總核發金額、各鄉鎮／機關通過人數、各腔調／級別比例或年度趨勢</span>
           <div class="sub-fields">
             <div class="sub-row">
               <label class="sub-tag" for="q5_metric1">指標 ①</label>
@@ -793,7 +781,6 @@
 
         <div class="field">
           <label class="field-label" for="q5_forbidden">2. 這頁看板要確認「絕對不出現」哪些個人敏感欄位？</label>
-          <span class="field-hint">例：姓名、身分證字號、電話、住址、核撥帳號</span>
           <input class="input" id="q5_forbidden" data-field="q5_forbidden" type="text" placeholder="例：姓名、身分證字號、電話、住址、核撥帳號">
         </div>
       </div>
@@ -804,7 +791,7 @@
             <div class="prompt-title-wrap">
               <span class="pill neutral">3. 加碼指令</span>
               <span class="prompt-title">去識別化統計看板（純 HTML/CSS/SVG、無外部 CDN）</span>
-              <span class="pill warn" id="status-p3">尚缺 3 項指標</span>
+              <span class="pill warn" id="status-p3">尚缺 4 項欄位</span>
             </div>
             <button type="button" class="btn primary" data-copy="p3">一鍵複製指令</button>
           </div>
@@ -830,12 +817,19 @@
           <div class="prompt-bar">
             <div class="prompt-title-wrap">
               <span class="pill accent">Standalone 打包指令</span>
-              <span class="prompt-title">拔除假資料＋本機 CSV 匯入匯出＋拔掉網路也能用</span>
+              <span class="prompt-title">唯讀匯入複雜 .xlsx／.csv → 匯出異常清單（含原始列號，不破壞原檔）</span>
             </div>
             <button type="button" class="btn primary" data-copy="standalone">一鍵複製指令</button>
           </div>
           <pre class="prompt-pre" id="preview-prompt-standalone"></pre>
         </div>
+      </div>
+
+      <div class="callout ok" style="margin-top:14px">
+        <strong>💻 怎麼帶回公務電腦用？（和部署到雲端的網站不同）</strong>
+        <div>• <strong>輕鬆帶回桌機</strong>：整個工具已濃縮成<strong>單一 <span class="mono">.html</span> 檔案</strong>（免安裝軟體、不需管理員權限、免架伺服器），存檔後只要複製到公務電腦桌機（寄信給自己、公務雲端或依單位規定傳檔皆可），點兩下用原本的 Edge / Chrome 就能開啟。</div>
+        <div>• <strong>原檔當正本，零格式破壞</strong>：複雜公務 Excel 常有合併標題格、公式與簽核排版，因此工具只做<strong>唯讀初篩抓錯</strong>、不在瀏覽器長存資料；匯出「異常清單（含原始列號）」後對照回原檔修改，原表格式 100% 完好無缺，也不會有忘記存檔遺失資料的風險。</div>
+        <div>• <strong>與部署到雲端的網站不同</strong>：它沒有放上雲端主機、沒有對外網址；瀏覽器只是打開本機檔案的「閱讀器」。即使透過 SheetJS 解析複雜 <span class="mono">.xlsx</span>，也只載入解析程式，<strong>所有真實資料依然全程留在這台桌機內運算、絕不上傳雲端</strong>（完全斷網環境則可用內建 <span class="mono">.csv</span> 讀寫，或請 AI 開發工具將 SheetJS 內嵌進單檔）。</div>
       </div>
     </section>
   </main>
@@ -873,12 +867,20 @@
         }
       };
 
-      var L1_REQUIRED_KEYS = [
-        'q2_columns', 'q2_rule1', 'q2_rule2', 'q2_rule3',
+      var P1_REQUIRED_KEYS = [
+        'q1_sheet', 'q2_columns', 'q2_rule1', 'q2_rule2', 'q2_rule3',
         'q3_mine1', 'q3_mine2', 'q3_mine3'
       ];
 
-      var L3_REQUIRED_KEYS = ['q5_metric1', 'q5_metric2', 'q5_metric3'];
+      var P2_REQUIRED_KEYS = [
+        'q1_symptom', 'q1_core', 'q2_who_when', 'q2_ui'
+      ];
+
+      var L1_REQUIRED_KEYS = P1_REQUIRED_KEYS.concat(P2_REQUIRED_KEYS);
+
+      var L3_REQUIRED_KEYS = [
+        'q5_metric1', 'q5_metric2', 'q5_metric3', 'q5_forbidden'
+      ];
 
       var state = { fields: {}, checks: {} };
       var plainPrompts = { p1: '', p2: '', p3: '', standalone: '' };
@@ -997,30 +999,24 @@
       }
 
       function renderPromptsAndProgress() {
+        var l1Total = L1_REQUIRED_KEYS.length;
         var l1DoneCount = L1_REQUIRED_KEYS.filter(function (k) { return val(k).length > 0; }).length;
-        var l1Missing = L1_REQUIRED_KEYS.length - l1DoneCount;
+        var l1Missing = l1Total - l1DoneCount;
 
         if (l1Missing === 0) {
-          progressPillEl.textContent = '🎉 L1 100 分達標（7 / 7）';
+          progressPillEl.textContent = '🎉 L1 100 分達標（' + l1Total + ' / ' + l1Total + '）';
           progressPillEl.className = 'pill ok';
           l1BannerEl.classList.add('done');
-          l1BannerTextEl.textContent = '🎉 恭喜完成 L1（7 / 7 項核心欄位已備齊），100 分達標！下方指令已自動填入你的內容。';
+          l1BannerTextEl.textContent = '🎉 恭喜完成 L1（' + l1Total + ' / ' + l1Total + ' 項欄位已備齊），100 分達標！下方指令已完整帶入你的內容。';
         } else {
-          progressPillEl.textContent = 'L1 進度：' + l1DoneCount + ' / 7';
+          progressPillEl.textContent = 'L1 進度：' + l1DoneCount + ' / ' + l1Total;
           progressPillEl.className = 'pill accent';
           l1BannerEl.classList.remove('done');
-          l1BannerTextEl.textContent = '完成「欄位、3 條規則、3 個地雷」共 7 項核心欄位，即達標 L1 100 分！目前已完成 ' + l1DoneCount + ' / 7 項。';
+          l1BannerTextEl.textContent = '完成第一～三區共 ' + l1Total + ' 項拆解欄位，即達標 L1 100 分！目前已完成 ' + l1DoneCount + ' / ' + l1Total + ' 項。';
         }
 
-        // Prompt 1
-        var sheetVal = val('q1_sheet');
-        var p1IntroText = sheetVal
-          ? '我是公務員（業務：' + sheetVal + '），試算表欄位如下：'
-          : '我是公務員，試算表欄位如下：';
-        var p1IntroHtml = sheetVal
-          ? '我是公務員（業務：<span class="tok-filled">' + escapeHtml(sheetVal) + '</span>），試算表欄位如下：'
-          : '我是公務員，試算表欄位如下：';
-
+        // Prompt 1 (8 fields: q1_sheet, q2_columns, q2_rule1..3, q3_mine1..3)
+        var tSheet = token('q1_sheet', '貼上第一區第 1 題的業務名稱');
         var tCols = token('q2_columns', '貼上第二區第 1 題的欄位');
         var tR1 = token('q2_rule1', '貼上規則 ①');
         var tR2 = token('q2_rule2', '貼上規則 ②');
@@ -1030,87 +1026,113 @@
         var tM3 = token('q3_mine3', '貼上地雷案例 ③');
 
         plainPrompts.p1 = [
-          p1IntroText,
-          tCols.text,
+          '業務：' + tSheet.text,
+          '欄位：' + tCols.text,
           '',
           '審核規則：',
           '1. ' + tR1.text,
           '2. ' + tR2.text,
           '3. ' + tR3.text,
           '',
-          '請產生 20 筆虛構假資料，刻意埋入這 3 筆違規測試案例，並告訴我分別是哪幾號方便驗收：',
+          '請產生 20 筆虛構假資料，刻意埋入以下 3 筆違規案例：',
           '- 地雷 1：' + tM1.text,
           '- 地雷 2：' + tM2.text,
-          '- 地雷 3：' + tM3.text
+          '- 地雷 3：' + tM3.text,
+          '',
+          '輸出要求：',
+          '1. 直接輸出可下載的 fake_data.csv（UTF-8 BOM），不要只印在對話中。',
+          '2. 列出 3 顆地雷分別在第幾筆。'
         ].join('\n');
 
         document.getElementById('preview-prompt-1').innerHTML = [
-          p1IntroHtml,
-          tCols.html,
+          '業務：' + tSheet.html,
+          '欄位：' + tCols.html,
           '',
           '審核規則：',
           '1. ' + tR1.html,
           '2. ' + tR2.html,
           '3. ' + tR3.html,
           '',
-          '請產生 20 筆虛構假資料，刻意埋入這 3 筆違規測試案例，並告訴我分別是哪幾號方便驗收：',
+          '請產生 20 筆虛構假資料，刻意埋入以下 3 筆違規案例：',
           '- 地雷 1：' + tM1.html,
           '- 地雷 2：' + tM2.html,
-          '- 地雷 3：' + tM3.html
+          '- 地雷 3：' + tM3.html,
+          '',
+          '輸出要求：',
+          '1. 直接輸出可下載的 fake_data.csv（UTF-8 BOM），不要只印在對話中。',
+          '2. 列出 3 顆地雷分別在第幾筆。'
         ].join('\n');
 
+        var p1Missing = P1_REQUIRED_KEYS.filter(function (k) { return val(k).length === 0; }).length;
         var statusP1El = document.getElementById('status-p1');
-        if (l1Missing === 0) {
+        if (p1Missing === 0) {
           statusP1El.textContent = '✓ 已自動帶入完成';
           statusP1El.className = 'pill ok';
         } else {
-          statusP1El.textContent = '尚缺 ' + l1Missing + ' 項欄位';
+          statusP1El.textContent = '尚缺 ' + p1Missing + ' 項欄位';
           statusP1El.className = 'pill warn';
         }
 
-        // Prompt 2
-        var uiVal = val('q2_ui');
-        var p2LinesText = [
-          '用上面的規則與 20 筆假資料，做成「單一 .html」互動審核看板：',
-          '1. 僅用純 HTML/CSS/JS，不裝 Node.js/Python，禁用框架與外部 CDN。',
-          '2. 預設載入 20 筆假資料，顯示異常總數、可篩選違規並用白話說明原因，方便我驗收 3 顆地雷。'
-        ];
-        var p2LinesHtml = [
-          escapeHtml(p2LinesText[0]),
-          escapeHtml(p2LinesText[1]),
-          escapeHtml(p2LinesText[2])
-        ];
-        if (uiVal) {
-          p2LinesText.push('3. 畫面補充需求：' + uiVal);
-          p2LinesHtml.push('3. 畫面補充需求：<span class="tok-filled">' + escapeHtml(uiVal) + '</span>');
-        }
-        plainPrompts.p2 = p2LinesText.join('\n');
-        document.getElementById('preview-prompt-2').innerHTML = p2LinesHtml.join('\n');
+        // Prompt 2 (4 fields: q1_symptom, q1_core, q2_who_when, q2_ui)
+        var tSymptom = token('q1_symptom', '貼上第一區第 2 題的表面抱怨');
+        var tCore = token('q1_core', '貼上第一區第 3 題的核心問題');
+        var tWhoWhen = token('q2_who_when', '貼上第二區第 2 題的對象與時機');
+        var tUi = token('q2_ui', '貼上第二區第 4 題的畫面需求');
 
-        // Prompt 3
+        plainPrompts.p2 = [
+          '用上面的規則與 20 筆假資料，做成單一 .html 互動審核看板：',
+          '- 痛點：' + tSymptom.text,
+          '- 目標：' + tCore.text,
+          '- 情境：' + tWhoWhen.text,
+          '- 畫面：' + tUi.text,
+          '',
+          '要求：',
+          '1. 純 HTML/CSS/JS，不裝軟體，禁用框架與外部 CDN。',
+          '2. 預設載入 20 筆假資料，顯示異常總數、可篩選違規並以白話說明原因。'
+        ].join('\n');
+
+        document.getElementById('preview-prompt-2').innerHTML = [
+          '用上面的規則與 20 筆假資料，做成單一 .html 互動審核看板：',
+          '- 痛點：' + tSymptom.html,
+          '- 目標：' + tCore.html,
+          '- 情境：' + tWhoWhen.html,
+          '- 畫面：' + tUi.html,
+          '',
+          '要求：',
+          '1. 純 HTML/CSS/JS，不裝軟體，禁用框架與外部 CDN。',
+          '2. 預設載入 20 筆假資料，顯示異常總數、可篩選違規並以白話說明原因。'
+        ].join('\n');
+
+        var p2Missing = P2_REQUIRED_KEYS.filter(function (k) { return val(k).length === 0; }).length;
+        var statusP2El = document.getElementById('status-p2');
+        if (p2Missing === 0) {
+          statusP2El.textContent = '✓ 已自動帶入完成';
+          statusP2El.className = 'pill ok';
+        } else {
+          statusP2El.textContent = '尚缺 ' + p2Missing + ' 項欄位';
+          statusP2El.className = 'pill warn';
+        }
+
+        // Prompt 3 (4 fields: q5_metric1..3, q5_forbidden)
         var tS1 = token('q5_metric1', '貼上指標 ①');
         var tS2 = token('q5_metric2', '貼上指標 ②');
         var tS3 = token('q5_metric3', '貼上指標 ③');
-        var forbiddenVal = val('q5_forbidden');
-        var forbiddenText = forbiddenVal || '姓名、身分證字號';
-        var forbiddenHtml = forbiddenVal
-          ? '<span class="tok-filled">' + escapeHtml(forbiddenVal) + '</span>'
-          : '姓名、身分證字號';
+        var tForbidden = token('q5_forbidden', '貼上第五區第 2 題的敏感欄位');
 
         plainPrompts.p3 = [
-          '在剛才的單一 .html 裡，多加「現狀統計」頁籤，用純 HTML/CSS/SVG 圖表（禁外部 CDN）呈現：',
+          '在剛才的單一 .html 加上「現狀統計」頁籤，用純 HTML/CSS/SVG 圖表（禁外部 CDN）呈現：',
           '1. ' + tS1.text,
           '2. ' + tS2.text,
           '3. ' + tS3.text,
-          '注意：僅顯示去識別化彙總與圖表，絕不出現' + forbiddenText + '等個資明細。'
+          '僅顯示去識別化彙總與圖表，不出現' + tForbidden.text + '等個資明細。'
         ].join('\n');
 
         document.getElementById('preview-prompt-3').innerHTML = [
-          '在剛才的單一 .html 裡，多加「現狀統計」頁籤，用純 HTML/CSS/SVG 圖表（禁外部 CDN）呈現：',
+          '在剛才的單一 .html 加上「現狀統計」頁籤，用純 HTML/CSS/SVG 圖表（禁外部 CDN）呈現：',
           '1. ' + tS1.html,
           '2. ' + tS2.html,
           '3. ' + tS3.html,
-          '注意：僅顯示去識別化彙總與圖表，絕不出現' + forbiddenHtml + '等個資明細。'
+          '僅顯示去識別化彙總與圖表，不出現' + tForbidden.html + '等個資明細。'
         ].join('\n');
 
         var l3DoneCount = L3_REQUIRED_KEYS.filter(function (k) { return val(k).length > 0; }).length;
@@ -1120,16 +1142,17 @@
           statusP3El.textContent = '✓ 已自動帶入完成';
           statusP3El.className = 'pill ok';
         } else {
-          statusP3El.textContent = '尚缺 ' + l3Missing + ' 項指標';
+          statusP3El.textContent = '尚缺 ' + l3Missing + ' 項欄位';
           statusP3El.className = 'pill warn';
         }
 
         // Prompt Standalone
         plainPrompts.standalone = [
-          '驗收過關！請改造成「辦公室純單機 .html 檔」：',
-          '1. 移除內建假資料，改用「選擇檔案」匯入本機 CSV，全程在瀏覽器離線運算。',
-          '2. 加上「匯出稽核結果 CSV（含 UTF-8 BOM）」按鈕。',
-          '3. 確認為單一 .html 檔、零外部網址／CDN，斷網也能開。'
+          '驗收過關！請改造成單一 .html 離線稽核工具：',
+          '1. 移除內建假資料，改為唯讀匯入本機 .xlsx（可選工作表與標題列）與 .csv。',
+          '2. 純本機瀏覽器運算，不傳送資料，不寫入 localStorage／IndexedDB。',
+          '3. 加上「匯出異常清單」（.xlsx 與 UTF-8 BOM .csv），須包含「原始列號」與違規原因。',
+          '4. 用 SheetJS 處理 .xlsx，同時保留原生 .csv 讀寫（無網路時仍可用 .csv）。'
         ].join('\n');
         document.getElementById('preview-prompt-standalone').textContent = plainPrompts.standalone;
       }
